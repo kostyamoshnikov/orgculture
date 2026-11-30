@@ -1,0 +1,20 @@
+.culture-map { margin: 2rem 0 3rem; }
+.culture-map > h2 { margin: 0 0 .55rem; }
+.culture-map > p { color: var(--dim); }
+.culture-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin: 1.4rem 0 .8rem; }
+.culture-filters label { display: grid; gap: .3rem; min-width: 9rem; flex: 1 1 10rem; }
+.culture-filters input, .culture-filters select, .culture-filters button {
+  min-height: 44px; width: 100%; padding: .5rem .65rem; border: 1px solid currentColor;
+  background: transparent; color: inherit; font: inherit; border-radius: 4px;
+}
+.culture-filters button { width: auto; cursor: pointer; }
+.culture-filters :focus-visible, .culture-card a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.culture-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16.5rem), 1fr)); gap: 1rem; }
+.culture-card { min-width: 0; padding: 1rem; border: 1px solid var(--line, #666); scroll-margin-top: 6rem; overflow-wrap: anywhere; }
+.culture-card:target { outline: 2px solid currentColor; outline-offset: 3px; }
+.culture-card h3 { font-size: 1.15rem; margin: 0 0 .3rem; }
+.culture-card p { margin: 0 0 .6rem; }
+.culture-card .culture-meta, .culture-creator { color: var(--dim); font-size: .9rem; }
+.culture-card-links { display: flex; gap: .8rem; flex-wrap: wrap; }
+.culture-card-links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; }
+.culture-map [hidden] { display: none; }
