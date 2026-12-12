@@ -24,68 +24,36 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:image" content="https://orgculture.ru/images/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="../assets/fonts.css?v=72">
-<link rel="stylesheet" href="../assets/style.css?v=72">
+<meta name="twitter:title" content="Админка — Организованная Культурность">
+<meta name="twitter:description" content="Служебная страница.">
+<meta name="twitter:image" content="https://orgculture.ru/images/og-default.jpg">
+<link rel="stylesheet" href="../assets/fonts.css?v=90">
+<link rel="stylesheet" href="../assets/style.css?v=90">
+
 <link rel="manifest" href="../manifest.json">
-<script>window.OK_ACCOUNT={"api": "", "lang": "ru", "root": "../"};</script>
-<script src="../assets/admin.js?v=72" defer></script>
+<script>window.OK_ACCOUNT={"api": "https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo", "lang": "ru", "root": "../"};</script>
+<script src="../assets/touch.js?v=112" defer></script>
+<script src="../assets/admin.js?v=112" defer></script>
+<link rel="stylesheet" href="../assets/desk.css?v=112">
 </head>
-<body>
+<body class="desk-owner">
 <a href="#main" class="skip-link">Перейти к содержимому</a>
-<header>
-  <input type="checkbox" id="nav-toggle" class="nav-toggle">
-  <div class="headbar">
-    <a href="../" class="brandmark" aria-label="Организованная Культурность — на главную">
-      <svg viewBox="140 240 800 600" fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+<main id="main" tabindex="-1">
+<section data-ok-page="admin" class="desk-finance">
+  <div class="desk-bar">
+    <a class="desk-ident" href="team/#home"><svg viewBox="140 240 800 600" fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
   <ellipse cx="364" cy="540" rx="200" ry="110"/>
   <path d="M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816"/>
-</svg>
-    </a>
-    <nav class="mainnav">
-      <a href="../manifesto/">Манифест</a>
-      <a href="../texts/">Тексты</a>
-      <a href="../projects/">Проекты</a>
-      <a href="../recommendations/">Рекомендации</a>
-      <a href="../about/">Автор</a>
-      <a href="../contacts/">Контакты</a>
-      <a href="../en/" class="lang-switch" aria-label="Switch to English">EN</a>
-      <a href="../account/" class="acct-link" aria-label="Личный кабинет" title="Личный кабинет"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg></a>
-    </nav>
-    <label for="nav-toggle" class="burger" aria-label="Открыть меню" role="button" aria-expanded="false" aria-controls="mobile-nav-panel">
-      <span></span><span></span><span></span>
-    </label>
+</svg><span>Культурность<small>Админка</small></span></a>
+    <a href="team/#crm">Команда и CRM →</a>
   </div>
-  <nav class="mobile-nav" id="mobile-nav-panel">
-    <a href="../manifesto/">Манифест</a>
-      <a href="../texts/">Тексты</a>
-      <a href="../projects/">Проекты</a>
-      <a href="../recommendations/">Рекомендации</a>
-      <a href="../about/">Автор</a>
-      <a href="../contacts/">Контакты</a>
-    <a href="../account/" class="acct-mobile">Личный кабинет</a>
-    <a href="../en/" class="lang-switch" aria-label="Switch to English">EN</a>
-  </nav>
-</header>
-<div id="main"></div>
-<script>
-  (function(){
-    var cb = document.getElementById('nav-toggle');
-    var btn = document.querySelector('.burger');
-    if (cb && btn) {
-      cb.addEventListener('change', function(){
-        btn.setAttribute('aria-expanded', cb.checked ? 'true' : 'false');
-      });
-    }
-  })();
-</script>
-
-<section style="padding-top:40px;" data-ok-page="admin">
   <div class="wrap-wide">
-    <div class="eyebrow">Служебная страница</div>
-    <h1 class="ok-h1">Админка</h1>
+    <h1 class="ok-h1" hidden>Админка</h1>
     <noscript><p class="ok-note">Админка работает только с JavaScript.</p></noscript>
 
-    <form class="brief-form ok-narrow" id="adm-login" hidden novalidate>
+    <form class="brief-form ok-narrow" id="adm-login" hidden>
+      <h2>Вход в админку</h2>
+      <p>Для работы с заявками и CRM используйте <a href="team/#admin">личный вход команды</a>.</p>
       <div class="brief-field full">
           <label for="adm-password">Пароль</label>
           <input class="ym-disable-keys" type="password" id="adm-password" autocomplete="current-password" required>
@@ -97,7 +65,7 @@
 
     <div id="adm-app" hidden>
       <nav class="ok-sections" aria-label="Разделы админки" id="adm-tabs">
-        <a href="#overview">Обзор</a><a href="#orders">Заказы</a><a href="#new">Новый счёт</a><a href="#leads">Заявки</a><a href="#clients">Кабинеты</a><a href="#stats">Посещаемость</a><a href="#pdlog">Журнал ПДн</a>
+        <a href="#overview" data-desk="home"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v8H3z M14 3h7v5h-7z M3 15h7v6H3z M14 12h7v9h-7z"/></svg>Обзор</a><a href="#orders" data-desk="orders"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M7 15h4"/></svg>Заказы</a><a href="#new" data-desk="new"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16 M4 12h16"/></svg>Новый счёт</a><a href="#leads" data-desk="leads"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Заявки</a><a href="#clients" data-desk="crm"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4 4 0 1 0 .01 0 M2 21v-2a7 6 0 0 1 14 0v2 M16 3a4 4 0 0 1 0 8 M18 14q4 1 4 7"/></svg>Кабинеты</a><a href="#stats" data-desk="deal"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10h4v11z M10 21V4h4v17z M17 21V8h4v13z"/></svg>Посещаемость</a><a href="#pdlog" data-desk="content"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z M14 3v6h5 M9 13h6 M9 17h4"/></svg>Журнал ПДн</a><a href="team/#admin" data-desk="admin"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6q0 6-8 10-8-4-8-10V6z M9 12l2 2 4-5"/></svg>Управление</a><a href="team/#crm" data-desk="crm"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4 4 0 1 0 .01 0 M2 21v-2a7 6 0 0 1 14 0v2 M16 3a4 4 0 0 1 0 8 M18 14q4 1 4 7"/></svg>Перейти в CRM</a>
         <button type="button" class="ok-linkbtn" id="adm-logout">Выйти</button>
       </nav>
       <p class="review-form-status ok-status" id="adm-status" role="status" aria-live="polite"></p>
@@ -164,8 +132,12 @@
         </form>
       </section>
 
-      <section class="ok-block" id="leads" aria-labelledby="ld-h"><h2 class="ok-h2" id="ld-h">Заявки (бриф)</h2><div id="ld-list"></div></section>
-      <section class="ok-block" id="clients" aria-labelledby="cl-h"><h2 class="ok-h2" id="cl-h">Кабинеты</h2><div id="cl-list"></div></section>
+      <section class="ok-block" id="leads" aria-labelledby="ld-h"><h2 class="ok-h2" id="ld-h">Заявки с сайта</h2>
+        <div class="desk-tools">
+          <input type="search" aria-label="Поиск по заявкам" placeholder="Имя, контакты или проект" id="ld-query">
+          <select aria-label="Статус заявки" id="ld-filter"><option value="">Все заявки</option><option value="new">Новые</option><option value="done">Отработанные</option></select>
+        </div><div id="ld-list"></div></section>
+      <section class="ok-block" id="clients" aria-labelledby="cl-h"><h2 class="ok-h2" id="cl-h">Кабинеты</h2><div class="desk-tools"><input type="search" id="cl-query" aria-label="Поиск по кабинетам" placeholder="Имя или почта"></div><div id="cl-list"></div></section>
       <section class="ok-block" id="stats" aria-labelledby="st-h"><h2 class="ok-h2" id="st-h">Посещаемость</h2>
         <p class="ok-note">Свой обезличенный счётчик: считает всех посетителей, без cookie и согласия, — в базе только суммы по дням. Посетители — по устройствам, это оценка числа людей. Поведение, вебвизор и география — в Яндекс Метрике, по тем, кто нажал «Хорошо».</p>
         <div class="filter-row" id="st-periods" role="group" aria-label="Период"></div>
@@ -174,121 +146,4 @@
         <p class="ok-note">Для акта и журнала из 07-documents/pdn-documents/. Здесь нет самих данных — только что и когда удалено.</p><div id="pd-list"></div></section>
     </div>
   </div>
-</section><footer>
-  <div class="wrap-wide foot-top">
-    <div class="foot-brand">
-      <a class="foot-mark" href="../" aria-label="Организованная Культурность — на главную"><svg viewBox="140 240 800 600" fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
-  <ellipse cx="364" cy="540" rx="200" ry="110"/>
-  <path d="M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816"/>
-</svg></a>
-      <div class="foot-tag">#ОрганизованнаяКультурность</div>
-      <div class="foot-slogan">* Без агрессии, но с экспрессией</div>
-      <div class="foot-social">
-        <a href="https://t.me/orgculture" target="_blank" rel="noopener">Telegram</a>
-        <a href="https://vk.ru/orgculture" target="_blank" rel="noopener">VK</a>
-        <a href="https://t.me/orgculture_bot" target="_blank" rel="noopener">Бот</a>
-      </div>
-    </div>
-    <nav class="foot-cols" aria-label="Разделы сайта">
-      <div class="foot-col"><div class="foot-h">Читать</div><a href="../texts/">Тексты</a><a href="../recommendations/">Рекомендации</a><a href="../manifesto/">Манифест</a></div>
-      <div class="foot-col"><div class="foot-h">Работа</div><a href="../production/">Продюсирование</a><a href="../projects/">Проекты</a><a href="../pay/">Оплата услуг</a><a href="../faq/">Частые вопросы</a><a href="../contacts/">Контакты</a></div>
-      <div class="foot-col"><div class="foot-h">Автор</div><a href="../about/">Об авторе</a><a href="../press/">Для прессы</a><a href="../mentions/">Упоминания</a></div>
-    </nav>
-  </div>
-  <div class="wrap-wide foot-bottom">
-    <div class="foot-req">
-      <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>
-      <span>Мошников Константин Алексеевич · самозанятый (НПД) · ИНН 471508674254 · Санкт-Петербург</span>
-    </div>
-    <div class="foot-legal">
-      <a href="../privacy/">Политика конфиденциальности</a>
-      <a href="../consent/">Согласия</a>
-      <a href="../cookies/">Cookie</a>
-      <a href="../bot-rules/">Правила использования бота</a>
-      <a href="../offer/">Оферта</a>
-      <a href="#" onclick="okForgetBrief();localStorage.removeItem('ok_cookie_consent');document.getElementById('cookie-banner').classList.add('show');return false;">Настройки cookie</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-/* Отзыв согласия на cookie стирает и то, что форма брифа запомнила
-   (имя и контакт). Функция живёт на каждой странице, а не только на
-   /contacts/: отозвать согласие можно из подвала любой страницы, и
-   если чистить только там, где стоит форма, данные пережили бы отзыв
-   согласия — ровно то, что наша же политика запрещает. */
-function okForgetBrief(){
-  try { localStorage.removeItem('ok_brief_name'); localStorage.removeItem('ok_brief_contact'); }
-  catch (e) {}
-}
-</script>
-<div class="tg-widget" id="tg-widget">
-  <div class="tg-bubble" id="tg-bubble">Напишите нам — бот ответит быстро</div>
-  <a class="tg-btn" href="https://t.me/orgculture_bot" target="_blank" rel="noopener" aria-label="Написать в Telegram">
-    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L7.093 13.68l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.836.88h.219z"/></svg>
-    Написать боту
-  </a>
-</div>
-<script>
-  (function(){
-    var widget = document.getElementById('tg-widget');
-    var bubble = document.getElementById('tg-bubble');
-    function update(){
-      if (window.scrollY > 400 && !footerVisible) {
-        if (!widget.classList.contains('visible')) {
-          widget.classList.add('visible');
-          if (!bubble.dataset.shown) {
-            bubble.dataset.shown = '1';
-            setTimeout(function(){
-              bubble.classList.add('visible');
-              setTimeout(function(){ bubble.classList.remove('visible'); }, 4000);
-            }, 800);
-          }
-        }
-      } else {
-        widget.classList.remove('visible');
-      }
-    }
-    // Над футером кнопка не нужна: в футере есть ссылка «Бот», а на
-    // телефоне кнопка закрывала юр. ссылки (v62).
-    var footerEl = document.querySelector('footer');
-    var footerVisible = false;
-    if (footerEl && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function(entries){
-        footerVisible = entries[0].isIntersecting;
-        update();
-      }).observe(footerEl);
-    }
-    window.addEventListener('scroll', update);
-    update();
-  })();
-</script>
-<div id="cookie-banner">
-  <div class="cb-mark"><svg viewBox="140 240 800 600" fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
-  <ellipse cx="364" cy="540" rx="200" ry="110"/>
-  <path d="M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816"/>
-</svg></div>
-  <div class="cb-text">
-    <p>Сайт использует файлы cookie для статистики посещений. Подробнее — <a href="../cookies/">в соглашении об использовании cookie</a>.</p>
-  </div>
-  <div class="cb-buttons">
-    <button class="cb-decline" onclick="document.getElementById('cookie-banner').classList.remove('show');localStorage.setItem('ok_cookie_consent','0');okForgetBrief();">Отклонить</button>
-    <button onclick="document.getElementById('cookie-banner').classList.remove('show');localStorage.setItem('ok_cookie_consent','1');if(window.__loadYandexMetrika)window.__loadYandexMetrika();">Хорошо</button>
-  </div>
-</div>
-<script>
-  if (!localStorage.getItem('ok_cookie_consent')) {
-    document.getElementById('cookie-banner').classList.add('show');
-  }
-</script>
-<script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function() {
-      navigator.serviceWorker.register('../sw.js').catch(function(e) {
-        console.error('SW registration failed:', e);
-      });
-    });
-  }
-</script>
-</body>
-</html>
+</section></main></body></html>

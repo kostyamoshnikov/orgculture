@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; font-src &#x27;self&#x27; data:; img-src &#x27;self&#x27; data:; frame-src &#x27;self&#x27; about:; connect-src &#x27;self&#x27; https://functions.yandexcloud.net; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;">
+<meta name="orgculture-cms-api" content="https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo">
+<title>Редактор сайта · Организованная Культурность</title>
+<link rel="icon" href="../../assets/icons/favicon.svg">
+<link rel="stylesheet" href="../../assets/fonts.css?v=90">
+<link rel="stylesheet" href="../../assets/style.css?v=90">
+<link rel="stylesheet" href="../../assets/cms.css?v=90">
+<script src="../../assets/cms.js?v=112" defer></script>
+</head>
+<body class="cms">
+<header class="cms-top">
+  <a class="cms-brand" href="../" aria-label="Общая админка">
+    <svg viewBox="140 240 800 600" fill="none" stroke="currentColor" stroke-width="27" stroke-linecap="round" stroke-linejoin="round">
+  <ellipse cx="364" cy="540" rx="200" ry="110"/>
+  <path d="M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816"/>
+</svg>
+    <span>Культурность<span class="cms-brand-sub">Редактор сайта</span></span>
+  </a>
+  <div class="cms-person" hidden>
+    <span id="cms-person"></span>
+    <button type="button" id="cms-logout">Выйти</button>
+  </div>
+</header>
+<main class="cms-main">
+  <section id="cms-auth" class="cms-auth" aria-labelledby="cms-login-heading">
+    <h1 id="cms-login-heading">Вход в редактор</h1>
+    <form id="cms-login" class="ym-disable-keys" autocomplete="on">
+      <label for="cms-login-name">Логин</label>
+      <input id="cms-login-name" name="login" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false">
+      <label for="cms-login-password">Пароль</label>
+      <input id="cms-login-password" name="password" type="password" required autocomplete="current-password">
+      <button type="submit" class="cms-primary">Войти</button>
+    </form>
+    <p id="cms-login-note" class="cms-muted" role="status" aria-live="polite"></p>
+    <noscript><p>Включите JavaScript, чтобы открыть редактор.</p></noscript>
+  </section>
+  <div id="cms-app" hidden>
+    <nav class="cms-nav" aria-label="Разделы редактора">
+      <a href="../team/">Команда и CRM</a>
+      <button type="button" data-screen="entities" aria-current="page">Страницы</button>
+      <button type="button" data-screen="drafts">Черновики</button>
+      <button type="button" data-screen="jobs">Публикации</button>
+    </nav>
+    <div id="cms-alert" class="cms-alert" role="status" aria-live="polite" hidden></div>
+    <div id="cms-view"></div>
+  </div>
+</main>
+</body>
+</html>

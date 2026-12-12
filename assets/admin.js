@@ -13,12 +13,13 @@
 (function () {
   'use strict';
   var CFG = window.OK_ACCOUNT || {};
-  var API = CFG.api || '';
+  var localStand = location.hostname==='127.0.0.1' && !/^http:\/\/127\.0\.0\.1:/.test(CFG.api || '');
+  var API = localStand ? '/admin/site/' : CFG.api || '';
   var TOKEN_KEY = 'ok_admin';
   function $(id) { return document.getElementById(id); }
   function val(id) { var e = $(id); return e ? String(e.value || '').trim() : ''; }
   function rub(n) { return Math.round(Number(n || 0)).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₽'; }
-  function dt(iso) { if (!iso) return '—'; try { return new Date(iso).toLocaleString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
+  function dt(iso) { if (!iso) return '—'; try { return new Date(iso).toLocaleString('ru-RU', { timeZone:'Europe/Moscow',day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return iso; } }
   function el(tag, attrs, kids) {
     var n = document.createElement(tag);
     if (attrs) Object.keys(attrs).forEach(function (k) {
@@ -35,6 +36,7 @@
     if (kind) s.classList.add(kind === 'error' ? 'is-error' : 'is-ok');
   }
   var ERR = {
+    cms_read_only:'Сейчас доступен только просмотр.', https_required:'Откройте защищённый адрес HTTPS.', session_expired:'Сессия истекла — войдите в рабочее пространство снова.', forbidden:'Недостаточно прав.',
     login_failed: 'Неверный пароль.', too_many_requests: 'Слишком много попыток — подождите 15 минут.',
     admin_auth_required: 'Сессия истекла — войдите снова.', server_misconfigured: 'Функция не настроена: ADMIN_PASSWORD / ADMIN_SECRET.',
     email_invalid: 'Проверьте почту клиента.', amount_invalid: 'Проверьте сумму.', title_required: 'Укажите название или выберите услугу.',
@@ -47,21 +49,23 @@
   };
   var errText = function (c) { return ERR[c] || ERR.internal; };
 
-  function tok() { try { return sessionStorage.getItem(TOKEN_KEY) || ''; } catch (e) { return ''; } }
-  function setTok(t) { try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+  function tok() { try { return sessionStorage.getItem(TOKEN_KEY) || sessionStorage.getItem('orgculture-cms-session-v1') || ''; } catch (e) { return ''; } }
+  function setTok(t) { if(!t){try{if(sessionStorage.getItem('orgculture-cms-session-v1')){fetch(API+'?r=cms.session.end',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sessionStorage.getItem('orgculture-cms-session-v1')},body:'{}'}).catch(function(){});sessionStorage.removeItem('orgculture-cms-session-v1');}}catch(e){}} try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
 
   function api(route, body, query) {
     var headers = {};
     if (body) headers['Content-Type'] = 'application/json';
     if (tok()) headers.Authorization = 'Bearer ' + tok();
+    const epoch=state.session;
     var q = '';
     if (query) Object.keys(query).forEach(function (k) { q += '&' + encodeURIComponent(k) + '=' + encodeURIComponent(query[k]); });
-    return fetch(API + '?r=' + encodeURIComponent(route) + q, { method: body ? 'POST' : 'GET', headers: headers, body: body ? JSON.stringify(body) : undefined })
+    return fetch(API + '?r=' + encodeURIComponent(route) + q, { cache:'no-store',method: body ? 'POST' : 'GET', headers: headers, body: body ? JSON.stringify(body) : undefined })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (d) {
+          if(epoch!==state.session)throw Object.assign(new Error('session_expired'),{code:'session_expired'});
           if (!r.ok) {
             var e = new Error(d.error || 'internal'); e.code = d.error || 'internal';
-            if (e.code === 'admin_auth_required') { setTok(''); showLogin(); }
+            if (['admin_auth_required','session_expired'].includes(e.code)) { setTok(''); showLogin(); }
             throw e;
           }
           return d;
@@ -70,10 +74,55 @@
   }
 
   // ── вход ────────────────────────────────────────────────────────
-  function showLogin() { $('adm-app').hidden = true; $('adm-login').hidden = false; }
-  function showApp() { $('adm-login').hidden = true; $('adm-app').hidden = false; loadAll(); }
+  function showLogin() {
+    state.session++;
+    $('adm-app').hidden = true; $('adm-login').hidden = false;
+    state.orders=[];state.leads=[];state.clients=[];state.filter='attention';state.search='';
+    for(const id of ['ov-body','or-list','ld-list','cl-list','st-body','pd-list','nf-status','adm-status'])$(id).textContent='';
+    for(const id of ['or-search','cl-query','ld-query','ld-filter'])$(id).value='';
+    $('new-form').reset();window.deskTouches.use('');
+  }
+  function navigate(){
+    if($('adm-app').hidden)return;
+    const hash=location.hash.slice(1);
+    const [key,filter]=hash.split('/');
+    const section=hash.startsWith('order=')?'orders':['overview','orders','leads','new','clients','stats','pdlog'].includes(key)?key:'overview';
+    document.querySelectorAll('#adm-app > .ok-block').forEach(n=>n.hidden=n.id!==section);
+    document.querySelectorAll('#adm-tabs a').forEach(a=>{
+      if(a.getAttribute('href')==='#'+section){
+        a.setAttribute('aria-current','page');
+        const nav=$('adm-tabs');
+        if(nav.scrollWidth>nav.clientWidth)nav.scrollLeft=a.offsetLeft-16;
+      }else a.removeAttribute('aria-current');
+    });
+    window.deskTouches.open(section);
+    window.scrollTo({top:0,behavior:'instant'});
+    state.focus=hash.startsWith('order=');
+    if(section==='orders'){
+      state.filter=hash.startsWith('order=')?'all':FILTERS.some(f=>f[0]===filter)?filter:'all';
+      state.search='';$('or-search').value='';renderOrders();
+    }
+    if(section==='leads'){
+      $('ld-filter').value=filter==='new'?'new':'';
+      renderLeads(state.leads);
+    }
+  }
+  async function showApp() {
+    try {
+      if(!sessionStorage.getItem(TOKEN_KEY)){
+        const info=await api('cms.session.info');
+        if(info.staff.role!=='owner'){showLogin();status('adm-login-status','Раздел доступен владельцу. Для работы с CRM перейдите в команду.');return;}
+        window.deskTouches.use(info.staff.id);
+        state.readOnly=(await api('cms.capabilities')).mode==='read_only';
+      }else {window.deskTouches.use('');state.readOnly=false;}
+      $('adm-login').hidden = true; $('adm-app').hidden = false;
+      $('new-form').querySelectorAll('input,button,select,textarea').forEach(n=>n.disabled=state.readOnly);
+      navigate();loadAll();
+      if(state.readOnly)status('adm-status','Доступен только просмотр.');
+    }catch(e){showLogin();status('adm-login-status',errText(e.code),'error');}
+  }
 
-  var state = { orders: [], filter: 'attention', search: '' };
+  var state = { session:0,busy:new Set(), leads: [], clients: [], orders: [], filter: 'attention', search: '' };
 
   // ── обзор ───────────────────────────────────────────────────────
   var ATT = {
@@ -84,6 +133,12 @@
   };
   function renderOverview(d) {
     var box = $('ov-body'); box.textContent = '';
+    var c=d.counts;
+    box.appendChild(el('div',{cls:'desk-metrics'},[
+      ['Заказы',c.orders,'#orders/all'],['Ждут оплаты',c.awaiting,'#orders/awaiting_payment'],
+      ['Оплачены',c.paid,'#orders/paid'],['Новые заявки',c.leadsNew,'#leads/new']
+    ].map(function(item){return el('a',{cls:'desk-metric',href:item[2]},[el('span',{text:item[0]}),el('strong',{text:String(item[1])}),el('span',{cls:'desk-arrow',text:'→'})]);})));
+    box.appendChild(el('h3',{cls:'ok-h3',text:'Требует внимания'}));
     if (d.standby) box.appendChild(el('p', { cls: 'ok-attention', text: 'Этот сервер помечен как запасной (флажок резерва с ' + String(d.standby).slice(0, 10) + '): данные здесь могут быть устаревшими, задачи по расписанию выключены. Проверьте ACCOUNT_API сайта или снимите флажок — 11-account/HOSTING.md.' }));
     if (d.paymentsMode !== 'live') box.appendChild(el('p', { cls: 'ok-attention', text: d.paymentsMode === 'test' ? 'ЮKassa в тестовом режиме (YOOKASSA_MODE=test): платежи не настоящие.' : 'Боевые реквизиты ЮKassa не заданы — оплата на сайте не работает.' }));
     if (!d.attention.length) box.appendChild(el('p', { cls: 'ok-note', text: 'Срочного нет.' }));
@@ -98,7 +153,7 @@
     var meter = el('div', { cls: 'ok-meter', role: 'img', 'aria-label': pct + '% лимита НПД' }, [el('span', { style: 'width:' + pct + '%' })]);
     box.appendChild(meter);
     if (pct >= 80) box.appendChild(el('p', { cls: 'ok-attention', text: 'Больше 80 % лимита НПД. Выше 2,4 млн ₽ за год режим самозанятого теряется — пора решать про ИП.' }));
-    var c = d.counts;
+
     box.appendChild(el('p', { cls: 'ok-note', text: 'Заказов: ' + c.orders + ' · ждут оплаты: ' + c.awaiting + ' · оплачено: ' + c.paid + ' · без чека: ' + c.npdTodo + ' · новых заявок: ' + c.leadsNew + ' · кабинетов: ' + c.users }));
   }
 
@@ -117,12 +172,18 @@
   var NPD = { todo: 'чек НЕ выбит', done: 'чек выбит', cancel_todo: 'аннулировать чек', canceled: 'чек аннулирован', not_needed: 'чек не нужен' };
 
   function act(o, route, body, statusId, okText) {
+    if(state.busy.has(o.id)||state.readOnly)return;
     status(statusId, 'Выполняю…');
+    state.busy.add(o.id);
+    const target=$('order-'+o.id);
+    target?.querySelectorAll('button').forEach(b=>b.disabled=true);
     return api(route, Object.assign({ id: o.id }, body || {})).then(function (d) {
-      status(statusId, okText || 'Готово.', 'ok');
+      const receipt=route==='admin.order-npd'&&body?.receiptUrl;
+      const failed=receipt&&!d.mailed;
+      status('adm-status',failed?'Чек сохранён. Письмо не отправлено.':receipt?'Чек сохранён. Письмо отправлено, доставка не подтверждена.':okText||'Готово.',failed?'error':'ok');
       loadOrders(); loadOverview();
       return d;
-    }).catch(function (e) { status(statusId, errText(e.code), 'error'); });
+    }).catch(function (e) { status(statusId, errText(e.code), 'error'); }).finally(function(){state.busy.delete(o.id);target?.querySelectorAll('button').forEach(b=>b.disabled=false);});
   }
 
   function orderCard(o) {
@@ -200,6 +261,7 @@
     var hist = el('details', {}, [el('summary', { cls: 'ok-note', text: 'История' }), el('ul', { cls: 'ok-note' }, (o.history || []).map(function (h) { return el('li', { text: dt(h.at) + ' — ' + h.what + ' (' + h.by + ')' }); }))]);
     card.appendChild(hist);
     card.appendChild(el('p', { cls: 'review-form-status ok-status', id: sid, role: 'status', 'aria-live': 'polite' }));
+    if(state.readOnly)card.querySelectorAll('button,input').forEach(n=>{if(n!==copy)n.disabled=true;});
     return card;
   }
 
@@ -215,20 +277,22 @@
     var box = $('or-list'); box.textContent = '';
     if (!list.length) box.appendChild(el('p', { cls: 'ok-note', text: state.filter === 'attention' ? 'Нет заказов, которые ждут действия.' : 'Ничего не найдено.' }));
     list.forEach(function (o) { box.appendChild(orderCard(o)); });
-    focusFromHash();
+    if(state.focus)focusFromHash();
   }
 
   function focusFromHash() {
     var m = /order=([A-Z0-9-]+)/.exec(location.hash);
     if (!m) return;
     var card = $('order-' + m[1]);
-    if (!card && state.filter !== 'all') { state.filter = 'all'; renderOrders(); return; }
+    if(card)state.focus=false;
     if (card) { card.scrollIntoView({ block: 'center' }); card.style.borderColor = 'var(--accent)'; }
   }
 
   // ── заявки, кабинеты, журнал ───────────────────────────────────
   var LEAD_FIELDS = [['name', 'Имя'], ['who', 'Кто'], ['contact', 'Связь'], ['project', 'Проект'], ['dates', 'Сроки'], ['budget', 'Бюджет'], ['task', 'Задача']];
   function renderLeads(leads) {
+    var needle=val('ld-query').toLowerCase(),filter=val('ld-filter');
+    leads=leads.filter(l=>(!filter||l.status===filter)&&LEAD_FIELDS.some(([k])=>String(l[k]||'').toLowerCase().includes(needle)));
     var box = $('ld-list'); box.textContent = '';
     if (!leads.length) { box.appendChild(el('p', { cls: 'ok-note', text: 'Заявок нет.' })); return; }
     leads.forEach(function (l) {
@@ -244,7 +308,9 @@
       });
       box.appendChild(el('article', { cls: 'ok-order-row' }, [
         el('div', { cls: 'row1' }, [el('h3', { text: dt(l.at) + (l.lang === 'en' ? ' · EN' : '') }), el('span', { cls: 'ok-badge ' + (l.status === 'new' ? 'awaiting' : ''), text: l.status === 'new' ? 'новая' : 'отработана' })]),
-        dl, el('div', { cls: 'ok-actions' }, [toggle, del]),
+        dl, el('div', { cls: 'ok-actions' }, [
+          el('a',{cls:'btn-line',href:'team/#leads&id='+encodeURIComponent(l.id),text:'Открыть в CRM →'}),
+          state.readOnly?null:toggle,state.readOnly?null:del]),
         el('p', { cls: 'review-form-status ok-status', id: sid, role: 'status', 'aria-live': 'polite' })
       ]));
     });
@@ -256,6 +322,7 @@
     ])]);
   }
   function renderClients(list) {
+    var q=val('cl-query').toLowerCase();list=list.filter(c=>[c.name,c.email].join(' ').toLowerCase().includes(q));
     var box = $('cl-list'); box.textContent = '';
     if (!list.length) { box.appendChild(el('p', { cls: 'ok-note', text: 'Кабинетов пока нет.' })); return; }
     box.appendChild(table(['Почта', 'Имя', 'Язык', 'Создан', 'Последний вход', 'Сохранено', 'Заказов'],
@@ -333,8 +400,8 @@
   function fail(e) { status('adm-status', errText(e.code), 'error'); }
   function loadOverview() { return api('admin.overview').then(renderOverview).catch(fail); }
   function loadOrders() { return api('admin.orders').then(function (d) { state.orders = d.orders; renderOrders(); }).catch(fail); }
-  function loadLeads() { return api('admin.leads').then(function (d) { renderLeads(d.leads); }).catch(fail); }
-  function loadClients() { return api('admin.clients').then(function (d) { renderClients(d.clients); }).catch(fail); }
+  function loadLeads() { return api('admin.leads').then(function (d) { state.leads=d.leads; renderLeads(d.leads); }).catch(fail); }
+  function loadClients() { return api('admin.clients').then(function (d) { state.clients=d.clients; renderClients(d.clients); }).catch(fail); }
   function loadPdlog() { return api('admin.pdlog').then(function (d) { renderPdlog(d.rows); }).catch(fail); }
   function loadAll() { status('adm-status', ''); loadOverview(); loadOrders(); loadLeads(); loadClients(); renderStatsPeriods(); loadStats(); loadPdlog(); }
 
@@ -352,6 +419,9 @@
       ev.preventDefault();
       var b = document.querySelector('input[name="nf-payer-type"]:checked');
       var payer = b && b.value === 'business' ? { type: 'business', company: val('nf-company'), inn: val('nf-inn').replace(/\D/g, '') } : { type: 'person' };
+      if(state.sending||state.readOnly)return;
+      state.sending=true;
+      var button=$('new-form').querySelector('button[type=submit]');button.disabled=true;
       status('nf-status', 'Создаю…');
       api('admin.order-create', {
         email: val('nf-email'), name: val('nf-name'), serviceId: sel.value || undefined, title: val('nf-title'),
@@ -360,7 +430,7 @@
         status('nf-status', 'Счёт ' + d.order.id + ' создан' + (d.mailed ? ', письмо отправлено.' : '. Ссылка: ' + d.order.link), 'ok');
         $('new-form').reset(); sync();
         loadOrders(); loadOverview();
-      }).catch(function (e) { status('nf-status', errText(e.code), 'error'); });
+      }).catch(function (e) { status('nf-status', errText(e.code), 'error'); }).finally(function(){state.sending=false;button.disabled=state.readOnly;});
     });
   }
 
@@ -374,7 +444,10 @@
     });
     $('adm-logout').addEventListener('click', function () { setTok(''); showLogin(); });
     $('or-search').addEventListener('input', function () { state.search = val('or-search'); renderOrders(); });
-    window.addEventListener('hashchange', focusFromHash);
+    window.addEventListener('hashchange', navigate);
+    $('ld-query').addEventListener('input',()=>renderLeads(state.leads));
+    $('ld-filter').addEventListener('change',()=>renderLeads(state.leads));
+    $('cl-query').addEventListener('input',()=>renderClients(state.clients));
     initNewForm();
     if (tok()) showApp(); else showLogin();
   }
