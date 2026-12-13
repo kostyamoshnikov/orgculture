@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Что я хочу на Новый год — Константин Мошников</title>
+  <meta name="description" content="Мой список желаний на Новый год. Книги, кофе, кино и даже утюг.">
+  <meta name="theme-color" content="#480e21">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Что я хочу на Новый год">
+  <meta property="og:description" content="Константин Мошников · 16 идей для подарка на Новый год">
+  <meta property="og:url" content="https://orgculture.ru/wishlist/">
+  <meta property="og:image" content="https://orgculture.ru/wishlist/card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="canonical" href="https://orgculture.ru/wishlist/">
+  <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/fonts.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="wishlist.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 1v22M1 12h22M4.2 4.2l15.6 15.6m0-15.6L4.2 19.8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="chain" viewBox="0 0 24 24"><path d="m9 15 6-6m-4.8-.6 3.2-3.2a4 4 0 0 1 5.7 5.7l-3.2 3.2m-2.1 1.5-3.2 3.2a4 4 0 0 1-5.7-5.7l3.2-3.2"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><path d="M12 15V2m-5 5 5-5 5 5M5 10H3.5v11h17V10H19"/></symbol>
+  <symbol id="filter" viewBox="0 0 24 24"><path d="M2 7h3m5 0h12M2 17h12m5 0h3"/><circle cx="7.5" cy="7" r="2.5"/><circle cx="16.5" cy="17" r="2.5"/></symbol>
+</svg>
+<header id="top">
+  <div class="wrap">
+    <div class="mast">
+      <a class="brand" href="../" aria-label="Организованная Культурность — на главную">
+        <svg viewBox="140 240 800 600" fill="none" stroke="currentColor" stroke-width="31" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="364" cy="540" rx="200" ry="110"/><path d="M 764 264 V816 M 764 540 L 916 264 M 764 540 L 916 816"/></svg>
+        <span>Организованная<br>Культурность</span>
+      </a>
+      <button class="share" type="button" hidden><svg class="i" aria-hidden="true"><use href="#share"/></svg>Поделиться</button>
+    </div>
+    <div class="hero">
+      <div class="bauble" aria-hidden="true"><img src="globe.webp" alt=""><b></b><b></b><b></b><b></b><b></b></div>
+      <div class="intro">
+        <p class="by"><a href="../about/">Константин Мошников</a><svg class="i" aria-hidden="true"><use href="#star"/></svg>2027</p>
+        <h1>Что я хочу<br>на Новый год</h1>
+        <p class="note">Больше всего хочу утюг. Да, правда.<br>А&nbsp;стакану кофе буду рад всегда.</p>
+      </div>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="tools" hidden>
+    <div class="filters" role="group" aria-label="Категории подарков">
+      <button type="button" data-filter="all" aria-pressed="true">Все<span>16</span></button>
+      <button type="button" data-filter="books" aria-pressed="false">Книги<span>7</span></button>
+      <button type="button" data-filter="coffee" aria-pressed="false">Кофе<span>3</span></button>
+      <button type="button" data-filter="tech" aria-pressed="false">Техника<span>5</span></button>
+      <button type="button" data-filter="cinema" aria-pressed="false">Кино<span>1</span></button>
+    </div>
+    <label class="price">
+      <svg class="i" aria-hidden="true"><use href="#filter"/></svg>
+      <select aria-label="Бюджет на подарок">
+        <option value="0">Любой бюджет</option>
+        <option value="500">До 500 ₽</option>
+        <option value="1000">До 1 000 ₽</option>
+        <option value="2000">До 2 000 ₽</option>
+        <option value="5000">До 5 000 ₽</option>
+      </select>
+      <svg class="i down" viewBox="0 0 18 18" aria-hidden="true"><path d="m4 7 5 5 5-5"/></svg>
+    </label>
+  </div>
+  <div class="sr" id="results" role="status"></div>
+  <ul class="grid" aria-label="Список желаний">
+    <li id="gift-iron" class="gift tech g4" data-kind="tech" data-price="4751">
+      <div class="photo">
+        <span class="rank special"><svg aria-hidden="true" class="i"><use href="#star"/></svg>Самый желанный</span>
+        <img src="img/04.webp" alt="" decoding="async" loading="eager">
+      </div>
+      <div class="caption">
+        <h2><a href="https://ozon.ru/t/NBgfeqB" target="_blank" rel="noopener noreferrer">Утюг Tefal с отпаривателем<span class="sr"> — Ozon, новое окно</span></a></h2>
+        <p>Подойдёт и другой утюг.</p>
+      </div>
+      <div class="sale"><strong>4 751 ₽</strong><span>Ozon <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Утюг Tefal с отпаривателем»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-jellyfish" class="gift books g2" data-kind="books" data-price="950">
+      <div class="photo">
+        <span class="rank high"><svg aria-hidden="true" class="i"><use href="#star"/></svg>Очень хочу</span>
+        <img src="img/02.webp" alt="" decoding="async" loading="eager">
+      </div>
+      <div class="caption">
+        <h2><a href="https://www.podpisnie.ru/books/u-meduz-net-ushey/" target="_blank" rel="noopener noreferrer">У медуз нет ушей<span class="sr"> — Подписные издания, новое окно</span></a></h2>
+        <p>Адель Розенфельд</p>
+      </div>
+      <div class="sale"><strong>950 ₽</strong><span>Подписные издания <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «У медуз нет ушей»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-cofix" class="gift coffee g1" data-kind="coffee" data-price="200">
+      <div class="photo">
+        <span class="rank often">Всегда приятно</span>
+        <img src="img/01.webp" alt="" decoding="async" loading="eager">
+      </div>
+      <div class="caption">
+        <h2><a href="https://cofix.global/ru-ru/main/" target="_blank" rel="noopener noreferrer">Кофе в Cofix<span class="sr"> — Cofix, новое окно</span></a></h2>
+        <p>В приложении Cofix откройте «Акции» и выберите кофе в подарок.</p>
+      </div>
+      <div class="sale"><strong>200 ₽</strong><span>Cofix <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Кофе в Cofix»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-cinema" class="gift cinema g5" data-kind="cinema" data-price="500">
+      <div class="photo">
+        <span class="rank high"><svg aria-hidden="true" class="i"><use href="#star"/></svg>Очень хочу</span>
+        <img src="img/05.webp" alt="" decoding="async" loading="eager">
+      </div>
+      <div class="caption">
+        <h2><a href="https://karofilm.ru/giftcards" target="_blank" rel="noopener noreferrer">Подарочная карта КАРО<span class="sr"> — КАРО, новое окно</span></a></h2>
+        <p>Карта сети кинотеатров КАРО</p>
+      </div>
+      <div class="sale"><strong>500 ₽</strong><span>КАРО <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Подарочная карта КАРО»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-butusov" class="gift books g14" data-kind="books" data-price="1600">
+      <div class="photo">
+        <span class="rank high"><svg aria-hidden="true" class="i"><use href="#star"/></svg>Очень хочу</span>
+        <img src="img/14.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://wordorder.ru/catalog-ru/izdatelstvo-poryadok-slov/yuriy-butusov.-balagan-na-ruinah-clone/" target="_blank" rel="noopener noreferrer">Юрий Бутусов. Балаган на руинах<span class="sr"> — Порядок слов, новое окно</span></a></h2>
+        <p>Елена Горфункель</p>
+      </div>
+      <div class="sale"><strong>1 600 ₽</strong><span>Порядок слов <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Юрий Бутусов. Балаган на руинах»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-drip" class="gift coffee g7" data-kind="coffee" data-price="1518">
+      <div class="photo">
+        <span class="rank high"><svg aria-hidden="true" class="i"><use href="#star"/></svg>Очень хочу</span>
+        <img src="img/07.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://ozon.ru/t/LndMqLB" target="_blank" rel="noopener noreferrer">Дрип-кофе Tasty Coffee<span class="sr"> — Ozon, новое окно</span></a></h2>
+        <p>Гватемала Сантьяго, 30 шт. по 11,5 г. Можно и поменьше.</p>
+      </div>
+      <div class="sale"><strong>1 518 ₽</strong><span>Ozon <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Дрип-кофе Tasty Coffee»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-dryer" class="gift tech g3" data-kind="tech" data-price="3347">
+      <div class="photo">
+        <span class="rank high"><svg aria-hidden="true" class="i"><use href="#star"/></svg>Очень хочу</span>
+        <img src="img/03.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://ozon.ru/t/lwEKHvS" target="_blank" rel="noopener noreferrer">Фен для волос<span class="sr"> — Ozon, новое окно</span></a></h2>
+        <p>Подойдёт любая модель.</p>
+      </div>
+      <div class="sale"><strong>3 347 ₽</strong><span>Ozon <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Фен для волос»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-cable" class="gift tech g6" data-kind="tech" data-price="1523">
+      <div class="photo">
+        <span class="rank high"><svg aria-hidden="true" class="i"><use href="#star"/></svg>Очень хочу</span>
+        <img src="img/06.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://ozon.ru/t/QisQWV1" target="_blank" rel="noopener noreferrer">Кабель Apple<span class="sr"> — Ozon, новое окно</span></a></h2>
+        <p>USB-C на Lightning, 1 м, белый</p>
+      </div>
+      <div class="sale"><strong>1 523 ₽</strong><span>Ozon <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Кабель Apple»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-grinder" class="gift coffee g15" data-kind="coffee" data-price="2226">
+      <div class="photo">
+        <span class="rank high"><svg aria-hidden="true" class="i"><use href="#star"/></svg>Очень хочу</span>
+        <img src="img/15.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://ozon.ru/t/1Exw6cn" target="_blank" rel="noopener noreferrer">Кофемолка Bosch<span class="sr"> — Ozon, новое окно</span></a></h2>
+        <p>В списке электрическая, но буду рад любой.</p>
+      </div>
+      <div class="sale"><strong>2 226 ₽</strong><span>Ozon <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Кофемолка Bosch»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-radius" class="gift books g9" data-kind="books" data-price="1056">
+      <div class="photo">
+        <span class="rank later">Нужно, но не срочно</span>
+        <img src="img/09.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://www.podpisnie.ru/books/radius-khrupkosti/" target="_blank" rel="noopener noreferrer">Радиус хрупкости<span class="sr"> — Подписные издания, новое окно</span></a></h2>
+        <p>Ольга Птицева</p>
+      </div>
+      <div class="sale"><strong>1 056 ₽</strong><span>Подписные издания <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Радиус хрупкости»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-schnittke" class="gift books g10" data-kind="books" data-price="1200">
+      <div class="photo">
+        <span class="rank later">Нужно, но не срочно</span>
+        <img src="img/10.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://wordorder.ru/catalog-ru/kino/russkoe-kino/tri-stepeni-svobody.-muzyka-kino-sssr.-alfred-shnitke/" target="_blank" rel="noopener noreferrer">Альфред Шнитке. Три степени свободы<span class="sr"> — Порядок слов, новое окно</span></a></h2>
+        <p>Музыка кино СССР</p>
+      </div>
+      <div class="sale"><strong>1 200 ₽</strong><span>Порядок слов <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Альфред Шнитке. Три степени свободы»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-organizer" class="gift tech g8" data-kind="tech" data-price="633">
+      <div class="photo">
+        <span class="rank later">Нужно, но не срочно</span>
+        <img src="img/08.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://ozon.ru/t/wGFw0ef" target="_blank" rel="noopener noreferrer">Органайзер для проводов<span class="sr"> — Ozon, новое окно</span></a></h2>
+        <p>Для кабелей и зарядок</p>
+      </div>
+      <div class="sale"><strong>633 ₽</strong><span>Ozon <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Органайзер для проводов»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-spring" class="gift books g11" data-kind="books" data-price="1140">
+      <div class="photo">
+        <span class="rank later">Нужно, но не срочно</span>
+        <div class="typebook" aria-hidden="true"><small>Ольга Птицева</small><span>Весна<br>воды</span><i></i></div>
+      </div>
+      <div class="caption">
+        <h2><a href="https://www.podpisnie.ru/books/vesna-vody-kn2/" target="_blank" rel="noopener noreferrer">Весна воды<span class="sr"> — Подписные издания, новое окно</span></a></h2>
+        <p>Ольга Птицева</p>
+      </div>
+      <div class="sale"><strong>1 140 ₽</strong><span>Подписные издания <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Весна воды»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-kadavers" class="gift books g12" data-kind="books" data-price="1260">
+      <div class="photo">
+        <span class="rank later">Нужно, но не срочно</span>
+        <img src="img/12.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://www.podpisnie.ru/books/kadavry-2/" target="_blank" rel="noopener noreferrer">Кадавры<span class="sr"> — Подписные издания, новое окно</span></a></h2>
+        <p>Алексей Поляринов</p>
+      </div>
+      <div class="sale"><strong>1 260 ₽</strong><span>Подписные издания <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Кадавры»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-drive" class="gift tech g16" data-kind="tech" data-price="7699">
+      <div class="photo">
+        <span class="rank later">Нужно, но не срочно</span>
+        <img src="img/16.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://www.dns-shop.ru/product/ea5396ece892ed20/1-tb-vnesnij-hdd-wd-elements-portable-wdbuzg0010bbk-wesn/" target="_blank" rel="noopener noreferrer">Внешний жёсткий диск WD<span class="sr"> — DNS, новое окно</span></a></h2>
+        <p>Elements Portable, 1 ТБ</p>
+      </div>
+      <div class="sale"><strong>7 699 ₽</strong><span>DNS <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Внешний жёсткий диск WD»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+    <li id="gift-chronicles" class="gift books g13" data-kind="books" data-price="867">
+      <div class="photo">
+        <span class="rank idea">Просто идея</span>
+        <img src="img/13.webp" alt="" decoding="async" loading="lazy">
+      </div>
+      <div class="caption">
+        <h2><a href="https://www.podpisnie.ru/books/khroniki-pepel-noy-vesny-kniga-pervaya-magma-ved-m/" target="_blank" rel="noopener noreferrer">Хроники пепельной весны<span class="sr"> — Подписные издания, новое окно</span></a></h2>
+        <p>Анна Старобинец</p>
+      </div>
+      <div class="sale"><strong>867 ₽</strong><span>Подписные издания <svg aria-hidden="true" class="i"><use href="#arrow"/></svg></span></div>
+      <button class="copy" type="button" aria-label="Скопировать ссылку на подарок «Хроники пепельной весны»" title="Скопировать ссылку на подарок" hidden><svg aria-hidden="true" class="i"><use href="#chain"/></svg></button>
+    </li>
+  </ul>
+  <section class="empty" hidden><h2>Подарков с такими условиями нет</h2><button type="button">Сбросить фильтры</button></section>
+  <p class="details">Цены примерные. В магазинах они могут измениться. Если для подарка нужны мои контакты, напишите мне лично.</p>
+</main>
+<footer class="wrap"><a href="../">Организованная Культурность</a><a href="#top">Наверх ↑</a></footer>
+<div class="toast" role="status" hidden></div>
+<dialog aria-labelledby="share-title"><h2 id="share-title">Ссылка для друзей</h2><input readonly aria-label="Ссылка"><form method="dialog"><button>Закрыть</button></form></dialog>
+</body>
+</html>
