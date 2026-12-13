@@ -1,0 +1,25 @@
+name: Проверка публикации
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - name: Проверить страницы, каталоги, поиск и ссылки
+        run: python3 .github/site_check.py
+      - name: Проверить JavaScript
+        run: |
+          for f in sw.js site-content.js assets/*.js wishlist/*.js; do
+            node --check "$f"
+          done

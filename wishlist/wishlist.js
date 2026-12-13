@@ -9,19 +9,46 @@
   let current = 'all';
   let timer;
 
-  function filter(kind) {
-    current = kind;
+  // The number and price of gifts come from the cards. Recount for each budget.
+  const available = new Set(buttons.map(b=>b.dataset.filter));
+  const priceOf = item => {
+    const raw = item.dataset.price || '';
+    const n = Number(raw);
+    if (!/^\d+$/.test(raw) || !Number.isSafeInteger(n)) return null;
+    item.querySelector('.sale strong').textContent = n.toLocaleString('ru-RU') + '\u00a0₽';
+    return n;
+  };
+  const costs = new Map(items.map(item=>[item,priceOf(item)]));
+  const visibleFor = (item,max) => !max || (costs.get(item) !== null && costs.get(item) <= max);
+  function selection() {
+    const url = new URL(page);
+    if (current !== 'all') url.searchParams.set('kind',current);
+    if (Number(budget.value)) url.searchParams.set('max',budget.value);
+    return url;
+  }
+  function filter(kind,edited=true) {
+    current = available.has(kind) ? kind : 'all';
     const max = Number(budget.value);
-    buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === kind));
+    const counts = {all:0};
     let count = 0;
     for (const card of items) {
-      card.hidden = (kind !== 'all' && card.dataset.kind !== kind) ||
-        (max > 0 && Number(card.dataset.price) > max);
+      const match = visibleFor(card,max);
+      if (match) {
+        counts.all++;
+        const key = card.dataset.kind;
+        counts[key] = (counts[key] || 0) + 1;
+      }
+      card.hidden = !match || (current !== 'all' && card.dataset.kind !== current);
       if (!card.hidden) count++;
+    }
+    for (const b of buttons) {
+      b.setAttribute('aria-pressed', b.dataset.filter === current);
+      b.querySelector('span').textContent = counts[b.dataset.filter] || 0;
     }
     $('.empty').hidden = !!count;
     $('#results').textContent = 'Показано подарков — ' + count;
-    if (location.hash.startsWith('#gift-')) history.replaceState(null, '', location.pathname);
+    share.disabled = !count;
+    if (edited) history.replaceState(null,'',selection().href);
   }
   buttons.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter)));
   budget.addEventListener('change', () => filter(current));
@@ -30,22 +57,17 @@
     filter('all');
     buttons[0].focus();
   });
-  function reveal() {
+  function restore() {
+    const params = new URLSearchParams(location.search);
     const target = items.find(i => '#' + i.id === location.hash);
-    if (!target) return;
-    if (target.hidden) {
-      const hash = location.hash;
-      budget.value = '0';
-      filter('all');
-      history.replaceState(null, '', hash);
-    }
-    target.scrollIntoView({block:'center'});
+    const max = params.get('max');
+    budget.value = [...budget.options].some(o=>o.value===max) && !target ? max : '0';
+    filter(target ? 'all' : params.get('kind'),false);
+    if (target) target.scrollIntoView({block:'center'});
   }
-  window.addEventListener('hashchange', reveal);
-  window.addEventListener('pageshow', () => {
-    if (location.hash.startsWith('#gift-')) reveal();
-    else filter(current);
-  });
+  window.addEventListener('hashchange',restore);
+  window.addEventListener('pageshow',restore);
+  window.addEventListener('popstate',restore);
 
   async function copy(url) {
     try {
@@ -66,19 +88,20 @@
   share.addEventListener('click', async () => {
     if (navigator.share) {
       try {
-        await navigator.share({title:document.title, url:page.href});
+        await navigator.share({title:document.title, url:selection().href});
         return;
       } catch (e) {
         if (e.name === 'AbortError') return;
       }
     }
-    await copy(page.href);
+    await copy(selection().href);
   });
   for (const item of items) {
     const button = item.querySelector('.copy');
     button.addEventListener('click', () => copy(page.href + '#' + item.id));
     button.hidden = false;
   }
+  restore();
   share.hidden = false;
   $('.tools').hidden = false;
 })();
