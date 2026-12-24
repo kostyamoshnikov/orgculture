@@ -50,12 +50,12 @@
   var errText = function (c) { return ERR[c] || ERR.internal; };
 
   function tok() { try { return sessionStorage.getItem(TOKEN_KEY) || sessionStorage.getItem('orgculture-cms-session-v1') || ''; } catch (e) { return ''; } }
-  function setTok(t) { if(!t){try{if(sessionStorage.getItem('orgculture-cms-session-v1')){fetch(API+'?r=cms.session.end',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+sessionStorage.getItem('orgculture-cms-session-v1')},body:'{}'}).catch(function(){});sessionStorage.removeItem('orgculture-cms-session-v1');}}catch(e){}} try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
+  function setTok(t) { if(!t){try{if(sessionStorage.getItem('orgculture-cms-session-v1')){fetch(API+'?r=cms.session.end',{method:'POST',headers:{'Content-Type':'application/json','X-Orgculture-Session':sessionStorage.getItem('orgculture-cms-session-v1')},body:'{}'}).catch(function(){});sessionStorage.removeItem('orgculture-cms-session-v1');}}catch(e){}} try { if (t) sessionStorage.setItem(TOKEN_KEY, t); else sessionStorage.removeItem(TOKEN_KEY); } catch (e) {} }
 
   function api(route, body, query) {
     var headers = {};
     if (body) headers['Content-Type'] = 'application/json';
-    if (tok()) headers.Authorization = 'Bearer ' + tok();
+    if (tok()) headers['X-Orgculture-Session'] = tok();
     const epoch=state.session;
     var q = '';
     if (query) Object.keys(query).forEach(function (k) { q += '&' + encodeURIComponent(k) + '=' + encodeURIComponent(query[k]); });
@@ -78,7 +78,7 @@
     state.session++;
     $('adm-app').hidden = true; $('adm-login').hidden = false;
     state.orders=[];state.leads=[];state.clients=[];state.filter='attention';state.search='';
-    for(const id of ['ov-body','or-list','ld-list','cl-list','st-body','pd-list','nf-status','adm-status'])$(id).textContent='';
+    for(const id of ['ov-body','or-list','ld-list','cl-list','st-body','pd-list','adm-status'])$(id).textContent='';
     for(const id of ['or-search','cl-query','ld-query','ld-filter'])$(id).value='';
     $('new-form').reset();window.deskTouches.use('');
   }
@@ -116,7 +116,7 @@
         state.readOnly=(await api('cms.capabilities')).mode==='read_only';
       }else {window.deskTouches.use('');state.readOnly=false;}
       $('adm-login').hidden = true; $('adm-app').hidden = false;
-      $('new-form').querySelectorAll('input,button,select,textarea').forEach(n=>n.disabled=state.readOnly);
+      $('new-form').querySelectorAll('input,button,select,textarea').forEach(n=>n.disabled=true);
       navigate();loadAll();
       if(state.readOnly)status('adm-status','Доступен только просмотр.');
     }catch(e){showLogin();status('adm-login-status',errText(e.code),'error');}
@@ -430,25 +430,20 @@
         status('nf-status', 'Счёт ' + d.order.id + ' создан' + (d.mailed ? ', письмо отправлено.' : '. Ссылка: ' + d.order.link), 'ok');
         $('new-form').reset(); sync();
         loadOrders(); loadOverview();
-      }).catch(function (e) { status('nf-status', errText(e.code), 'error'); }).finally(function(){state.sending=false;button.disabled=state.readOnly;});
+      }).catch(function (e) { status('nf-status', errText(e.code), 'error'); }).finally(function(){state.sending=false;button.disabled=true;});
     });
   }
 
   function start() {
     if (!API) { status('adm-status', 'ACCOUNT_API в gen.py не задан — админка подключится после выкладки функции.'); $('adm-app').hidden = false; return; }
-    $('adm-login').addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      status('adm-login-status', 'Вхожу…');
-      api('admin.login', { password: $('adm-password').value }).then(function (d) { setTok(d.token); $('adm-password').value = ''; status('adm-login-status', ''); showApp(); })
-        .catch(function (e) { status('adm-login-status', errText(e.code), 'error'); });
-    });
+    $('adm-login').addEventListener('submit', function(ev){ev.preventDefault();location.href='team/#admin';});
     $('adm-logout').addEventListener('click', function () { setTok(''); showLogin(); });
     $('or-search').addEventListener('input', function () { state.search = val('or-search'); renderOrders(); });
     window.addEventListener('hashchange', navigate);
     $('ld-query').addEventListener('input',()=>renderLeads(state.leads));
     $('ld-filter').addEventListener('change',()=>renderLeads(state.leads));
     $('cl-query').addEventListener('input',()=>renderClients(state.clients));
-    initNewForm();
+    $('new-form').replaceChildren(Object.assign(document.createElement('p'),{textContent:'Выставление счетов будет доступно после подключения ЮKassa.'}));
     if (tok()) showApp(); else showLogin();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

@@ -66,7 +66,7 @@
   async function api(route,body,params={}){
     const base=endpoint;
     const u=new URL(base,location.href);u.search=new URLSearchParams({r:'cms.'+route,...params});
-    const r=await fetch(u,{method:body===undefined?'GET':'POST',headers:{...(S.token?{Authorization:'Bearer '+S.token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
+    const r=await fetch(u,{method:body===undefined?'GET':'POST',headers:{...(S.token?{'X-Orgculture-Session':S.token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{})},body:body===undefined?undefined:JSON.stringify(body),cache:'no-store'});
     const d=await r.json().catch(()=>{throw new Error('Сервер не вернул данные. Проверьте подключение к API.');});if(!r.ok){if(r.status===401&&route!=='session.start'&&route!=='session.end'){logout(false);$('#cms-login-note').textContent='Сессия завершена. Войдите ещё раз.';}if(d.reason==='confirmation_required')throw new Error('Отметить явку можно после подтверждения участия.');if(d.reason==='event_unavailable')throw new Error('Событие недоступно. Обновите список событий.');if(d.reason==='project_required')throw new Error('Для обязательства выберите связанный проект.');if(d.field==='end')throw new Error('Окончание должно быть позже или совпадать с началом.');const names={crm_conflict:'Карточка уже изменена. Обновите её перед сохранением.',forbidden:'Для этого действия недостаточно прав.',validation_failed:'Проверьте заполнение полей.',cms_read_only:'Сейчас доступен только просмотр.'};throw new Error((d.message||names[d.error]||d.error)+(d.field?' Поле: '+d.field:'')+(d.reason?' · '+d.reason:''));}return d;
   }
   const key=n=>'ok-work:'+S.staff.id+':'+n;
@@ -1085,6 +1085,9 @@
       const active=a.hash===(tasks?'#crm&pending=1':'#'+parent);
       if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
       a.classList.toggle('desk-parent',a.hash==='#'+main);
+    }
+    if(['content','settings','media'].includes(screen)&&S.cap?.modules?.composer===false){
+      replaceContent(view,heading('Редактор сайта'),caption('Редактор будет доступен после синхронизации с опубликованной версией.'),link('К рабочим разделам →','#home'));return;
     }
     window.deskTouches.open(tasks?'task':screen);
     window.scrollTo({top:0,behavior:'instant'});

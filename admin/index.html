@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.json">
 <script>window.OK_ACCOUNT={"api": "https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo", "lang": "ru", "root": "../"};</script>
 <script src="../assets/touch.js?v=112" defer></script>
-<script src="../assets/admin.js?v=112" defer></script>
+<script src="../assets/admin.js?v=115" defer></script>
 <link rel="stylesheet" href="../assets/desk.css?v=112">
 <script src="../assets/login-service.js?v=1" defer></script>
 </head>
@@ -53,14 +53,9 @@
     <noscript><p class="ok-note">Админка работает только с JavaScript.</p></noscript>
 
     <form class="brief-form ok-narrow" id="adm-login" hidden>
-      <h2>Вход в админку</h2>
-      <p>Для работы с заявками и CRM используйте <a href="team/#admin">личный вход команды</a>.</p>
-      <div class="brief-field full">
-          <label for="adm-password">Пароль</label>
-          <input class="ym-disable-keys" type="password" id="adm-password" autocomplete="current-password" required>
-          
-        </div>
-      <button type="submit" class="btn-line">Войти</button>
+      <h2>Рабочий кабинет</h2>
+      <p>Владелец входит по коду из письма. Для команды доступен вход по логину и паролю.</p>
+      <a class="btn-line" href="team/#admin">Войти в кабинет →</a>
       <p class="review-form-status ok-status" id="adm-login-status" role="status" aria-live="polite"></p>
     </form>
 

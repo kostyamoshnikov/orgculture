@@ -31,7 +31,7 @@
 (function () {
   'use strict';
   var CFG = window.OK_ACCOUNT || {};
-  var API = CFG.api || '';
+  var API = CFG.api || 'https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo';
   // Menu controls share this script on both locales.
   const button=document.querySelector('label.burger[for="nav-toggle"]');
   const menu=document.getElementById('nav-toggle');
@@ -210,7 +210,7 @@
     if (opts.query) Object.keys(opts.query).forEach(function (k) { q += '&' + encodeURIComponent(k) + '=' + encodeURIComponent(opts.query[k]); });
     var headers = {};
     if (opts.body) headers['Content-Type'] = 'application/json';
-    if (opts.auth !== false && token()) headers.Authorization = 'Bearer ' + token();
+    if (opts.auth !== false && token()) headers['X-Orgculture-Session'] = token();
     return fetch(API + q, { method: opts.body ? 'POST' : 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (data) {
@@ -267,7 +267,7 @@
   }
   function noteApi(down) { if (down) showOutage(); }
   function checkOutage() {
-    if (!API || !needsApi()) return;
+    if (!API || !needsApi() || page==='pay' || page==='pay-order' || $('brief-form')) return;
     var done = false;
     var finish = function (down) { if (done) return; done = true; noteApi(down); };
     setTimeout(function () { finish(true); }, 6000);
@@ -337,7 +337,7 @@
     if (!API) { var off = $('ok-offline'); if (off) { off.textContent = S.offline; off.hidden = false; } return; }
     var params = new URLSearchParams(location.search);
     var next = params.get('next') || '';
-    if (!/^\/[^\/]/.test(next) && next !== '/') next = '';
+    if (!/^\/[^/\\]/.test(next) || /[\x00-\x1f\\]/.test(next)) next = '';
     if (token()) { finishLogin(); return; }
     box.hidden = false;
     var panes = ['login', 'register', 'codelogin', 'forgot', 'code'];
@@ -775,8 +775,8 @@
     if (page === 'account') initAuth();
     else if (page === 'account-dashboard') initDashboard();
     else if (page === 'account-reset') initReset();
-    else if (page === 'pay') initPay();
-    else if (page === 'pay-order') initOrder();
+    else if (page === 'pay' && CFG.paymentReady === true) initPay();
+    else if (page === 'pay-order' && CFG.paymentReady === true) initOrder();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
