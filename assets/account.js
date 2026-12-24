@@ -68,7 +68,7 @@
       login_link: 'Войти или зарегистрироваться →', paying_as: 'Оплачивает: {email}',
       redirect: 'Перехожу на страницу оплаты ЮKassa…',
       order_amount: 'Сумма', order_status: 'Статус', order_payer: 'Плательщик', order_note: 'Комментарий',
-      order_paid_title: 'Оплата получена. Спасибо!', order_paid_text: 'Письмо-подтверждение уже в почте. Чек из «Мой налог» придёт отдельным письмом, свяжусь в течение двух рабочих дней.',
+      order_paid_title: 'Оплата получена. Спасибо!', order_paid_text: 'Статус заказа сохранён. Чек из «Мой налог» придёт отдельным письмом, свяжусь в течение двух рабочих дней.',
       order_waiting: 'Проверяю оплату…', order_pending_long: 'ЮKassa ещё не подтвердила оплату. Если вы оплатили — подождите пару минут и обновите страницу; если нет — оплатите ниже.',
       order_canceled: 'Счёт отменён. Если это ошибка — напишите мне.',
       order_refunded: 'По заказу оформлен возврат.',
@@ -101,7 +101,7 @@
       login_link: 'Sign in or sign up →', paying_as: 'Paying as: {email}',
       redirect: 'Opening the YooKassa payment page…',
       order_amount: 'Amount', order_status: 'Status', order_payer: 'Payer', order_note: 'Comment',
-      order_paid_title: 'Payment received. Thank you!', order_paid_text: 'The confirmation is in your inbox. The “My Tax” receipt will follow in a separate email; I will be in touch within two business days.',
+      order_paid_title: 'Payment received. Thank you!', order_paid_text: 'Your order status has been updated. The “My Tax” receipt will follow in a separate email; I will be in touch within two business days.',
       order_waiting: 'Checking the payment…', order_pending_long: 'YooKassa has not confirmed the payment yet. If you have paid, wait a couple of minutes and reload; if not, pay below.',
       order_canceled: 'This invoice has been cancelled. If that is a mistake, write to me.',
       order_refunded: 'A refund has been issued for this order.',
@@ -692,7 +692,12 @@
   // ── /pay/order/ ────────────────────────────────────────────────
   function initOrder() {
     var params = new URLSearchParams(location.search);
-    var id = params.get('id') || '', k = params.get('k') || '';
+    var id=params.get('id')||'', ref='oc.order.'+id;
+    var k=new URLSearchParams(location.hash.slice(1)).get('k') || params.get('k') || ssGet(ref) || '';
+    if (k && /^OK-\d{4}-\d{4,6}$/.test(id)) {
+      ssSet(ref,k);
+      history.replaceState(null,'',location.pathname+'?id='+encodeURIComponent(id));
+    }
     if (!API) return;
     if ($('order-info')) $('order-info').hidden = true;
     if (!id) { status('order-status', errText('order_not_found'), 'error'); return; }
@@ -700,7 +705,7 @@
     var tries = 0;
     var query = { id: id }; if (k) query.k = k;
 
-    function render(o, payment) {
+    function render(o, payment, canPay) {
       $('order-h').textContent = o.title;
       var card = $('order-card'); card.textContent = ''; card.hidden = false;
       var dl = el('dl', { cls: 'ok-kv' }, [
@@ -726,6 +731,8 @@
         status('order-status', LANG === 'en' ? 'Companies and sole traders use separate contracts.' : 'Для организаций и ИП действует отдельный договор.');
         return;
       }
+      if(!canPay){$('order-pay').hidden=true;status('order-status',S.payments_not_configured||ERR.payments_not_configured);return;}
+      if(o.test)card.appendChild(el('p',{cls:'ok-note',text:LANG==='en'?'Test order. No real charge.':'Тестовый заказ. Деньги не спишутся.'}));
       payer.set(o.payer);
       $('order-pay').hidden = false;
       if (payment && payment.status === 'pending' && tries < 20) {
@@ -736,7 +743,7 @@
       } else status('order-status', '');
     }
     function load() {
-      api('pay.status', { query: query }).then(function (d) { if (d.order.key) k = d.order.key; render(d.order, d.payment); })
+      api('pay.status', { body: query }).then(function (d) { if (d.order.key) k = d.order.key; render(d.order, d.payment, d.canPay===true); })
         .catch(function (e) { status('order-status', errText(e.code), 'error'); });
     }
     status('order-status', S.loading);
@@ -776,7 +783,7 @@
     else if (page === 'account-dashboard') initDashboard();
     else if (page === 'account-reset') initReset();
     else if (page === 'pay' && CFG.paymentReady === true) initPay();
-    else if (page === 'pay-order' && CFG.paymentReady === true) initOrder();
+    else if (page === 'pay-order') initOrder();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

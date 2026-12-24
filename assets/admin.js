@@ -42,8 +42,8 @@
     email_invalid: 'Проверьте почту клиента.', amount_invalid: 'Проверьте сумму.', title_required: 'Укажите название или выберите услугу.',
     company_required: 'Укажите название ИП или организации.', inn_invalid: 'ИНН не прошёл проверку.',
     order_not_found: 'Заказ не найден.', order_not_payable: 'Заказ уже оплачен или отменён.', order_not_cancelable: 'Отменить можно только неоплаченный.',
-    order_not_paid: 'Заказ не оплачен.', order_not_refundable: 'Возврат возможен только по оплаченному заказу.', receipt_url_invalid: 'Нужна ссылка https://… на чек из «Мой налог».',
-    no_payment: 'По заказу ещё не было платежа.', payment_not_found: 'ЮKassa не нашла платёж.', mail_failed: 'Письмо не ушло — проверьте MAIL_URL.',
+    order_not_paid: 'Заказ не оплачен.', order_not_refundable: 'Возврат возможен только по оплаченному заказу.', agreement_required:"Подтвердите согласование заказа.",test_owner_only:"Тестовый счёт доступен только владельцу.",refund_unconfirmed:"Проверьте статус возврата в ЮKassa.",receipt_url_invalid: 'Нужна ссылка https://… на чек из «Мой налог».',
+    no_payment: 'По заказу ещё не было платежа.', payment_not_found: 'ЮKassa не нашла платёж.', mail_failed: 'Почтовый сервис не подтвердил отправку. Проверьте адрес и статус письма.',
     payments_not_configured: 'Реквизиты ЮKassa не заданы.', yookassa_unreachable: 'ЮKassa не отвечает.', yookassa_rejected: 'ЮKassa отклонила запрос — подробности в логе функции.',
     lead_not_found: 'Заявка не найдена.', storage_busy: 'Хранилище занято — повторите.', network: 'Нет связи с функцией.', internal: 'Ошибка функции — смотрите логи.'
   };
@@ -126,12 +126,19 @@
 
   // ── обзор ───────────────────────────────────────────────────────
   var ATT = {
+    check_payment:a=>'Проверьте оплату или возврат по заказу '+a.id,
+    check_mail:a=>'Проверьте отправку подтверждения по заказу '+a.id,
     npd_todo: function (a) { return 'Чек НПД не выбит: ' + a.id + ' · ' + rub(a.amount) + ' · оплачено ' + dt(a.since); },
     npd_cancel_todo: function (a) { return 'Аннулировать чек после возврата: ' + a.id; },
     amount_mismatch: function (a) { return 'Сумма у ЮKassa не совпала с заказом: ' + a.id + ' — проверьте в кабинете ЮKassa'; },
     leads_new: function (a) { return 'Новые заявки: ' + a.count; }
   };
   function renderOverview(d) {
+    state.canBill=!state.readOnly&&['test','live'].includes(d.paymentsMode);
+    $('new-form').hidden=!state.canBill;
+    $('invoice-state').textContent=!state.canBill?'Выставление счетов пока выключено.':d.paymentsMode==='test'?'Тестовый режим. Доступен только адрес владельца. Списаний нет.':'Выберите согласованную услугу. Для каждого месяца продвижения нужен отдельный счёт.';
+    $('new-form').querySelectorAll('input,button,select,textarea').forEach(n=>n.disabled=!state.canBill);
+
     var box = $('ov-body'); box.textContent = '';
     var c=d.counts;
     box.appendChild(el('div',{cls:'desk-metrics'},[
@@ -159,7 +166,7 @@
 
   // ── заказы ──────────────────────────────────────────────────────
   var FILTERS = [['attention', 'Требуют действия'], ['all', 'Все'], ['awaiting_payment', 'Ждут оплаты'], ['paid', 'Оплачены'], ['refunded', 'Возвраты'], ['canceled', 'Отменены']];
-  function needsAction(o) { return o.npd && (o.npd.status === 'todo' || o.npd.status === 'cancel_todo'); }
+  function needsAction(o) { return o.review||o.refundPending||(o.status==='paid'&&o.confirmation&&o.confirmation!=='accepted')||o.npd && (o.npd.status === 'todo' || o.npd.status === 'cancel_todo'); }
   function renderFilters() {
     var fr = $('or-filters'); fr.textContent = '';
     FILTERS.forEach(function (f) {
@@ -193,7 +200,10 @@
     var meta = [o.id, rub(o.amount), o.kind === 'invoice' ? 'счёт из админки' : 'оплата с сайта', 'создан ' + dt(o.createdAt)];
     if (o.paidAt) meta.push('оплачен ' + dt(o.paidAt));
     if (o.yk && o.yk.income != null) meta.push('на счёт ' + rub(o.yk.income) + ' (' + (o.yk.method || '—') + ')');
-    if (o.yk && o.yk.test) meta.push('ТЕСТ');
+    if (o.test) meta.push('ТЕСТ');
+    if(o.review)meta.push(o.review==='late'?'Оплачен после отмены. Нужна проверка.':'Повторная оплата. Нужна проверка.');
+    if(o.refundPending)meta.push('Ожидается подтверждение возврата');
+    if(o.confirmation)meta.push(({accepted:'Почтовый сервис принял письмо',failed:'Письмо не отправлено',unknown:'Нужно проверить отправку письма'})[o.confirmation]||'Подтверждение ожидает отправки');
     if (o.refund) meta.push('возврат ' + rub(o.refund.amount) + ' ' + dt(o.refund.at));
     if (o.accountDeleted) meta.push('кабинет удалён');
     var card = el('article', { cls: 'ok-order-row', id: 'order-' + o.id }, [
@@ -207,6 +217,11 @@
       (navigator.clipboard ? navigator.clipboard.writeText(o.link) : Promise.reject()).then(function () { status(sid, 'Ссылка скопирована.', 'ok'); }, function () { status(sid, o.link); });
     });
     actions.appendChild(copy);
+    if(o.status==='paid'&&['pending','failed'].includes(o.confirmation)){
+      const retry=el('button',{type:'button',cls:'btn-line',text:'Отправить подтверждение'});
+      retry.onclick=()=>act(o,'admin.order-notify',null,sid,'Подтверждение отправлено.');
+      actions.appendChild(retry);
+    }
     if (o.status === 'awaiting_payment') {
       var resend = el('button', { type: 'button', cls: 'btn-line', text: 'Отправить письмо ещё раз' });
       resend.addEventListener('click', function () { act(o, 'admin.order-resend', null, sid, 'Письмо отправлено.'); });
@@ -232,8 +247,8 @@
       var save = el('button', { type: 'button', cls: 'btn-line', text: o.npd.status === 'done' ? 'Обновить ссылку на чек' : 'Чек выбит — отправить клиенту' });
       save.addEventListener('click', function () { act(o, 'admin.order-npd', { receiptUrl: input.value.trim() }, sid, 'Чек отмечен, клиенту ушло письмо.'); });
       var hint = o.payer && o.payer.type === 'business'
-        ? 'В «Мой налог»: «Новая продажа» → услуга «' + o.title + '», ' + rub(o.amount) + ', покупатель — юрлицо/ИП, ИНН ' + o.payer.inn + ' (' + o.payer.company + '). Затем «Поделиться» → ссылка.'
-        : 'В «Мой налог»: «Новая продажа» → услуга «' + o.title + '», ' + rub(o.amount) + ', покупатель — физлицо. Затем «Поделиться» → ссылка.';
+        ? 'В «Мой налог»: «Новая продажа» → услуга «' + o.title + '», ' + rub(o.amount-(o.refund?.amount||0)) + ', покупатель — юрлицо/ИП, ИНН ' + o.payer.inn + ' (' + o.payer.company + '). Затем «Поделиться» → ссылка.'
+        : 'В «Мой налог»: «Новая продажа» → услуга «' + o.title + '», ' + rub(o.amount-(o.refund?.amount||0)) + ', покупатель — физлицо. Затем «Поделиться» → ссылка.';
       card.appendChild(el('p', { cls: 'ok-note', text: hint }));
       card.appendChild(el('div', { cls: 'ok-inline' }, [el('label', { 'for': rid, cls: 'visually-hidden', text: 'Ссылка на чек ' + o.id }), input, save]));
     }
@@ -244,13 +259,13 @@
       card.appendChild(el('div', { cls: 'ok-actions' }, [done]));
     }
     // Возврат
-    if (o.status === 'paid') {
+    if (o.status === 'paid'&&!o.refundPending) {
       var aid = 'ra-' + o.id, rsn = 'rr-' + o.id;
       var amount = el('input', { type: 'number', id: aid, cls: 'ym-disable-keys', min: '1', max: String(o.amount), step: '1', value: String(o.amount) });
       var reason = el('input', { type: 'text', id: rsn, cls: 'ym-disable-keys', placeholder: 'Причина (для себя)' });
       var ref = el('button', { type: 'button', cls: 'btn-line ok-btn-danger', text: 'Вернуть деньги' });
       ref.addEventListener('click', function () {
-        if (ref.getAttribute('data-armed') !== '1') { ref.setAttribute('data-armed', '1'); ref.textContent = 'Вернуть ' + rub(amount.value) + '? Нажмите ещё раз'; return; }
+        if(!Number.isSafeInteger(Number(amount.value))||Number(amount.value)<1||Number(amount.value)>o.amount){status(sid,'Проверьте сумму возврата.','error');return;} if (ref.getAttribute('data-armed') !== amount.value) { ref.setAttribute('data-armed', amount.value); ref.textContent = 'Вернуть ' + rub(amount.value) + '? Нажмите ещё раз'; return; }
         act(o, 'admin.order-refund', { amount: Number(amount.value), reason: reason.value }, sid, 'Возврат оформлен в ЮKassa.');
       });
       var det = el('details', {}, [el('summary', { cls: 'ok-note', text: 'Возврат' }), el('div', { cls: 'ok-inline' }, [
@@ -410,27 +425,23 @@
     var sel = $('nf-service');
     sel.addEventListener('change', function () {
       var o = sel.options[sel.selectedIndex];
-      if (o && o.getAttribute('data-price') && !val('nf-amount')) $('nf-amount').value = o.getAttribute('data-price');
+      $('nf-amount').value=o?.getAttribute('data-price')||'';
     });
-    var radios = document.querySelectorAll('input[name="nf-payer-type"]');
-    function sync() { var b = document.querySelector('input[name="nf-payer-type"]:checked'); $('nf-business').hidden = !(b && b.value === 'business'); }
-    radios.forEach(function (r) { r.addEventListener('change', sync); }); sync();
     $('new-form').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      var b = document.querySelector('input[name="nf-payer-type"]:checked');
-      var payer = b && b.value === 'business' ? { type: 'business', company: val('nf-company'), inn: val('nf-inn').replace(/\D/g, '') } : { type: 'person' };
-      if(state.sending||state.readOnly)return;
+      if(state.sending||state.readOnly||!state.canBill||!ev.target.reportValidity())return;
+      const payer={type:'person'};
       state.sending=true;
       var button=$('new-form').querySelector('button[type=submit]');button.disabled=true;
       status('nf-status', 'Создаю…');
       api('admin.order-create', {
-        email: val('nf-email'), name: val('nf-name'), serviceId: sel.value || undefined, title: val('nf-title'),
+        email: val('nf-email'), name: val('nf-name'), serviceId: sel.value || undefined, agreed:$('nf-agreed').checked,
         amount: Number(val('nf-amount')), note: val('nf-note'), lang: $('nf-lang').value, payer: payer, send: $('nf-send').checked
       }).then(function (d) {
-        status('nf-status', 'Счёт ' + d.order.id + ' создан' + (d.mailed ? ', письмо отправлено.' : '. Ссылка: ' + d.order.link), 'ok');
-        $('new-form').reset(); sync();
+        status('nf-status', 'Счёт ' + d.order.id + ' создан' + (d.mailed ? ', письмо принято почтовым сервисом.' : '. Ссылка: ' + d.order.link), 'ok');
+        $('new-form').reset();
         loadOrders(); loadOverview();
-      }).catch(function (e) { status('nf-status', errText(e.code), 'error'); }).finally(function(){state.sending=false;button.disabled=true;});
+      }).catch(function (e) { status('nf-status', errText(e.code), 'error'); }).finally(function(){state.sending=false;button.disabled=!state.canBill;});
     });
   }
 
@@ -443,7 +454,7 @@
     $('ld-query').addEventListener('input',()=>renderLeads(state.leads));
     $('ld-filter').addEventListener('change',()=>renderLeads(state.leads));
     $('cl-query').addEventListener('input',()=>renderClients(state.clients));
-    $('new-form').replaceChildren(Object.assign(document.createElement('p'),{textContent:'Выставление счетов будет доступно после подключения ЮKassa.'}));
+    $('new-form').hidden=true;initNewForm();
     if (tok()) showApp(); else showLogin();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

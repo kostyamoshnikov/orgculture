@@ -33,7 +33,7 @@
 <link rel="manifest" href="../manifest.json">
 <script>window.OK_ACCOUNT={"api": "https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo", "lang": "ru", "root": "../"};</script>
 <script src="../assets/touch.js?v=112" defer></script>
-<script src="../assets/admin.js?v=115" defer></script>
+<script src="../assets/admin.js?v=116" defer></script>
 <link rel="stylesheet" href="../assets/desk.css?v=112">
 <script src="../assets/login-service.js?v=1" defer></script>
 </head>
@@ -77,7 +77,7 @@
 
       <section class="ok-block" id="new" aria-labelledby="new-h">
         <h2 class="ok-h2" id="new-h">Новый счёт</h2>
-        <p class="ok-note">Счёт на согласованную сумму. Клиенту уходит письмо со ссылкой на оплату; если у него есть кабинет на эту почту — заказ появится и там.</p>
+        <p class="ok-note" id="invoice-state">Проверяю доступность оплаты…</p>
         <form class="brief-form ok-narrow" id="new-form" novalidate>
           <div class="brief-field full">
           <label for="nf-email">Почта клиента <span class="req-mark">*</span></label>
@@ -85,44 +85,17 @@
           
         </div>
           <div class="brief-field full">
-          <label for="nf-name">Имя или название (для себя)</label>
+          <label for="nf-name">Имя клиента</label>
           <input class="ym-disable-keys" type="text" id="nf-name" autocomplete="off">
           
         </div>
-          <div class="brief-field full"><label for="nf-service">Услуга из КП</label>
-            <select class="ym-disable-keys" id="nf-service"><option value="">— своё название —</option><option value="site" data-price="30000">Разработка сайта — 30 000 ₽</option><option value="bots" data-price="10000">Боты (Telegram и VK) — 10 000 ₽</option><option value="autopost" data-price="10000">Автопостинг через Telegram-бота — 10 000 ₽</option><option value="analytics" data-price="5000">Создание собственной системы аналитики — 5 000 ₽</option><option value="smm" data-price="30000">Ведение и продвижение — 30 000 ₽</option></select></div>
-          <div class="brief-field full">
-          <label for="nf-title">Название в счёте</label>
-          <input class="ym-disable-keys" type="text" id="nf-title" autocomplete="off" aria-describedby="nf-title-hint">
-          <span class="field-hint" id="nf-title-hint">Если пусто — название услуги из КП.</span>
-        </div>
-          <div class="brief-field full">
-          <label for="nf-amount">Сумма, ₽ <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="number" id="nf-amount" autocomplete="off" inputmode="numeric" min="1" step="1" required>
-          
-        </div>
+          <div class="brief-field full"><label for="nf-service">Услуга по оферте</label>
+          <select id="nf-service" required><option value="">Выберите согласованный пакет</option><option value="site" data-price="30000">Разработка сайта</option><option value="bots" data-price="10000">Бот для Telegram или VK</option><option value="autopost" data-price="10000">Автопостинг через Telegram</option><option value="analytics" data-price="5000">Аналитика сайта</option><option value="smm" data-price="30000">Ведение и продвижение</option></select></div>
+          <div class="brief-field full"><label for="nf-amount">Стоимость пакета, ₽</label><input id="nf-amount" type="number" readonly required></div>
           <div class="brief-field full"><label for="nf-note">Комментарий для клиента</label><textarea class="ym-disable-keys" id="nf-note" rows="3"></textarea></div>
           <div class="brief-field full"><label for="nf-lang">Язык письма</label><select class="ym-disable-keys" id="nf-lang"><option value="ru">Русский</option><option value="en">English</option></select></div>
-          <fieldset class="ok-fieldset" id="nf-payer">
-      <legend>Кто платит</legend>
-      <label class="ok-radio"><input class="ym-disable-keys" type="radio" name="nf-payer-type" value="person" checked> Физическое лицо</label>
-      <label class="ok-radio"><input class="ym-disable-keys" type="radio" name="nf-payer-type" value="business"> ИП или организация</label>
-      <div class="ok-business" id="nf-business" hidden>
-        <div class="brief-grid">
-          <div class="brief-field full">
-          <label for="nf-company">Название ИП или организации <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="nf-company" autocomplete="organization">
-          
-        </div>
-          <div class="brief-field full">
-          <label for="nf-inn">ИНН <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="nf-inn" aria-describedby="nf-inn-hint" inputmode="numeric" maxlength="14">
-          <span class="field-hint" id="nf-inn-hint">ИНН нужен для чека: самозанятый указывает ИНН покупателя, если платит ИП или организация.</span>
-        </div>
-        </div>
-      </div>
-    </fieldset>
-          <label class="review-form-consent" for="nf-send"><input class="ym-disable-keys" type="checkbox" id="nf-send" checked><span>Отправить письмо со ссылкой</span></label>
+          <label class="review-form-consent" for="nf-agreed"><input type="checkbox" id="nf-agreed" required><span>Заказчик — физическое лицо. Пакет, результат и сроки согласованы.</span></label>
+          <label class="review-form-consent" for="nf-send"><input class="ym-disable-keys" type="checkbox" id="nf-send"><span>Отправить письмо со ссылкой</span></label>
           <button type="submit" class="btn-line">Создать счёт</button>
           <p class="review-form-status ok-status" id="nf-status" role="status" aria-live="polite"></p>
         </form>
