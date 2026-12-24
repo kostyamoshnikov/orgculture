@@ -1,0 +1,24 @@
+name: Сценарии посетителя RU и EN
+on:
+  workflow_run:
+    workflows: ["pages-build-deployment"]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/qa" --ignore-scripts --no-save --no-audit --no-fund playwright-core@1.56.1
+      - name: Проверить живой сайт без отправки писем и платежей
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/qa/node_modules"
+          export CHROME_PATH="$(command -v google-chrome)"
+          node .github/journeys.cjs
