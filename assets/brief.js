@@ -80,7 +80,7 @@
   actions.append(open, copy);
   panel.append(title, text, actions);
   // Explicit opt-in once the verified account backend supports durable receipts.
-  const endpoint=window.OK_ACCOUNT?.api;
+  const endpoint=window.OK_BRIEF_API || window.OK_ACCOUNT?.api;
   if (endpoint==='https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo' && crypto.randomUUID) {
     const api=route=>endpoint+'?r='+route;
     const options=()=>({credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});

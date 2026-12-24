@@ -97,7 +97,11 @@
   form.addEventListener('input',filter);
   form.addEventListener('change',filter);
   form.addEventListener('submit',e=>{ e.preventDefault(); filter(); });
-  form.addEventListener('reset',()=>requestAnimationFrame(filter));
+  form.addEventListener('reset',()=>{
+    // Native controls restore their defaults only after reset handlers finish.
+    // Use a task so this also works in inactive tabs and off-screen frames.
+    setTimeout(filter,0);
+  });
   window.addEventListener('hashchange',reveal);
   form.hidden = count.hidden = false;
   index(); filter();
