@@ -201,7 +201,25 @@
   function token() { return lsGet('ok_token') || ''; }
   function favCache() { try { return JSON.parse(lsGet('ok_favs') || '[]'); } catch (e) { return []; } }
   function setFavCache(list) { lsSet('ok_favs', JSON.stringify((list || []).map(function (f) { return f.t + ':' + f.s; }))); }
-  function signOutLocal() { lsDel('ok_token'); lsDel('ok_favs'); lsDel('ok_pending'); ssDel('ok_fav_queue'); }
+  function forgetInvoices() {
+    try {
+      Object.keys(sessionStorage).filter(function (k) { return k.startsWith('oc.order.'); })
+        .forEach(ssDel);
+    } catch (e) {}
+  }
+  function signOutLocal() {
+    forgetInvoices();
+    lsDel('ok_token'); lsDel('ok_favs'); lsDel('ok_pending'); ssDel('ok_fav_queue');
+  }
+  // Also clear this tab's invoice links when another tab signs out or changes account.
+  window.addEventListener('storage', function (e) {
+    if (e.key !== null && (e.key !== 'ok_token' || !e.oldValue || e.oldValue === e.newValue)) return;
+    forgetInvoices();
+    if (page === 'account-dashboard' || page === 'pay-order') location.replace(url('account/'));
+  });
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && (page === 'pay-order' || page === 'account-dashboard')) location.reload();
+  });
 
   // ── запрос к функции ────────────────────────────────────────────
   function api(route, opts) {
@@ -702,6 +720,23 @@
     if ($('order-info')) $('order-info').hidden = true;
     if (!id) { status('order-status', errText('order_not_found'), 'error'); return; }
     var payer = initPayer('op');
+    function recoverOrder() {
+      ssDel(ref);
+      $('order-pay').hidden = true;
+      $('order-card').hidden = true;
+      var english = LANG === 'en';
+      var message = english
+        ? 'To see the order, sign in or register with the email that received the invoice. You can also reopen the original invoice email. If you have already paid, check the status before trying again.'
+        : 'Чтобы увидеть заказ, войдите или зарегистрируйтесь с почтой, на которую пришёл счёт. Можно также открыть исходную ссылку из письма. Если вы уже оплатили, сначала проверьте статус заказа.';
+      status('order-status',message);
+      var next = location.pathname+'?id='+encodeURIComponent(id);
+      var a = el('a',{cls:'btn-line',href:url('account/')+'?next='+encodeURIComponent(next),
+        text: token() ? (english ? 'Switch account' : 'Сменить аккаунт') : (english ? 'Sign in or register' : 'Войти или зарегистрироваться')});
+      a.addEventListener('click',function () { if(token())signOutLocal(); });
+      var box = $('order-status');
+      box.appendChild(el('br'));box.appendChild(el('br'));box.appendChild(a);
+      $('order-info').hidden=false;
+    }
     var tries = 0;
     var query = { id: id }; if (k) query.k = k;
 
@@ -720,6 +755,9 @@
         card.appendChild(el('h2', { cls: 'ok-h2', style: 'margin-top:22px;', text: o.status === 'paid' ? S.order_paid_title : S.order_refunded }));
         if (o.status === 'paid') card.appendChild(el('p', { cls: 'ok-note', text: o.test ? S.order_test : S.order_paid_text }));
         if (o.receiptUrl) card.appendChild(el('p', {}, [el('a', { cls: 'btn-line', href: o.receiptUrl, target: '_blank', rel: 'noopener', text: S.receipt })]));
+        var back = el('a',{cls:'btn-line btn-line-ghost',href:url('account/dashboard/')+'#orders',
+          text:LANG==='en'?'Orders in my account':'Заказы в личном кабинете'});
+        card.appendChild(el('p',{},[back]));
         $('order-pay').hidden = true;
         status('order-status', '');
         return;
@@ -744,7 +782,11 @@
     }
     function load() {
       api('pay.status', { body: query }).then(function (d) { if (d.order.key) k = d.order.key; render(d.order, d.payment, d.canPay===true); })
-        .catch(function (e) { status('order-status', errText(e.code), 'error'); });
+        .catch(function (e) {
+          if (e.code === 'order_not_found' && /^OK-\d{4}-\d{4,6}$/.test(id)) { recoverOrder(); return; }
+          status('order-status', errText(e.code), 'error');
+          $('order-info').hidden=false;
+        });
     }
     status('order-status', S.loading);
     load();
