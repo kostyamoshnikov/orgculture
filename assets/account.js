@@ -32,6 +32,15 @@
   'use strict';
   var CFG = window.OK_ACCOUNT || {};
   var API = CFG.api || '';
+  // Menu controls share this script on both locales.
+  const button=document.querySelector('label.burger[for="nav-toggle"]');
+  const menu=document.getElementById('nav-toggle');
+  if (button && menu) {
+    const english=document.documentElement.lang==='en';
+    const announce=()=>{button.setAttribute('aria-expanded',String(menu.checked));button.setAttribute('aria-label',menu.checked?(english?'Close menu':'Закрыть меню'):(english?'Open menu':'Открыть меню'))};
+    menu.addEventListener('change',announce); announce();
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.checked){menu.checked=false;announce();menu.focus()}});
+  }
   var LANG = CFG.lang === 'en' ? 'en' : 'ru';
   var ROOT = CFG.root || '/';
   var PRE = LANG === 'en' ? 'en/' : '';
@@ -40,7 +49,7 @@
   // ── тексты ──────────────────────────────────────────────────────
   var S = {
     ru: {
-      offline: 'Кабинет и оплата на сайте скоро заработают. Пока напишите на почту или в Telegram — ссылки в подвале.',
+      offline: 'Онлайн-вход временно недоступен. Для связи используйте почту или Telegram.',
       sending: 'Отправляю…', saving: 'Сохраняю…', loading: 'Загружаю…', saved: 'Сохранено.',
       code_sent: 'Код отправлен на {email}. Он действует 10 минут.',
       code_restored: 'Код уже отправлен на {email} — введите его из последнего письма.',
@@ -73,7 +82,7 @@
       outage_close: 'Скрыть сообщение'
     },
     en: {
-      offline: 'Accounts and payments on the site are coming soon. For now, write by email or Telegram — links are in the footer.',
+      offline: 'Sign-in is temporarily unavailable. Please contact us by email or Telegram.',
       sending: 'Sending…', saving: 'Saving…', loading: 'Loading…', saved: 'Saved.',
       code_sent: 'We sent a code to {email}. It is valid for 10 minutes.',
       code_restored: 'A code has already been sent to {email} — enter the one from the latest email.',
@@ -319,6 +328,11 @@
 
   // ── /account/ ──────────────────────────────────────────────────
   function initAuth() {
+    if(!API){
+      const el=$('ok-offline');
+      if(el){el.hidden=false;el.textContent=S.offline+' ';const a=document.createElement('a');a.href=url('contacts/');a.textContent=LANG==='en'?'Contact me':'Связаться';el.append(a)}
+      return;
+    }
     var box = $('ok-auth');
     if (!API) { var off = $('ok-offline'); if (off) { off.textContent = S.offline; off.hidden = false; } return; }
     var params = new URLSearchParams(location.search);
@@ -629,6 +643,7 @@
 
   // ── /pay/ ──────────────────────────────────────────────────────
   function initPay() {
+    if (!API) return;
     if (!API) { var off = $('ok-offline'); if (off) { off.textContent = S.offline; off.hidden = false; } return; }
     var form = $('checkout');
     var payer = initPayer('co');
@@ -736,8 +751,16 @@
   // ── запуск ─────────────────────────────────────────────────────
   function start() {
     if (!API) {
-      // Кабинет не подключён: значок в шапке ведёт на страницу кабинета,
-      // где об этом честно написано; кнопки «Сохранить» не появляются.
+      // Keep the existing menu slots while sign-in is suspended.
+      document.querySelectorAll('a.acct-link, a.acct-mobile').forEach(link=>{
+        link.href=url('contacts/')+'#brief-form';
+        link.title=LANG==='en'?'Account support':'Поддержка по кабинету';
+        link.setAttribute('aria-label',link.title);
+        if(link.classList.contains('acct-mobile')) link.textContent=link.title;
+      });
+      document.querySelectorAll('.foot-col a[href$="/pay/"]').forEach(link=>{
+        link.textContent=LANG==='en'?'Pricing':'Цены на услуги';
+      });
     } else {
       markHeader();
       initFavButtons();

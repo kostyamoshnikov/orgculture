@@ -5,7 +5,6 @@
   const slot = document.querySelector('[data-latest-texts]');
   if (!slot) return;
   const source = new URL(document.documentElement.lang === 'en' ? '/en/texts/' : '/texts/', location.origin);
-  const titleOf = (x, selector) => x.querySelector(selector)?.textContent.trim() || '';
   function local(value, prefix) {
     if (!value) return null;
     const url = new URL(value, source);
@@ -14,20 +13,16 @@
     return url.pathname + url.search;
   }
   async function refresh() {
-    const reply = await fetch(source, {credentials:'omit',cache:'no-cache',redirect:'error'});
+    const reply = await fetch(new URL('latest.json',source), {credentials:'omit',cache:'no-cache',redirect:'error'});
     if (!reply.ok) return;
-    const markup = await reply.text();
-    // Inert template. Only text, local URLs and intrinsic dimensions are copied.
-    const html = document.createElement('template');
-    html.innerHTML = markup;
+    const rows = await reply.json();
+    if (!Array.isArray(rows) || rows.length!==3) return;
     const originals = [...slot.querySelectorAll('a.card')];
     const seen = new Set(), list = [];
-    for (const card of html.content.querySelectorAll('#texts-grid a.card')) {
-      const photo = card.querySelector('.thumb img');
-      if (!photo) continue;
-      const link = local(card.getAttribute('href'), source.pathname);
-      const src = local(photo.getAttribute('src'), '/images/');
-      const title = titleOf(card,'h3'), summary = titleOf(card,'.body p'), tag = titleOf(card,'.tag');
+    for (const card of rows) {
+      if (!card || ![card.url,card.img,card.title,card.summary,card.tag].every(x=>typeof x==='string'))return;
+      const link=local(card.url,source.pathname),src=local(card.img,'/images/');
+      const {title,summary,tag}=card;
       if (!link || link === source.pathname || !src || !title || !tag || seen.has(link)) continue;
       seen.add(link);
       const item = originals[list.length]?.cloneNode(true);
@@ -38,10 +33,10 @@
       item.querySelector('h3').textContent = title;
       item.querySelector('.body p').textContent = summary;
       item.querySelector('.tag').textContent = tag;
-      img.alt = photo.getAttribute('alt') || title;
+      img.alt = card.alt || title;
       img.src = src;
       for (const d of ['width','height']) {
-        const dim = photo.getAttribute(d);
+        const dim = card[d==='width'?'w':'h'];
         if (/^[1-9]\d{0,4}$/.test(dim)) img.setAttribute(d, dim);
         else img.removeAttribute(d);
       }

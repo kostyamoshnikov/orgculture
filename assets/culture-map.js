@@ -3,6 +3,7 @@
   'use strict';
   const map = document.querySelector('[data-culture-map]');
   if (!map) return;
+  const en = document.documentElement.lang === 'en';
   const form = map.querySelector('[data-culture-filters]');
   const count = map.querySelector('[data-culture-count]');
   const grid = map.querySelector('.culture-grid');
@@ -23,8 +24,8 @@
         !terms.every(term => searches[i].includes(term));
       if (!card.hidden) shown++;
     });
-    count.textContent = shown ? 'Показано ' + shown + ' из ' + cards.length :
-      'Ничего не найдено. Измени поиск или сбрось фильтры.';
+    count.textContent = shown ? (en ? 'Showing '+shown+' of '+cards.length : 'Показано '+shown+' из '+cards.length) :
+      (en ? 'No matches. Change your search or reset the filters.' : 'Ничего не найдено. Измени поиск или сбрось фильтры.');
   }
   function reveal() {
     const selected = cards.find(c => '#' + c.id === location.hash);
@@ -60,10 +61,10 @@
       if (!internal) { a.target='_blank'; a.rel='noopener noreferrer'; }
       links.append(a);
     }
-    addLink(source,'Об источнике',false);
+    addLink(source,en?'Source':'Об источнике',false);
     if (review) {
-      const path = /^[a-z0-9_-]+$/i.test(review) ? '/texts/' + review + '/' : review;
-      addLink(path,'Читать текст',true);
+      const path = /^[a-z0-9_-]+$/i.test(review) ? (en?'/en/texts/':'/texts/') + review + '/' : review;
+      addLink(path,en?'Read essay':'Читать текст',true);
     }
     const meta = node('p','culture-meta',labels.get(category) + ' · ' + year);
     card.append(meta,node('h3','',title),node('p','culture-creator',creator),node('p','',reason),links);
@@ -75,7 +76,7 @@
     if (values.some(([key]) => key===saved)) select.value = saved;
   }
   async function sync() {
-    const reply = await fetch('/assets/culture-map.json',{cache:'no-cache',credentials:'omit',redirect:'error'});
+    const reply = await fetch(en ? '/assets/culture-map.en.json' : '/assets/culture-map.json',{cache:'no-cache',credentials:'omit',redirect:'error'});
     if (!reply.ok) return;
     const data = await reply.json();
     if (data.version !== 1 || !Array.isArray(data.items) || !data.items.length) return;

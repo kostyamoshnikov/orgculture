@@ -113,3 +113,17 @@ def check():
 
 if __name__ == '__main__':
     check()
+
+for lang in ('','en/'):
+    cards = json.loads(read(lang+'texts/latest.json'))
+    grid = read(lang+'texts/index.html').split('id="texts-grid"',1)[1]
+    matches = re.findall(r'<a [^>]*class="card[^"]*"[^>]*>.*?</a>',grid,flags=re.S)
+    illustrated=[row for row in matches if '<img ' in row][:3]
+    assert len(illustrated)==len(cards)==3
+    for card,row in zip(cards,illustrated):
+        assert card['url'].rstrip('/').split('/')[-1]+'/' in row and card['img'].split('/')[-1] in row, 'Refresh '+lang+'texts/latest.json'
+    assert read(lang+'pay/index.html').count('data-quote=') == 5
+ru,en=[json.loads(read('assets/culture-map'+lang+'.json'))['items'] for lang in ('','.en')]
+assert len(ru)==len(en)==30
+assert [(i['id'],i['category']) for i in ru]==[(i['id'],i['category']) for i in en]
+assert all(i['reason'].strip() for i in en)

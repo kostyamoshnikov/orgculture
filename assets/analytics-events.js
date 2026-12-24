@@ -2,7 +2,7 @@
 // не редактировать руками. Список целей: ANALYTICS_GOALS в gen.py.
 (function () {
   var YM_ID = 111176053;
-  var GOALS = ['page_not_found', 'brief_start', 'brief_submit', 'offer_download', 'cv_download', 'press_kit_download', 'telegram_channel_click', 'telegram_bot_click', 'vk_click', 'email_click', 'review_submit', 'rss_click'];
+  var GOALS = ['page_not_found', 'brief_start', 'brief_mail_open', 'brief_copy', 'brief_draft', 'service_select', 'brief_submit', 'offer_download', 'cv_download', 'press_kit_download', 'telegram_channel_click', 'telegram_bot_click', 'vk_click', 'email_click', 'review_submit', 'rss_click'];
 
   function consented() {
     try { return localStorage.getItem('ok_cookie_consent') === '1'; } catch (e) { return false; }
@@ -33,6 +33,7 @@
   document.addEventListener('click', function (e) {
     var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
     if (!a) return;
+    if(a.hasAttribute('data-quote'))track('service_select');
     var goal = classify(a.getAttribute('href') || '');
     if (goal) track(goal);
   }, true);

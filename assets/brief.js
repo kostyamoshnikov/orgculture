@@ -46,6 +46,12 @@
     }, true);
   }
 
+  const services = {"site": {"ru": "Разработка сайта — базовый пакет", "en": "Website development — base package"}, "bots": {"ru": "Бот (Telegram или VK) — базовый пакет", "en": "Bot (Telegram or VK) — base package"}, "autopost": {"ru": "Автопостинг через Telegram-бота — базовый пакет", "en": "Auto-posting via a Telegram bot — base package"}, "analytics": {"ru": "Собственная система аналитики — базовый пакет", "en": "Custom analytics system — base package"}, "smm": {"ru": "Ведение и продвижение — 1 месяц", "en": "Management & promotion — 1 month"}};
+  const service = new URLSearchParams(location.search).get('service');
+  if (Object.hasOwn(services,service) && !byId('project').value) {
+    byId('project').value=services[service][en?'en':'ru'];
+    document.querySelectorAll('a.lang-switch').forEach(a=>{let u=new URL(a.href);u.searchParams.set('service',service);u.hash='brief-form';a.href=u.href});
+  }
   memRestore();
   ['brief-name', 'brief-contact'].forEach(function(id) {
     var el = document.getElementById(id);
@@ -73,7 +79,39 @@
   copy.textContent = en ? 'Copy text' : 'Скопировать текст';
   actions.append(open, copy);
   panel.append(title, text, actions);
-  // Keep the draft in this page only. Nothing is posted to a worker or put in a link on the page.
+  // Explicit opt-in once the verified account backend supports durable receipts.
+  const endpoint=window.OK_ACCOUNT?.api;
+  if (endpoint==='https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo' && crypto.randomUUID) {
+    const api=route=>endpoint+'?r='+route;
+    const options=()=>({credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(10000)});
+    const send=document.createElement('button');
+    send.type='button';send.className='btn-line';
+    send.textContent=en?'Submit brief online':'Отправить через сайт';
+    let prev='',requestId='',busy=false,receipt='';
+    fetch(api('health'),options()).then(r=>r.ok?r.json():null).then(info=>{
+      if(info?.leadReceipt===1) actions.prepend(send);
+    }).catch(()=>{});
+    send.addEventListener('click',async ()=>{
+      if (busy||!allowed()||draft()!==text.value) return;
+      const fields=Object.fromEntries(keys.map(k=>[k,val('brief-'+k)]));
+      const key=JSON.stringify(fields);
+      if (prev!==key) {prev=key;requestId=new Date().toISOString().slice(0,10)+'-'+crypto.randomUUID();receipt=''}
+      busy=send.disabled=true;
+      try {
+        if (!receipt) {
+          const r=await fetch(api('leads.brief'),{...options(),method:'POST',headers:{'Content-Type':'application/json'},
+            body:JSON.stringify({...fields,consent:true,requestId,lang:en?'en':'ru',website:''})});
+          const data=r.ok&&await r.json();
+          if(!data?.ok || !/^\d{4}-\d{2}-\d{2}-[0-9a-f]{12}$/.test(data.id)) throw Error();
+          receipt=data.id;
+          if (!data.duplicate) window.okTrack?.('brief_submit');
+        }
+        if(!panel.hidden&&text.value===draft()) status.textContent=(en?'Saved. Reference ':'Заявка сохранена. Номер ')+receipt;
+      } catch {
+        if(!panel.hidden)status.textContent=en?'No confirmation. Retry or use email.':'Нет подтверждения. Повторите попытку или напишите на почту.';
+      } finally {busy=send.disabled=false}
+    });
+  }
   status.before(panel);
   const reset = () => {
     submit.disabled = !consent.checked;
@@ -111,6 +149,7 @@
       if (!val('brief-' + k)) { status.textContent = msg; byId(k).focus(); return; }
     }
     text.value = draft();
+    window.okTrack?.("brief_draft");
     panel.hidden = false;
     panel.style.display = 'flex';
     open.disabled = buildMail().length > 1900;
@@ -122,12 +161,13 @@
   open.addEventListener('click', () => {
     if (!allowed() || draft() !== text.value) return reset();
     const mail = buildMail();
-    if (mail.length <= 1900) location.href = mail;
+    if (mail.length <= 1900) {window.okTrack?.('brief_mail_open');location.href = mail;}
   });
   copy.addEventListener('click', async () => {
     if (!allowed() || draft() !== text.value) return reset();
     try {
       await navigator.clipboard.writeText(text.value);
+      window.okTrack?.("brief_copy");
       if (!panel.hidden) status.textContent = en ? 'Copied. Paste into your email app.' : 'Текст скопирован. Вставьте его в письмо.';
     } catch {
       if (panel.hidden) return;
