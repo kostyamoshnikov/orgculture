@@ -144,6 +144,7 @@
       If you have a festival, a production or an idea that needs its organisational side handled — tell me about it.
     </p>
 
+    <p class="ok-note" style="margin:0 0 18px;"><a href="../pay/">Services and prices</a> · <a href="#details">Provider details</a> · <a href="../offer/">Public offer</a></p>
     <div class="contact-direct">
       <a class="btn-line" href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>
       <a class="btn-line" href="https://t.me/orgculture_bot?start=contact" target="_blank" rel="noopener">Telegram</a>
@@ -160,6 +161,12 @@
     </p>
 
     <div class="brief-form" id="brief-form">
+      <div id="brief-package" hidden style="margin-bottom:24px;padding:4px 0 4px 16px;border-left:2px solid var(--accent)">
+        <div class="eyebrow">Selected service</div>
+        <p id="brief-package-title" style="font-size:1.06rem;margin:5px 0 8px;font-weight:500"></p>
+        <p style="font-size:.94rem;color:#c5c0b9">Sending a brief creates no obligation to pay. Online payment is currently unavailable.</p>
+        <p class="ok-note"><a href="../pay/#services">Change service</a> · <a href="../offer/">Public offer</a> · <a href="../pay/#delivery">Delivery</a></p>
+      </div>
       <div class="brief-grid">
         <div class="brief-field">
           <label for="brief-name">Name</label>
@@ -169,6 +176,7 @@
           <label for="brief-who">Who you are</label>
           <select class="ym-disable-keys" id="brief-who">
             <option value="">Choose…</option>
+            <option>Individual</option>
             <option>Theatre or venue</option>
             <option>Independent company</option>
             <option>Festival</option>
@@ -180,17 +188,17 @@
         </div>
         <div class="brief-field full">
           <label for="brief-contact">How to reach you <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="brief-contact" autocomplete="email" placeholder="Email, phone or @username on Telegram">
+          <input class="ym-disable-keys" type="text" id="brief-contact" autocomplete="email" placeholder="Email, phone or Telegram">
         </div>
-        <div class="brief-field full">
+        <div class="brief-field full" id="brief-project-field">
           <label for="brief-project">Project</label>
-          <input class="ym-disable-keys" type="text" id="brief-project" placeholder="Production, festival, idea — in a few words">
+          <input class="ym-disable-keys" type="text" id="brief-project" placeholder="Project name or idea">
         </div>
         <div class="brief-field">
           <label for="brief-dates">Timing</label>
           <input class="ym-disable-keys" type="text" id="brief-dates" placeholder="Dates, or “not sure yet”">
         </div>
-        <div class="brief-field">
+        <div class="brief-field" id="brief-budget-field">
           <label for="brief-budget">Budget</label>
           <input class="ym-disable-keys" type="text" id="brief-budget" placeholder="A range, or “to be discussed”">
         </div>
@@ -215,12 +223,14 @@
     </div>
 
     <div class="oval-divider" style="justify-content:flex-start;margin:52px 0 28px;"><div style="width:64px;"><svg viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="10"><ellipse cx="100" cy="55" rx="90" ry="45"/></svg></div></div>
-    <div class="eyebrow" style="margin-bottom:16px;">Details</div>
+    <div class="eyebrow" id="details" style="margin-bottom:16px;">Provider details</div>
     <p style="color:var(--dim);font-size:0.9375rem;line-height:1.9;margin-bottom:0;">
-      Konstantin Moshnikov<br>
+      Konstantin Alekseevich Moshnikov<br>
       Self-employed (NPD) · INN 471508674254<br>
       St. Petersburg, Russia
     </p>
+    <p class="ok-note"><a href="tel:+79046170188">+7 904 617-01-88</a> · <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a></p>
+    <p class="ok-note"><a href="../pay/">Services and prices</a> · <a href="../offer/">Public offer</a> · <a href="../offer/#refunds">Cancellation and refunds</a></p>
     <p style="margin-top:28px;"><a class="btn-line btn-line-ghost" href="../production/">What exactly I do →</a></p>
   </div>
 </section>
@@ -241,7 +251,7 @@
     </div>
     <nav class="foot-cols" aria-label="Site sections">
       <div class="foot-col"><div class="foot-h">Read</div><a href="../../en/texts/">Texts</a><a href="../../en/recommendations/">Recommendations</a><a href="../../en/manifesto/">Manifesto</a></div>
-      <div class="foot-col"><div class="foot-h">Work</div><a href="../../en/production/">Production</a><a href="../../en/projects/">Projects</a><a href="../../en/pay/">Payment</a><a href="../../en/faq/">FAQ</a><a href="../../en/contacts/">Contacts</a></div>
+      <div class="foot-col"><div class="foot-h">Work</div><a href="../../en/production/">Production</a><a href="../../en/projects/">Projects</a><a href="../../en/pay/">Services and prices</a><a href="../../en/faq/">FAQ</a><a href="../../en/contacts/">Contacts</a></div>
       <div class="foot-col"><div class="foot-h">Author</div><a href="../../en/about/">About</a><a href="../../en/press/">Press</a><a href="../../en/mentions/">Mentions</a></div>
     </nav>
   </div>
@@ -340,6 +350,6 @@ function okForgetBrief(){
     });
   }
 </script>
-<script src="../../assets/brief.js?v=113"></script>
+<script src="../../assets/brief.js?v=114"></script>
 </body>
 </html>

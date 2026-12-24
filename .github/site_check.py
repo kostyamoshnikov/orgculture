@@ -127,3 +127,29 @@ ru,en=[json.loads(read('assets/culture-map'+lang+'.json'))['items'] for lang in 
 assert len(ru)==len(en)==30
 assert [(i['id'],i['category']) for i in ru]==[(i['id'],i['category']) for i in en]
 assert all(i['reason'].strip() for i in en)
+
+
+def check_service_pages():
+    fees = {}
+    for lang in ('', 'en/'):
+        path = lang + 'pay/index.html'
+        pages = {name: Links(lang + name + '/index.html')
+                 for name in ('pay', 'offer', 'contacts', 'faq', 'production', 'pay/order')}
+        for name, keys in [('pay', {'services', 'payment', 'delivery', 'refunds', 'details'}),
+                           ('offer', {'refunds', 'details'}), ('contacts', {'brief-form', 'details'})]:
+            ids = [attrs['id'] for _, attrs in pages[name].list if 'id' in attrs]
+            assert keys.issubset(ids) and len(ids) == len(set(ids)), (lang, name, ids)
+        links = {a['data-quote']: a['href'] for tag, a in pages['pay'].list if 'data-quote' in a}
+        fees[lang] = {a['data-pay']: int(a['data-price']) for tag, a in pages['pay'].list if 'data-pay' in a}
+        assert links.keys() == fees[lang].keys() and len(links) == 5
+        for service, url in links.items():
+            assert url == '/' + lang + 'contacts/?service=' + service + '#brief-form', url
+            assert fees[lang][service] > 0
+        assert '471508674254' in read(path) and '471508674254' in read(lang+'offer/index.html')
+    assert fees[''] == fees['en/']
+    if errors:
+        raise SystemExit('\n'.join(sorted(set(errors))))
+    print('Проверены цены, ссылки на бриф, оферта и контакты на обоих языках.')
+
+
+check_service_pages()

@@ -46,10 +46,51 @@
     }, true);
   }
 
-  const services = {"site": {"ru": "Разработка сайта — базовый пакет", "en": "Website development — base package"}, "bots": {"ru": "Бот (Telegram или VK) — базовый пакет", "en": "Bot (Telegram or VK) — base package"}, "autopost": {"ru": "Автопостинг через Telegram-бота — базовый пакет", "en": "Auto-posting via a Telegram bot — base package"}, "analytics": {"ru": "Собственная система аналитики — базовый пакет", "en": "Custom analytics system — base package"}, "smm": {"ru": "Ведение и продвижение — 1 месяц", "en": "Management & promotion — 1 month"}};
+  const services = {
+  "site": {
+    "ru": "Разработка сайта",
+    "en": "Website development",
+    "price": 30000
+  },
+  "bots": {
+    "ru": "Бот для Telegram или VK",
+    "en": "Telegram or VK bot",
+    "price": 10000
+  },
+  "autopost": {
+    "ru": "Автопостинг через Telegram",
+    "en": "Scheduled posts via Telegram",
+    "price": 10000
+  },
+  "analytics": {
+    "ru": "Аналитика сайта",
+    "en": "Website analytics",
+    "price": 5000
+  },
+  "smm": {
+    "ru": "Ведение и продвижение",
+    "en": "Social media management and promotion",
+    "price": 30000
+  }
+};
   const service = new URLSearchParams(location.search).get('service');
-  if (Object.hasOwn(services,service) && !byId('project').value) {
-    byId('project').value=services[service][en?'en':'ru'];
+  if (Object.hasOwn(services,service)) {
+    const item = services[service];
+    const title = item[en ? 'en' : 'ru'];
+    const fee = (en ? '₽' : '') + item.price.toLocaleString(en ? 'en-US' : 'ru-RU') +
+      (en ? '' : ' ₽') + (service === 'smm' ? (en ? ' per month' : ' в месяц') : '');
+    if (byId('package')) {
+      byId('package-title').textContent = title + ' · ' + fee;
+      byId('package').hidden = false;
+      byId('project-field').hidden = true;
+      byId('budget-field').hidden = true;
+      byId('budget').value = fee;
+      labels[5] = en ? 'Package fee' : 'Цена пакета';
+    }
+    byId('project').value = title;
+    byId('project').readOnly = true;
+    labels[3] = en ? 'Service' : 'Услуга';
+    document.querySelector('label[for="brief-project"]').textContent = labels[3];
     document.querySelectorAll('a.lang-switch').forEach(a=>{let u=new URL(a.href);u.searchParams.set('service',service);u.hash='brief-form';a.href=u.href});
   }
   memRestore();

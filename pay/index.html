@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Услуги и цены — Организованная Культурность</title>
-<meta name="description" content="Услуги и базовые цены. Сайты, боты, автопостинг, аналитика и продвижение.">
+<meta name="description" content="Сайт, бот, автопостинг, аналитика и продвижение. Фиксированные цены, сроки, получение результата, условия оплаты и возврата.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="en" href="https://orgculture.ru/en/pay/">
 <link rel="alternate" hreflang="x-default" href="https://orgculture.ru/pay/">
 <meta property="og:title" content="Услуги и цены — Организованная Культурность">
-<meta property="og:description" content="Услуги и базовые цены. Сайты, боты, автопостинг, аналитика и продвижение.">
+<meta property="og:description" content="Сайт, бот, автопостинг, аналитика и продвижение. Фиксированные цены, сроки, получение результата, условия оплаты и возврата.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://orgculture.ru/pay/">
 <meta property="og:site_name" content="Организованная Культурность">
@@ -28,6 +28,7 @@
 <link rel="manifest" href="../manifest.json">
 <script>window.OK_ACCOUNT={"api": "", "lang": "ru", "root": "../"};</script>
 <script src="../assets/account.js?v=72" defer></script>
+<link rel="stylesheet" href="/assets/services.css?v=114">
 </head>
 <body>
 <a href="#main" class="skip-link">Перейти к содержимому</a>
@@ -79,79 +80,80 @@
   })();
 </script>
 
-<section style="padding-top:56px;" data-ok-page="pay">
+<section class="price-list" data-ok-page="pay" aria-labelledby="price-title">
   <div class="wrap">
-    <div class="eyebrow">Услуги и цены</div>
-    <h1 class="ok-h1">Услуги и цены</h1>
-    <p class="ok-lede">Здесь указаны базовые цены. Нажмите на цену услуги, чтобы обсудить задачу и получить расчёт. Онлайн-оплата временно недоступна.</p>
+    <div class="eyebrow">Константин Мошников</div>
+    <h1 class="ok-h1" id="price-title">Услуги и цены</h1>
+    <p class="ok-lede">Выберите услугу, чтобы заполнить бриф. Цена каждого пакета фиксирована. Сейчас я принимаю заявки по почте. Онлайн-оплата пока отключена.</p>
+    <nav class="price-nav" aria-label="Условия заказа"><a href="#payment">Оплата</a><a href="#delivery">Сроки и получение</a><a href="#refunds">Возврат</a><a href="../offer/">Оферта</a><a href="#details">Реквизиты</a></nav>
     
     <p class="ok-note" id="ok-offline" hidden></p>
-    <div class="ok-services">
+    <div class="ok-services" id="services">
       <article class="ok-service" id="svc-site" data-service="site">
-        <h2 class="ok-service-h">Разработка сайта — базовый пакет</h2>
-        <p class="ok-service-desc">Сайт-визитка на основе ваших материалов: о проекте, услуги, галерея, запись, отдельные страницы под ключевые форматы. С полным комплектом документов для сайта и бота.</p>
+        <span class="service-index" aria-hidden="true">01</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Разработка сайта</h2>
+          <p class="ok-service-desc">Соберу сайт-визитку из ваших материалов. На нём будут описание проекта, услуги, галерея и запись. Передам ссылку, исходники, документы для сайта и бота и инструкцию по обновлению.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Запросить расчёт — Разработка сайта — базовый пакет" href="/contacts/?service=site#brief-form" data-quote="site">30 000 ₽</a>
+          <a data-quote="site" href="/contacts/?service=site#brief-form" aria-label="Разработка сайта, 30 000 ₽. Заполнить бриф"><span class="ok-price">30 000 ₽</span><span class="service-action">Заполнить бриф <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="site" data-price="30000" aria-controls="checkout" hidden>Оплатить</button>
         </div>
       </article>
       <article class="ok-service" id="svc-bots" data-service="bots">
-        <h2 class="ok-service-h">Бот (Telegram или VK) — базовый пакет</h2>
-        <p class="ok-service-desc">Приём заявок и отзывов в одном месте — вместо разрозненных сообщений в директ.</p>
+        <span class="service-index" aria-hidden="true">02</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Бот для Telegram или VK</h2>
+          <p class="ok-service-desc">Настрою одного бота для заявок и отзывов. Вы получите ссылку на бота, доступ к управлению и инструкцию по работе с сообщениями.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Запросить расчёт — Бот (Telegram или VK) — базовый пакет" href="/contacts/?service=bots#brief-form" data-quote="bots">10 000 ₽</a>
+          <a data-quote="bots" href="/contacts/?service=bots#brief-form" aria-label="Бот для Telegram или VK, 10 000 ₽. Заполнить бриф"><span class="ok-price">10 000 ₽</span><span class="service-action">Заполнить бриф <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="bots" data-price="10000" aria-controls="checkout" hidden>Оплатить</button>
         </div>
       </article>
       <article class="ok-service" id="svc-autopost" data-service="autopost">
-        <h2 class="ok-service-h">Автопостинг через Telegram-бота — базовый пакет</h2>
-        <p class="ok-service-desc">Своя система публикации постов по расписанию — без ручного постинга в каждую соцсеть отдельно.</p>
+        <span class="service-index" aria-hidden="true">03</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Автопостинг через Telegram</h2>
+          <p class="ok-service-desc">Настрою публикацию по расписанию через Telegram-бота. Передам доступ и покажу, как добавить пост, выбрать площадку и назначить время.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Запросить расчёт — Автопостинг через Telegram-бота — базовый пакет" href="/contacts/?service=autopost#brief-form" data-quote="autopost">10 000 ₽</a>
+          <a data-quote="autopost" href="/contacts/?service=autopost#brief-form" aria-label="Автопостинг через Telegram, 10 000 ₽. Заполнить бриф"><span class="ok-price">10 000 ₽</span><span class="service-action">Заполнить бриф <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="autopost" data-price="10000" aria-controls="checkout" hidden>Оплатить</button>
         </div>
       </article>
       <article class="ok-service" id="svc-analytics" data-service="analytics">
-        <h2 class="ok-service-h">Собственная система аналитики — базовый пакет</h2>
-        <p class="ok-service-desc">Свой сбор статистики в админке сайта + подключение Яндекс Метрики и VK Пикселя.</p>
+        <span class="service-index" aria-hidden="true">04</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Аналитика сайта</h2>
+          <p class="ok-service-desc">Добавлю статистику в панель сайта, подключу Яндекс Метрику и VK Пиксель. Передам доступ к отчётам и покажу, где смотреть показатели.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Запросить расчёт — Собственная система аналитики — базовый пакет" href="/contacts/?service=analytics#brief-form" data-quote="analytics">5 000 ₽</a>
+          <a data-quote="analytics" href="/contacts/?service=analytics#brief-form" aria-label="Аналитика сайта, 5 000 ₽. Заполнить бриф"><span class="ok-price">5 000 ₽</span><span class="service-action">Заполнить бриф <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="analytics" data-price="5000" aria-controls="checkout" hidden>Оплатить</button>
         </div>
       </article>
       <article class="ok-service" id="svc-smm" data-service="smm">
-        <h2 class="ok-service-h">Ведение и продвижение — 1 месяц</h2>
-        <p class="ok-service-desc">Публикации, контент, работа с рекламными кабинетами — по согласованному плану. Оплата за месяц вперёд, без автосписаний.</p>
+        <span class="service-index" aria-hidden="true">05</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Ведение и продвижение</h2>
+          <p class="ok-service-desc">В течение месяца подготовлю и размещу материалы по согласованному плану, настрою продвижение в ваших рекламных кабинетах. Пришлю ссылки на публикации. Рекламу вы оплачиваете площадке напрямую.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Запросить расчёт — Ведение и продвижение — 1 месяц" href="/contacts/?service=smm#brief-form" data-quote="smm">30 000 ₽ <span class="ok-unit">за месяц</span></a>
+          <a data-quote="smm" href="/contacts/?service=smm#brief-form" aria-label="Ведение и продвижение, 30 000 ₽ в месяц. Заполнить бриф"><span class="ok-price">30 000 ₽ в месяц</span><span class="service-action">Заполнить бриф <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="smm" data-price="30000" aria-controls="checkout" hidden>Оплатить</button>
         </div>
       </article>
-      
     </div>
 
     <form class="brief-form ok-checkout" id="checkout" hidden novalidate aria-labelledby="checkout-h">
       <h2 class="ok-h2" id="checkout-h"></h2>
       <p class="ok-note" id="checkout-who"></p>
-      <fieldset class="ok-fieldset" id="co-payer">
-      <legend>Кто платит</legend>
-      <label class="ok-radio"><input class="ym-disable-keys" type="radio" name="co-payer-type" value="person" checked> Физическое лицо</label>
-      <label class="ok-radio"><input class="ym-disable-keys" type="radio" name="co-payer-type" value="business"> ИП или организация</label>
-      <div class="ok-business" id="co-business" hidden>
-        <div class="brief-grid">
-          <div class="brief-field full">
-          <label for="co-company">Название ИП или организации <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="co-company" autocomplete="organization">
-          
-        </div>
-          <div class="brief-field full">
-          <label for="co-inn">ИНН <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="co-inn" aria-describedby="co-inn-hint" inputmode="numeric" maxlength="14">
-          <span class="field-hint" id="co-inn-hint">ИНН нужен для чека: самозанятый указывает ИНН покупателя, если платит ИП или организация.</span>
-        </div>
-        </div>
+      <div id="co-payer">
+        <input type="hidden" name="co-payer-type" value="person">
+        <p class="ok-note">Оплата для физических лиц. Организации и ИП работают по отдельному договору.</p>
+        <div id="co-business" hidden></div>
       </div>
-    </fieldset>
       <label class="review-form-consent" for="co-offer">
         <input class="ym-disable-keys" type="checkbox" id="co-offer">
         <span>Принимаю условия <a href="../offer/" target="_blank" rel="noopener">публичной оферты</a></span>
@@ -164,14 +166,22 @@
       <p class="review-form-status ok-status" id="co-status" role="status" aria-live="polite"></p>
     </form>
 
-    <div class="ok-block">
-      <h2 class="ok-h2">Как это работает</h2>
-      <ol class="ok-steps"><li>Выберите услугу. Её название появится в брифе.</li><li>Опишите задачу и оставьте контакт для ответа.</li><li>После обсуждения объёма работы согласуем цену и способ оплаты.</li></ol>
-      <p class="ok-note">Нужен другой объём или несколько услуг сразу? <a href="../contacts/">Напишите — пришлю счёт →</a></p>
-      <p class="ok-note">Документы: <a href="../offer/">публичная оферта</a> · <a href="../privacy/">политика конфиденциальности</a>. Для организаций — договор, акт и счёт по запросу.</p>
-      <p style="margin-top:18px;"><a class="btn-line btn-line-ghost" href="../documents/orgculture-uslugi-i-ceny.pdf" download>Полное КП (PDF) →</a></p>
-      <p class="ok-req">Мошников Константин Алексеевич · самозанятый (НПД) · ИНН 471508674254 · Санкт-Петербург</p>
+    <div class="service-term" id="payment"><h2 class="ok-h2">Заказ и оплата</h2><div><p>В брифе укажите задачу и контакт. Нажмите «Подготовить письмо» и отправьте его из своего почтового приложения. Согласуем задание, материалы и сроки. Сам бриф ни к чему не обязывает.</p><p>После подключения ЮKassa физические лица смогут оплатить пакет на сайте по <a href="../offer/">оферте</a>. Предоплата составляет 100 %. За каждый месяц продвижения вы платите отдельно, без автосписаний. После оплаты пришлю на электронную почту чек из приложения «Мой налог».</p></div></div>
+<div class="service-term" id="delivery"><h2 class="ok-h2">Сроки и получение</h2><div><p>В течение двух рабочих дней после оплаты сверим детали задания. Разовую услугу выполню в срок до одного месяца после согласования задания и получения материалов. Для ведения согласуем дату начала и план на один месяц.</p><p>На электронную почту пришлю файлы или ссылку на результат и инструкцию. Доступ к управлению передам через приглашение в ваш аккаунт, если это нужно для услуги. Почтовой доставки нет. Если письмо не пришло, проверьте спам и <a href="#details">свяжитесь со мной</a>.</p></div></div>
+<div class="service-term" id="refunds"><h2 class="ok-h2">Отказ и возврат</h2><div><p>Чтобы отказаться от услуги до её завершения, напишите на <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>. Помогут название услуги, дата и сумма платежа. Данные карты и коды из СМС присылать не нужно.</p><p>Верну деньги тем же способом в течение 10 дней с получения требования. Если по вашему заказу уже были расходы, подтвержу их и вычту из суммы возврата. <a href="../offer/#refunds">Подробнее в разделе 5 оферты</a>.</p></div></div>
+<div class="service-term" id="custom"><h2 class="ok-h2">Индивидуальные проекты</h2><div><p>Продюсирование, работы за пределами пакета и заказы от ИП и организаций оформляю по отдельному договору. Стоимость таких работ согласуем заранее. Домен, хостинг, подписки и рекламу при необходимости вы оплачиваете поставщикам напрямую.</p><p><a href="../contacts/#brief">Обсудить проект</a> · <a href="../production/">Примеры работ</a></p></div></div>
+    <div class="provider" id="details">
+      <img src="/images/author.jpg" loading="lazy" width="160" height="240" alt="Константин Мошников">
+      <div>
+        <h2 class="eyebrow">Исполнитель и реквизиты</h2>
+        <p class="provider-name">Мошников Константин Алексеевич</p>
+        <p>Самозанятый (НПД) · ИНН 471508674254 · Санкт-Петербург</p>
+        <div class="provider-links"><a href="tel:+79046170188">+7 904 617-01-88</a> <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a></div>
+      </div>
     </div>
+    <div class="provider-links docs"><a href="../offer/">Публичная оферта</a>
+    <a href="../privacy/">Политика конфиденциальности</a>
+    <a href="../consent/#obrabotka">Согласие на обработку данных</a></div>
   </div>
 </section>
 <footer>

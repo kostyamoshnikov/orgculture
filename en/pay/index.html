@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Services and prices — Organized Culturality</title>
-<meta name="description" content="Services and prices for websites, bots, publishing, analytics and promotion.">
+<meta name="description" content="Websites, bots, scheduled posts, analytics and promotion. Fixed fees, delivery, payment and refunds.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="../../assets/icons/favicon-32.png" sizes="32x32" type="image/png">
@@ -16,7 +16,7 @@
 <link rel="alternate" hreflang="en" href="https://orgculture.ru/en/pay/">
 <link rel="alternate" hreflang="x-default" href="https://orgculture.ru/pay/">
 <meta property="og:title" content="Services and prices — Organized Culturality">
-<meta property="og:description" content="Services and prices for websites, bots, publishing, analytics and promotion.">
+<meta property="og:description" content="Websites, bots, scheduled posts, analytics and promotion. Fixed fees, delivery, payment and refunds.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://orgculture.ru/en/pay/">
 <meta property="og:site_name" content="Organized Culturality">
@@ -28,6 +28,7 @@
 <link rel="manifest" href="../../en/manifest.json">
 <script>window.OK_ACCOUNT={"api": "", "lang": "en", "root": "../../"};</script>
 <script src="../../assets/account.js?v=72" defer></script>
+<link rel="stylesheet" href="/assets/services.css?v=114">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -79,79 +80,80 @@
   })();
 </script>
 
-<section style="padding-top:56px;" data-ok-page="pay">
+<section class="price-list" data-ok-page="pay" aria-labelledby="price-title">
   <div class="wrap">
-    <div class="eyebrow">Services and prices</div>
-    <h1 class="ok-h1">Services and prices</h1>
-    <p class="ok-lede">These are starting prices. Select a price to discuss your project and request a quote. Online payment is temporarily unavailable.</p>
+    <div class="eyebrow">Konstantin Moshnikov</div>
+    <h1 class="ok-h1" id="price-title">Services and prices</h1>
+    <p class="ok-lede">Select a service to start a brief. Each package has a fixed price. I’m taking requests by email. Online payment is currently unavailable.</p>
+    <nav class="price-nav" aria-label="Order information"><a href="#payment">Payment</a><a href="#delivery">Delivery</a><a href="#refunds">Refunds</a><a href="../offer/">Public offer</a><a href="#details">Provider details</a></nav>
     
     <p class="ok-note" id="ok-offline" hidden></p>
-    <div class="ok-services">
+    <div class="ok-services" id="services">
       <article class="ok-service" id="svc-site" data-service="site">
-        <h2 class="ok-service-h">Website development — base package</h2>
-        <p class="ok-service-desc">A landing-style site built from your materials: about, services, gallery, booking, dedicated pages for key formats. Includes the full set of documents for the site and bot.</p>
+        <span class="service-index" aria-hidden="true">01</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Website development</h2>
+          <p class="ok-service-desc">I’ll build a website from your materials with a project overview, services, a gallery and a booking option. You’ll get the link, source files, site and bot policies, and an update guide.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Request a quote for Website development — base package" href="/en/contacts/?service=site#brief-form" data-quote="site">₽30,000</a>
+          <a data-quote="site" href="/en/contacts/?service=site#brief-form" aria-label="Website development, ₽30,000. Start a brief"><span class="ok-price">₽30,000</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="site" data-price="30000" aria-controls="checkout" hidden>Pay</button>
         </div>
       </article>
       <article class="ok-service" id="svc-bots" data-service="bots">
-        <h2 class="ok-service-h">Bot (Telegram or VK) — base package</h2>
-        <p class="ok-service-desc">Requests and reviews in one place — instead of scattered messages in DMs.</p>
+        <span class="service-index" aria-hidden="true">02</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Telegram or VK bot</h2>
+          <p class="ok-service-desc">I’ll set up one bot to collect enquiries and feedback. You’ll get the bot link, admin access and a guide to managing messages.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Request a quote for Bot (Telegram or VK) — base package" href="/en/contacts/?service=bots#brief-form" data-quote="bots">₽10,000</a>
+          <a data-quote="bots" href="/en/contacts/?service=bots#brief-form" aria-label="Telegram or VK bot, ₽10,000. Start a brief"><span class="ok-price">₽10,000</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="bots" data-price="10000" aria-controls="checkout" hidden>Pay</button>
         </div>
       </article>
       <article class="ok-service" id="svc-autopost" data-service="autopost">
-        <h2 class="ok-service-h">Auto-posting via a Telegram bot — base package</h2>
-        <p class="ok-service-desc">Your own scheduled publishing — no manual posting to each network separately.</p>
+        <span class="service-index" aria-hidden="true">03</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Scheduled posts via Telegram</h2>
+          <p class="ok-service-desc">I’ll set up a Telegram bot for scheduled publishing and give you access. I’ll show you how to add a post, choose a channel and schedule it.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Request a quote for Auto-posting via a Telegram bot — base package" href="/en/contacts/?service=autopost#brief-form" data-quote="autopost">₽10,000</a>
+          <a data-quote="autopost" href="/en/contacts/?service=autopost#brief-form" aria-label="Scheduled posts via Telegram, ₽10,000. Start a brief"><span class="ok-price">₽10,000</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="autopost" data-price="10000" aria-controls="checkout" hidden>Pay</button>
         </div>
       </article>
       <article class="ok-service" id="svc-analytics" data-service="analytics">
-        <h2 class="ok-service-h">Custom analytics system — base package</h2>
-        <p class="ok-service-desc">Your own statistics in the site admin + Yandex Metrika and VK Pixel.</p>
+        <span class="service-index" aria-hidden="true">04</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Website analytics</h2>
+          <p class="ok-service-desc">I’ll add statistics to the site dashboard and connect Yandex Metrica and VK Pixel. You’ll get access to reports and a guide to the key figures.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Request a quote for Custom analytics system — base package" href="/en/contacts/?service=analytics#brief-form" data-quote="analytics">₽5,000</a>
+          <a data-quote="analytics" href="/en/contacts/?service=analytics#brief-form" aria-label="Website analytics, ₽5,000. Start a brief"><span class="ok-price">₽5,000</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="analytics" data-price="5000" aria-controls="checkout" hidden>Pay</button>
         </div>
       </article>
       <article class="ok-service" id="svc-smm" data-service="smm">
-        <h2 class="ok-service-h">Management &amp; promotion — 1 month</h2>
-        <p class="ok-service-desc">Publishing, content, ad accounts — by an agreed plan. Paid one month ahead, no automatic charges.</p>
+        <span class="service-index" aria-hidden="true">05</span>
+        <div class="service-info">
+          <h2 class="ok-service-h">Social media management and promotion</h2>
+          <p class="ok-service-desc">For one month I’ll create and publish content to an agreed plan and manage promotion in your ad accounts. I’ll send links to the posts. You pay the ad platforms directly.</p>
+        </div>
         <div class="ok-service-foot">
-          <a class="ok-price" style="text-decoration:none" aria-label="Request a quote for Management &amp; promotion — 1 month" href="/en/contacts/?service=smm#brief-form" data-quote="smm">₽30,000 <span class="ok-unit">per month</span></a>
+          <a data-quote="smm" href="/en/contacts/?service=smm#brief-form" aria-label="Social media management and promotion, ₽30,000 per month. Start a brief"><span class="ok-price">₽30,000 per month</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
           <button type="button" class="btn-line ok-pay-btn" data-pay="smm" data-price="30000" aria-controls="checkout" hidden>Pay</button>
         </div>
       </article>
-      
     </div>
 
     <form class="brief-form ok-checkout" id="checkout" hidden novalidate aria-labelledby="checkout-h">
       <h2 class="ok-h2" id="checkout-h"></h2>
       <p class="ok-note" id="checkout-who"></p>
-      <fieldset class="ok-fieldset" id="co-payer">
-      <legend>Who is paying</legend>
-      <label class="ok-radio"><input class="ym-disable-keys" type="radio" name="co-payer-type" value="person" checked> Individual</label>
-      <label class="ok-radio"><input class="ym-disable-keys" type="radio" name="co-payer-type" value="business"> Sole trader or company</label>
-      <div class="ok-business" id="co-business" hidden>
-        <div class="brief-grid">
-          <div class="brief-field full">
-          <label for="co-company">Name of the sole trader or company <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="co-company" autocomplete="organization">
-          
-        </div>
-          <div class="brief-field full">
-          <label for="co-inn">INN (taxpayer number) <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="co-inn" aria-describedby="co-inn-hint" inputmode="numeric" maxlength="14">
-          <span class="field-hint" id="co-inn-hint">The INN is needed for the receipt: a self-employed person must state the buyer’s INN when a company or sole trader pays.</span>
-        </div>
-        </div>
+      <div id="co-payer">
+        <input type="hidden" name="co-payer-type" value="person">
+        <p class="ok-note">Online payment is for individuals. Companies and sole traders use a separate contract.</p>
+        <div id="co-business" hidden></div>
       </div>
-    </fieldset>
       <label class="review-form-consent" for="co-offer">
         <input class="ym-disable-keys" type="checkbox" id="co-offer">
         <span>I accept the terms of the <a href="../../en/offer/" target="_blank" rel="noopener">public offer</a></span>
@@ -164,14 +166,22 @@
       <p class="review-form-status ok-status" id="co-status" role="status" aria-live="polite"></p>
     </form>
 
-    <div class="ok-block">
-      <h2 class="ok-h2">How it works</h2>
-      <ol class="ok-steps"><li>Select a price to prefill the project brief.</li><li>Describe your project and leave your contact details.</li><li>We will agree on the scope, final price and payment method.</li></ol>
-      <p class="ok-note">Need a different scope or several services at once? <a href="../../en/contacts/">Write to me — I will send an invoice →</a></p>
-      <p class="ok-note">Documents: <a href="../../en/offer/">public offer</a> · <a href="../../en/privacy/">privacy policy</a>. Companies can get a contract, an act and an invoice on request.</p>
-      <p style="margin-top:18px;"><a class="btn-line btn-line-ghost" href="../../documents/orgculture-services-and-prices.pdf" download>Full offer (PDF) →</a></p>
-      <p class="ok-req">Konstantin Moshnikov · self-employed (NPD) · INN 471508674254 · St. Petersburg</p>
+    <div class="service-term" id="payment"><h2 class="ok-h2">Ordering and payment</h2><div><p>Describe the task and add your contact details. Select “Prepare email” and send the draft from your mail app. We’ll agree on the brief, materials and timing. Sending a brief creates no obligation to pay.</p><p>Once YooKassa is connected, individuals will be able to pay on this site under the <a href="../offer/">public offer</a>. Each package is paid 100% in advance. Monthly promotion requires a separate payment every month, with no automatic renewals. I’ll email a receipt from the My Tax app after payment.</p></div></div>
+<div class="service-term" id="delivery"><h2 class="ok-h2">Timing and delivery</h2><div><p>We’ll confirm the details within two business days of payment. One-off services take up to one month after we agree on the brief and I receive your materials. For monthly management we’ll agree on a start date and a one-month plan.</p><p>I’ll email the files or a link to the result and instructions. Where needed, I’ll invite your account to manage the project. There is no physical delivery. If you haven’t received the email, please check your spam folder and <a href="#details">contact me</a>.</p></div></div>
+<div class="service-term" id="refunds"><h2 class="ok-h2">Cancellation and refunds</h2><div><p>To cancel before completion, email <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>. The service name, payment date and amount help identify the order. Never send card details or text message codes.</p><p>I’ll refund the original payment method within 10 days of receiving your request, deducting only documented expenses already incurred for your order. <a href="../offer/#refunds">See section 5 of the offer</a>.</p></div></div>
+<div class="service-term" id="custom"><h2 class="ok-h2">Custom projects</h2><div><p>Production, work beyond the package and orders from companies or sole traders are quoted in advance under separate contracts. You pay providers directly for any domains, hosting, subscriptions and advertising.</p><p><a href="../contacts/#brief">Discuss your project</a> · <a href="../production/">See my work</a></p></div></div>
+    <div class="provider" id="details">
+      <img src="/images/author.jpg" loading="lazy" width="160" height="240" alt="Konstantin Moshnikov">
+      <div>
+        <h2 class="eyebrow">Service provider</h2>
+        <p class="provider-name">Konstantin Alekseevich Moshnikov</p>
+        <p>Self-employed (NPD) · INN 471508674254 · St. Petersburg, Russia</p>
+        <div class="provider-links"><a href="tel:+79046170188">+7 904 617-01-88</a> <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a></div>
+      </div>
     </div>
+    <div class="provider-links docs"><a href="../offer/">Public offer</a>
+    <a href="../privacy/">Privacy policy</a>
+    <a href="../consent/#obrabotka">Data processing consent</a></div>
   </div>
 </section>
 <footer>
@@ -191,7 +201,7 @@
     </div>
     <nav class="foot-cols" aria-label="Site sections">
       <div class="foot-col"><div class="foot-h">Read</div><a href="../../en/texts/">Texts</a><a href="../../en/recommendations/">Recommendations</a><a href="../../en/manifesto/">Manifesto</a></div>
-      <div class="foot-col"><div class="foot-h">Work</div><a href="../../en/production/">Production</a><a href="../../en/projects/">Projects</a><a href="../../en/pay/">Payment</a><a href="../../en/faq/">FAQ</a><a href="../../en/contacts/">Contacts</a></div>
+      <div class="foot-col"><div class="foot-h">Work</div><a href="../../en/production/">Production</a><a href="../../en/projects/">Projects</a><a href="../../en/pay/">Services and prices</a><a href="../../en/faq/">FAQ</a><a href="../../en/contacts/">Contacts</a></div>
       <div class="foot-col"><div class="foot-h">Author</div><a href="../../en/about/">About</a><a href="../../en/press/">Press</a><a href="../../en/mentions/">Mentions</a></div>
     </nav>
   </div>

@@ -693,7 +693,8 @@
   function initOrder() {
     var params = new URLSearchParams(location.search);
     var id = params.get('id') || '', k = params.get('k') || '';
-    if (!API) { status('order-status', S.offline); return; }
+    if (!API) return;
+    if ($('order-info')) $('order-info').hidden = true;
     if (!id) { status('order-status', errText('order_not_found'), 'error'); return; }
     var payer = initPayer('op');
     var tries = 0;
@@ -720,6 +721,11 @@
       }
       if (o.status === 'canceled') { $('order-pay').hidden = true; status('order-status', S.order_canceled); return; }
       // ждёт оплаты
+      if (o.payer && o.payer.type === 'business') {
+        $('order-pay').hidden = true;
+        status('order-status', LANG === 'en' ? 'Companies and sole traders use separate contracts.' : 'Для организаций и ИП действует отдельный договор.');
+        return;
+      }
       payer.set(o.payer);
       $('order-pay').hidden = false;
       if (payment && payment.status === 'pending' && tries < 20) {

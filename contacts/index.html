@@ -147,6 +147,7 @@
       Если есть фестиваль, спектакль или идея, которой нужна организационная часть — расскажите о ней, отвечу.
     </p>
 
+    <p class="ok-note" style="margin:0 0 18px;"><a href="../pay/">Услуги и цены</a> · <a href="#details">Реквизиты</a> · <a href="../offer/">Оферта</a></p>
     <div class="contact-direct">
       <a class="btn-line" href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>
       <a class="btn-line" href="https://t.me/orgculture_bot?start=contact" target="_blank" rel="noopener">Telegram</a>
@@ -163,6 +164,12 @@
     </p>
 
     <div class="brief-form" id="brief-form">
+      <div id="brief-package" hidden style="margin-bottom:24px;padding:4px 0 4px 16px;border-left:2px solid var(--accent)">
+        <div class="eyebrow">Выбранная услуга</div>
+        <p id="brief-package-title" style="font-size:1.06rem;margin:5px 0 8px;font-weight:500"></p>
+        <p style="font-size:.94rem;color:#c5c0b9">Бриф не обязывает к оплате. Онлайн-оплата пока отключена.</p>
+        <p class="ok-note"><a href="../pay/#services">Сменить услугу</a> · <a href="../offer/">Оферта</a> · <a href="../pay/#delivery">Сроки</a></p>
+      </div>
       <div class="brief-grid">
         <div class="brief-field">
           <label for="brief-name">Имя</label>
@@ -172,6 +179,7 @@
           <label for="brief-who">Кто вы</label>
           <select class="ym-disable-keys" id="brief-who">
             <option value="">Выберите…</option>
+            <option>Физическое лицо</option>
             <option>Театр или площадка</option>
             <option>Независимая команда</option>
             <option>Фестиваль</option>
@@ -183,17 +191,17 @@
         </div>
         <div class="brief-field full">
           <label for="brief-contact">Как связаться <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="brief-contact" autocomplete="email" placeholder="Почта, телефон или @username в Telegram">
+          <input class="ym-disable-keys" type="text" id="brief-contact" autocomplete="email" placeholder="Почта, телефон или Telegram">
         </div>
-        <div class="brief-field full">
+        <div class="brief-field full" id="brief-project-field">
           <label for="brief-project">Проект</label>
-          <input class="ym-disable-keys" type="text" id="brief-project" placeholder="Спектакль, фестиваль, идея — в двух словах">
+          <input class="ym-disable-keys" type="text" id="brief-project" placeholder="Название или идея">
         </div>
         <div class="brief-field">
           <label for="brief-dates">Сроки</label>
-          <input class="ym-disable-keys" type="text" id="brief-dates" placeholder="Даты или «пока не знаю»">
+          <input class="ym-disable-keys" type="text" id="brief-dates" placeholder="Желаемые даты">
         </div>
-        <div class="brief-field">
+        <div class="brief-field" id="brief-budget-field">
           <label for="brief-budget">Бюджет</label>
           <input class="ym-disable-keys" type="text" id="brief-budget" placeholder="Вилка или «обсуждается»">
         </div>
@@ -218,12 +226,14 @@
     </div>
 
     <div class="oval-divider" style="justify-content:flex-start;margin:52px 0 28px;"><div style="width:64px;"><svg viewBox="0 0 200 110" fill="none" stroke="currentColor" stroke-width="10"><ellipse cx="100" cy="55" rx="90" ry="45"/></svg></div></div>
-    <div class="eyebrow" style="margin-bottom:16px;">Реквизиты</div>
+    <div class="eyebrow" id="details" style="margin-bottom:16px;">Реквизиты</div>
     <p style="color:var(--dim);font-size:0.9375rem;line-height:1.9;margin-bottom:0;">
       Мошников Константин Алексеевич<br>
       Самозанятый (НПД) · ИНН 471508674254<br>
       г. Санкт-Петербург
     </p>
+    <p class="ok-note"><a href="tel:+79046170188">+7 904 617-01-88</a> · <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a></p>
+    <p class="ok-note"><a href="../pay/">Услуги и цены</a> · <a href="../offer/">Публичная оферта</a> · <a href="../offer/#refunds">Отказ и возврат</a></p>
     <p style="margin-top:28px;"><a class="btn-line btn-line-ghost" href="../production/">Что именно я делаю →</a></p>
   </div>
 </section>
@@ -244,7 +254,7 @@
     </div>
     <nav class="foot-cols" aria-label="Разделы сайта">
       <div class="foot-col"><div class="foot-h">Читать</div><a href="../texts/">Тексты</a><a href="../recommendations/">Рекомендации</a><a href="../manifesto/">Манифест</a></div>
-      <div class="foot-col"><div class="foot-h">Работа</div><a href="../production/">Продюсирование</a><a href="../projects/">Проекты</a><a href="../pay/">Оплата услуг</a><a href="../faq/">Частые вопросы</a><a href="../contacts/">Контакты</a></div>
+      <div class="foot-col"><div class="foot-h">Работа</div><a href="../production/">Продюсирование</a><a href="../projects/">Проекты</a><a href="../pay/">Услуги и цены</a><a href="../faq/">Частые вопросы</a><a href="../contacts/">Контакты</a></div>
       <div class="foot-col"><div class="foot-h">Автор</div><a href="../about/">Об авторе</a><a href="../press/">Для прессы</a><a href="../mentions/">Упоминания</a></div>
     </nav>
   </div>
@@ -343,6 +353,6 @@ function okForgetBrief(){
     });
   }
 </script>
-<script src="../assets/brief.js?v=113"></script>
+<script src="../assets/brief.js?v=114"></script>
 </body>
 </html>

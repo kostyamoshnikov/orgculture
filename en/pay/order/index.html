@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="../../../assets/style.css?v=72">
 <link rel="manifest" href="../../../en/manifest.json">
 <script>window.OK_ACCOUNT={"api": "", "lang": "en", "root": "../../../"};</script>
-<script src="../../../assets/account.js?v=72" defer></script>
+<script src="../../../assets/account.js?v=114" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -84,29 +84,16 @@
   <div class="wrap">
     <div class="eyebrow">Order</div>
     <h1 class="ok-h1" id="order-h">Order</h1>
-    <noscript><p class="ok-note">Payment needs JavaScript. Without it, write by email or Telegram and I will send a link.</p></noscript>
+    <div class="ok-note" id="order-info">Online payment is currently unavailable. For help with an order, email <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>.</div>
+    <p class="ok-note"><a href="../">Services and prices</a> · <a href="../../offer/">Public offer</a> · <a href="../../offer/#refunds">Refunds</a></p>
     <p class="review-form-status ok-status" id="order-status" role="status" aria-live="polite"></p>
     <div class="ok-order" id="order-card" hidden></div>
     <form class="brief-form ok-checkout" id="order-pay" hidden novalidate>
-      <fieldset class="ok-fieldset" id="op-payer">
-      <legend>Who is paying</legend>
-      <label class="ok-radio"><input class="ym-disable-keys" type="radio" name="op-payer-type" value="person" checked> Individual</label>
-      <label class="ok-radio"><input class="ym-disable-keys" type="radio" name="op-payer-type" value="business"> Sole trader or company</label>
-      <div class="ok-business" id="op-business" hidden>
-        <div class="brief-grid">
-          <div class="brief-field full">
-          <label for="op-company">Name of the sole trader or company <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="op-company" autocomplete="organization">
-          
-        </div>
-          <div class="brief-field full">
-          <label for="op-inn">INN (taxpayer number) <span class="req-mark">*</span></label>
-          <input class="ym-disable-keys" type="text" id="op-inn" aria-describedby="op-inn-hint" inputmode="numeric" maxlength="14">
-          <span class="field-hint" id="op-inn-hint">The INN is needed for the receipt: a self-employed person must state the buyer’s INN when a company or sole trader pays.</span>
-        </div>
-        </div>
+      <div id="op-payer">
+        <input type="hidden" name="op-payer-type" value="person">
+        <p class="ok-note">Online payment is for individuals. Companies and sole traders use a separate contract.</p>
+        <div id="op-business" hidden></div>
       </div>
-    </fieldset>
       <label class="review-form-consent" for="op-offer">
         <input class="ym-disable-keys" type="checkbox" id="op-offer">
         <span>I accept the terms of the <a href="../../../en/offer/" target="_blank" rel="noopener">public offer</a></span>
@@ -138,7 +125,7 @@
     </div>
     <nav class="foot-cols" aria-label="Site sections">
       <div class="foot-col"><div class="foot-h">Read</div><a href="../../../en/texts/">Texts</a><a href="../../../en/recommendations/">Recommendations</a><a href="../../../en/manifesto/">Manifesto</a></div>
-      <div class="foot-col"><div class="foot-h">Work</div><a href="../../../en/production/">Production</a><a href="../../../en/projects/">Projects</a><a href="../../../en/pay/">Payment</a><a href="../../../en/faq/">FAQ</a><a href="../../../en/contacts/">Contacts</a></div>
+      <div class="foot-col"><div class="foot-h">Work</div><a href="../../../en/production/">Production</a><a href="../../../en/projects/">Projects</a><a href="../../../en/pay/">Services and prices</a><a href="../../../en/faq/">FAQ</a><a href="../../../en/contacts/">Contacts</a></div>
       <div class="foot-col"><div class="foot-h">Author</div><a href="../../../en/about/">About</a><a href="../../../en/press/">Press</a><a href="../../../en/mentions/">Mentions</a></div>
     </nav>
   </div>
