@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="../../../assets/style.css?v=72">
 <link rel="manifest" href="../../../en/manifest.json">
 <script>window.OK_ACCOUNT={"api": "https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo", "lang": "en", "root": "../../../"};</script>
-<script src="../../../assets/account.js?v=117" defer></script>
+<script src="../../../assets/account.js?v=121" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -92,9 +92,28 @@
 
     <section class="ok-block" id="media" aria-labelledby="media-h" style="scroll-margin-top:96px">
       <h2 class="ok-h2" id="media-h">MEDIA · ₽99 for 30 days</h2>
+      <div id="media-standard">
       <p><strong>Membership is coming soon.</strong></p>
       <p>Once membership opens, you can connect your personal Telegram library here using this account.</p>
       <p class="ok-note">Auto-renewal will be optional. You can turn it off at any time. Payments are currently disabled.</p>
+      </div>
+      <div id="media-pass" hidden>
+        <p>Your personal invitation is active. No card, charges or automatic renewal.</p>
+        <p><a class="btn-line" href="https://t.me/media_orgculture_bot?start=mini" rel="noreferrer noopener" target="_blank">Open MEDIA</a></p>
+      </div>
+      <details id="media-invite" hidden>
+        <summary style="cursor:pointer;padding:12px 0">Have a personal invitation?</summary>
+        <p>Get a code from the bot and enter it here within 10 minutes. Free access will be linked to this account.</p>
+        <p><a class="btn-line btn-line-ghost" href="https://t.me/media_orgculture_bot?start=site" rel="noreferrer noopener" target="_blank">Get a code in Telegram</a></p>
+        <form class="brief-form ym-hide-content" id="media-join" autocomplete="off">
+          <div class="brief-field full">
+            <label for="media-code">One-time MEDIA code</label>
+            <input id="media-code" class="ym-disable-keys ym-hide-content" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" required maxlength="24" dir="ltr">
+          </div>
+          <button type="submit" class="btn-line" id="media-confirm">Activate free access</button>
+        </form>
+      </details>
+      <p class="review-form-status ok-status" id="media-status" role="status" aria-live="polite"></p>
       <p><a class="btn-line btn-line-ghost" href="/en/recommendations/">Free picks</a></p>
     </section>
 

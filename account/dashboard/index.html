@@ -28,7 +28,7 @@
 <link rel="stylesheet" href="../../assets/style.css?v=72">
 <link rel="manifest" href="../../manifest.json">
 <script>window.OK_ACCOUNT={"api": "https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo", "lang": "ru", "root": "../../"};</script>
-<script src="../../assets/account.js?v=117" defer></script>
+<script src="../../assets/account.js?v=121" defer></script>
 </head>
 <body>
 <a href="#main" class="skip-link">Перейти к содержимому</a>
@@ -92,9 +92,28 @@
 
     <section class="ok-block" id="media" aria-labelledby="media-h" style="scroll-margin-top:96px">
       <h2 class="ok-h2" id="media-h">MEDIA · 99 ₽ за 30 дней</h2>
+      <div id="media-standard">
       <p><strong>Подписка скоро откроется.</strong></p>
       <p>После запуска здесь можно будет подключить личную медиатеку в Telegram. Для входа подойдёт этот же кабинет.</p>
       <p class="ok-note">Автопродление можно будет включить отдельно и отключить в любой момент. Сейчас оплата недоступна.</p>
+      </div>
+      <div id="media-pass" hidden>
+        <p>Доступ по персональному приглашению открыт. Карта не нужна, списаний и автопродления нет.</p>
+        <p><a class="btn-line" href="https://t.me/media_orgculture_bot?start=mini" rel="noreferrer noopener" target="_blank">Открыть MEDIA</a></p>
+      </div>
+      <details id="media-invite" hidden>
+        <summary style="cursor:pointer;padding:12px 0">Есть персональное приглашение?</summary>
+        <p>Получи код в боте и вставь его здесь в течение 10 минут. Бесплатный доступ закрепится за этим кабинетом.</p>
+        <p><a class="btn-line btn-line-ghost" href="https://t.me/media_orgculture_bot?start=site" rel="noreferrer noopener" target="_blank">Получить код в Telegram</a></p>
+        <form class="brief-form ym-hide-content" id="media-join" autocomplete="off">
+          <div class="brief-field full">
+            <label for="media-code">Одноразовый код MEDIA</label>
+            <input id="media-code" class="ym-disable-keys ym-hide-content" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="off" required maxlength="24" dir="ltr">
+          </div>
+          <button type="submit" class="btn-line" id="media-confirm">Подключить бесплатно</button>
+        </form>
+      </details>
+      <p class="review-form-status ok-status" id="media-status" role="status" aria-live="polite"></p>
       <p><a class="btn-line btn-line-ghost" href="/recommendations/">Бесплатная подборка</a></p>
     </section>
 

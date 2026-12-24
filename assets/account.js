@@ -208,6 +208,7 @@
     } catch (e) {}
   }
   function signOutLocal() {
+    if ($('media-code')) { $('media-code').value = ''; $('media').hidden = true; }
     forgetInvoices();
     lsDel('ok_token'); lsDel('ok_favs'); lsDel('ok_pending'); ssDel('ok_fav_queue');
   }
@@ -511,6 +512,59 @@
     return el('div', { cls: 'thumb noimg' }, [svg]);
   }
 
+  function initMediaGuest() {
+    var form = $('media-join');
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    var field = $('media-code'), submit = $('media-confirm'), title = $('media-h');
+    var usual = title.textContent, en = LANG === 'en', revision = 0, joining = false;
+    function view(active) {
+      title.textContent = active ? (en ? 'MEDIA · Free access' : 'MEDIA · Бесплатный доступ') : usual;
+      $('media-standard').hidden = active;
+      $('media-pass').hidden = !active;
+      $('media-invite').hidden = active;
+      if (active) { field.value = ''; $('media-invite').open = false; }
+    }
+    function check() {
+      if (!token() || joining) return;
+      var current = token(), stamp = ++revision;
+      api('account.media-guest').then(function (d) {
+        if (stamp !== revision || token() !== current) return;
+        view(d.active === true && d.kind === 'guest');
+        status('media-status', '');
+      }).catch(function () {
+        if (stamp !== revision || token() !== current) return;
+        view(false);
+        status('media-status', en ? 'Could not check your invitation. Refresh to try again.' : 'Не удалось проверить приглашение. Обнови страницу.', 'error');
+      });
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (joining || !token()) return;
+      var code = field.value.trim(), current = token();
+      var invalid = en ? 'Check the code or request a new one in the bot.' : 'Проверь код или запроси новый в боте.';
+      if (!/^[a-zA-Z0-9_-]{20}$/.test(code)) { status('media-status', invalid, 'error'); return; }
+      ++revision;
+      joining = true; submit.disabled = true; field.value = '';
+      status('media-status', en ? 'Checking…' : 'Проверяю…');
+      api('account.media-join', { body: { code: code } }).then(function (d) {
+        if (current !== token()) return;
+        if (d.active !== true || d.kind !== 'guest') throw new Error('incomplete');
+        view(true);
+        status('media-status', en ? 'Connected.' : 'Доступ открыт.', 'ok');
+      }).catch(function (e) {
+        if (current !== token()) return;
+        status('media-status', e.code === 'invalid_code' ? invalid :
+               (en ? 'Refresh this page to check your access.' : 'Обнови страницу, чтобы проверить доступ.'), 'error');
+      }).finally(function () { joining = false; submit.disabled = false; });
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) check(); });
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'visible' && !$('media-pass').hidden) check();
+    });
+    check();
+  }
+
   function initDashboard() {
     if (!API) { status('dash-status', S.offline); return; }
     if (!token()) { location.replace(url('account/') + '?next=' + encodeURIComponent(location.pathname)); return; }
@@ -566,7 +620,7 @@
 
     flushFavQueue().then(function () { return api('account.me'); }).then(function (d) {
       state.user = d.user; state.orders = d.orders || []; setFavCache(d.user.favorites);
-      status('dash-status', ''); render();
+      status('dash-status', ''); render(); initMediaGuest();
     }).catch(function (e) {
       if (e.code === 'auth_required') { location.replace(url('account/') + '?next=' + encodeURIComponent(location.pathname)); return; }
       status('dash-status', errText(e.code), 'error');
