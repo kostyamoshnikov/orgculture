@@ -154,14 +154,15 @@ nav.mobile-nav a{
 }
 nav.mobile-nav a.active{color:var(--accent);}
 
+@media(min-width:701px) and (max-width:800px){
+  nav.mainnav{gap:17px}
+}
 @media(max-width:700px){
   .headbar .mainnav{display:none;}
   .burger{display:flex;}
   nav.mobile-nav{display:flex;}
-  /* 560, а не 400 (с v69): в меню добавился «Личный кабинет», и восемь
-     пунктов с переключателем языка в 400px уже не помещались — нижний
-     обрезался overflow:hidden. */
-  .nav-toggle:checked ~ nav.mobile-nav{max-height:560px;padding-bottom:8px;
+  /* Keep all links reachable even in landscape. */
+  .nav-toggle:checked ~ nav.mobile-nav{max-height:calc(100vh - 72px);max-height:calc(100dvh - 72px);overflow-y:auto;padding-bottom:8px;
     visibility:visible;transition:max-height .3s ease, visibility 0s;}
   .nav-toggle:checked ~ .headbar .burger span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
   .nav-toggle:checked ~ .headbar .burger span:nth-child(2){opacity:0;}

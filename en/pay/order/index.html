@@ -26,10 +26,11 @@
 <meta property="og:image" content="https://orgculture.ru/images/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../../assets/fonts.css?v=72">
-<link rel="stylesheet" href="../../../assets/style.css?v=72">
+<link rel="stylesheet" href="../../../assets/style.css?v=122">
 <link rel="manifest" href="../../../en/manifest.json">
-<script>window.OK_ACCOUNT={"api": "", "lang": "en", "root": "../../../"};</script>
-<script src="../../../assets/account.js?v=117" defer></script>
+<script>window.OK_ACCOUNT={"api": "https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo", "lang": "en", "root": "../../../"};</script>
+<script src="../../../assets/account.js?v=122" defer></script>
+<link rel="stylesheet" href="/assets/services.css?v=122">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -92,7 +93,7 @@
     <form class="brief-form ok-checkout" id="order-pay" hidden novalidate>
       <div id="op-payer">
         <input type="hidden" name="op-payer-type" value="person">
-        <p class="ok-note">Online payment is for individuals. Companies and sole traders use a separate contract.</p>
+        <p class="ok-note">For individuals aged 18 and over. Full prepayment, no automatic charges. Companies and sole traders use a separate contract.</p>
         <div id="op-business" hidden></div>
       </div>
       <label class="review-form-consent" for="op-offer">
@@ -103,9 +104,11 @@
         <input class="ym-disable-keys" type="checkbox" id="op-pd">
         <span>I consent to the <a href="../../../en/consent/#obrabotka" target="_blank" rel="noopener">processing of the data provided</a> to perform the contract, under the <a href="../../../en/privacy/" target="_blank" rel="noopener">Privacy Policy</a></span>
       </label>
-      <button type="submit" class="btn-line" id="op-submit">Proceed to payment</button>
+      <p class="ok-note">Choose a payment method on YooKassa. I’ll email a My Tax receipt after payment confirmation.</p>
+      <button type="submit" class="btn-line" id="op-submit" disabled>Pay via YooKassa</button>
       <p class="review-form-status ok-status" id="op-status" role="status" aria-live="polite"></p>
     </form>
+    <p class="ok-note"><a href="../#confirmation">Checking a payment</a> · <a href="../#delivery">Delivery</a> · <a href="../#details">Contact the provider</a></p>
     <p class="ok-req">Konstantin Moshnikov · self-employed (NPD) · INN 471508674254 · St. Petersburg</p>
   </div>
 </section>

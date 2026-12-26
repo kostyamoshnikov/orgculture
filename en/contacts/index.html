@@ -24,7 +24,7 @@
 <meta property="og:image" content="https://orgculture.ru/images/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/fonts.css?v=72">
-<link rel="stylesheet" href="../../assets/style.css?v=72">
+<link rel="stylesheet" href="../../assets/style.css?v=122">
 <link rel="manifest" href="../../en/manifest.json">
 <!-- Yandex.Metrika counter (загружается только после согласия на cookie) -->
 <script type="text/javascript">
@@ -144,7 +144,7 @@
       If you have a festival, a production or an idea that needs its organisational side handled — tell me about it.
     </p>
 
-    <p class="ok-note" style="margin:0 0 18px;"><a href="../pay/">Services and prices</a> · <a href="#details">Provider details</a> · <a href="../offer/">Public offer</a></p>
+    <p class="ok-note" style="margin:0 0 18px;"><a href="../pay/">Services &amp; payment</a> · <a href="#details">Provider details</a> · <a href="../offer/">Public offer</a></p>
     <div class="contact-direct">
       <a class="btn-line" href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>
       <a class="btn-line" href="https://t.me/orgculture_bot?start=contact" target="_blank" rel="noopener">Telegram</a>
@@ -164,8 +164,8 @@
       <div id="brief-package" hidden style="margin-bottom:24px;padding:4px 0 4px 16px;border-left:2px solid var(--accent)">
         <div class="eyebrow">Selected service</div>
         <p id="brief-package-title" style="font-size:1.06rem;margin:5px 0 8px;font-weight:500"></p>
-        <p style="font-size:.94rem;color:#c5c0b9">Sending a brief creates no obligation to pay. Online payment is currently unavailable.</p>
-        <p class="ok-note"><a href="../pay/#services">Change service</a> · <a href="../offer/">Public offer</a> · <a href="../pay/#delivery">Delivery</a></p>
+        <p style="font-size:.94rem;color:#c5c0b9">Sending a brief creates no obligation to pay. We’ll agree on the result and timing in writing. I’ll need an email address for the order link and receipt.</p>
+        <p class="ok-note"><a id="brief-order" href="../pay/">Review order</a> · <a href="../pay/#services">Change service</a> · <a href="../offer/">Public offer</a> · <a href="../pay/#delivery">Delivery</a></p>
       </div>
       <div class="brief-grid">
         <div class="brief-field">
@@ -213,7 +213,7 @@
         <span>I consent to the <a href="../consent/#obrabotka" target="_blank" rel="noopener">processing of the data provided</a> in line with the <a href="../privacy/" target="_blank" rel="noopener">Privacy Policy</a></span>
       </label>
       <button type="button" class="btn-line" id="brief-submit" disabled>Prepare email</button>
-      <p style="color:var(--dim);margin-top:12px;font-size:.95rem">Review the email and send it from your email app.</p>
+      <p style="color:var(--dim);margin-top:12px;font-size:.95rem">Review your draft. If “Submit brief online” is unavailable, send it from your email app.</p>
       <p class="review-form-status" id="brief-status" role="status" aria-live="polite"></p>
       <noscript>
         <p style="color:var(--dim);font-size:0.84375rem;margin-top:10px;">
@@ -230,7 +230,7 @@
       St. Petersburg, Russia
     </p>
     <p class="ok-note"><a href="tel:+79046170188">+7 904 617-01-88</a> · <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a></p>
-    <p class="ok-note"><a href="../pay/">Services and prices</a> · <a href="../offer/">Public offer</a> · <a href="../offer/#refunds">Cancellation and refunds</a></p>
+    <p class="ok-note"><a href="../pay/">Services &amp; payment</a> · <a href="../offer/">Public offer</a> · <a href="../offer/#refunds">Cancellation and refunds</a></p>
     <p style="margin-top:28px;"><a class="btn-line btn-line-ghost" href="../production/">What exactly I do →</a></p>
   </div>
 </section>
@@ -350,6 +350,6 @@ function okForgetBrief(){
     });
   }
 </script>
-<script src="../../assets/brief.js?v=114"></script>
+<script src="../../assets/brief.js?v=122"></script>
 </body>
 </html>

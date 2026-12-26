@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Services and prices — Organized Culturality</title>
+<title>Services &amp; payment — Organized Culturality</title>
 <meta name="description" content="Websites, bots, scheduled posts, analytics and promotion. Fixed fees, delivery, payment and refunds.">
 <meta name="theme-color" content="#0A0A0A">
 <link rel="icon" href="../../assets/icons/favicon.svg" type="image/svg+xml">
@@ -15,7 +15,7 @@
 <link rel="alternate" hreflang="ru" href="https://orgculture.ru/pay/">
 <link rel="alternate" hreflang="en" href="https://orgculture.ru/en/pay/">
 <link rel="alternate" hreflang="x-default" href="https://orgculture.ru/pay/">
-<meta property="og:title" content="Services and prices — Organized Culturality">
+<meta property="og:title" content="Services &amp; payment — Organized Culturality">
 <meta property="og:description" content="Websites, bots, scheduled posts, analytics and promotion. Fixed fees, delivery, payment and refunds.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://orgculture.ru/en/pay/">
@@ -24,11 +24,11 @@
 <meta property="og:image" content="https://orgculture.ru/images/og-default.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="../../assets/fonts.css?v=72">
-<link rel="stylesheet" href="../../assets/style.css?v=72">
+<link rel="stylesheet" href="../../assets/style.css?v=122">
 <link rel="manifest" href="../../en/manifest.json">
-<script>window.OK_ACCOUNT={"api": "", "lang": "en", "root": "../../"};</script>
-<script src="../../assets/account.js?v=72" defer></script>
-<link rel="stylesheet" href="/assets/services.css?v=114">
+<script>window.OK_ACCOUNT={"api": "https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo", "lang": "en", "root": "../../"};</script>
+<script src="../../assets/account.js?v=122" defer></script>
+<link rel="stylesheet" href="/assets/services.css?v=122">
 </head>
 <body>
 <a href="#main" class="skip-link">Skip to content</a>
@@ -83,92 +83,97 @@
 <section class="price-list" data-ok-page="pay" aria-labelledby="price-title">
   <div class="wrap">
     <div class="eyebrow">Konstantin Moshnikov</div>
-    <h1 class="ok-h1" id="price-title">Services and prices</h1>
-    <p class="ok-lede">Select a service to start a brief. Each package has a fixed price. I’m taking requests by email. Online payment is currently unavailable.</p>
+    <h1 class="ok-h1" id="price-title">Services &amp; payment</h1>
+    <p class="ok-lede">Select “Pay” to review the total and terms. We’ll agree on the work and timing before payment.</p>
+    <p class="payment-notice" id="pay-notice">We’re setting up YooKassa. You can send a brief without paying.</p>
     <nav class="price-nav" aria-label="Order information"><a href="#payment">Payment</a><a href="#delivery">Delivery</a><a href="#refunds">Refunds</a><a href="../offer/">Public offer</a><a href="#details">Provider details</a></nav>
-    
-    <p class="ok-note" id="ok-offline" hidden></p>
+
+    <noscript><p class="ok-note">Enable JavaScript to review an order. You can discuss a service by <a href="#details">email or phone</a>.</p></noscript>
     <div class="ok-services" id="services">
       <article class="ok-service" id="svc-site" data-service="site">
         <span class="service-index" aria-hidden="true">01</span>
         <div class="service-info">
-          <h2 class="ok-service-h">Website development</h2>
+          <h2 class="ok-service-h" id="title-site">Website development</h2>
           <p class="ok-service-desc">I’ll build a website from your materials with a project overview, services, a gallery and a booking option. You’ll get the link, source files, site and bot policies, and an update guide.</p>
         </div>
         <div class="ok-service-foot">
-          <a data-quote="site" href="/en/contacts/?service=site#brief-form" aria-label="Website development, ₽30,000. Start a brief"><span class="ok-price">₽30,000</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
-          <button type="button" class="btn-line ok-pay-btn" data-pay="site" data-price="30000" aria-controls="checkout" hidden>Pay</button>
+          <span class="ok-price">₽30,000</span>
+          <button type="button" class="btn-line ok-pay-btn" id="pay-site" data-pay="site" data-price="30000" aria-labelledby="pay-site title-site" aria-controls="checkout" aria-expanded="false" disabled>Pay</button>
+          <a data-quote="site" href="/en/contacts/?service=site#brief-form" aria-label="Website development, ₽30,000. Start a brief"><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
         </div>
       </article>
       <article class="ok-service" id="svc-bots" data-service="bots">
         <span class="service-index" aria-hidden="true">02</span>
         <div class="service-info">
-          <h2 class="ok-service-h">Telegram or VK bot</h2>
+          <h2 class="ok-service-h" id="title-bots">Telegram or VK bot</h2>
           <p class="ok-service-desc">I’ll set up one bot to collect enquiries and feedback. You’ll get the bot link, admin access and a guide to managing messages.</p>
         </div>
         <div class="ok-service-foot">
-          <a data-quote="bots" href="/en/contacts/?service=bots#brief-form" aria-label="Telegram or VK bot, ₽10,000. Start a brief"><span class="ok-price">₽10,000</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
-          <button type="button" class="btn-line ok-pay-btn" data-pay="bots" data-price="10000" aria-controls="checkout" hidden>Pay</button>
+          <span class="ok-price">₽10,000</span>
+          <button type="button" class="btn-line ok-pay-btn" id="pay-bots" data-pay="bots" data-price="10000" aria-labelledby="pay-bots title-bots" aria-controls="checkout" aria-expanded="false" disabled>Pay</button>
+          <a data-quote="bots" href="/en/contacts/?service=bots#brief-form" aria-label="Telegram or VK bot, ₽10,000. Start a brief"><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
         </div>
       </article>
       <article class="ok-service" id="svc-autopost" data-service="autopost">
         <span class="service-index" aria-hidden="true">03</span>
         <div class="service-info">
-          <h2 class="ok-service-h">Scheduled posts via Telegram</h2>
+          <h2 class="ok-service-h" id="title-autopost">Scheduled posts via Telegram</h2>
           <p class="ok-service-desc">I’ll set up a Telegram bot for scheduled publishing and give you access. I’ll show you how to add a post, choose a channel and schedule it.</p>
         </div>
         <div class="ok-service-foot">
-          <a data-quote="autopost" href="/en/contacts/?service=autopost#brief-form" aria-label="Scheduled posts via Telegram, ₽10,000. Start a brief"><span class="ok-price">₽10,000</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
-          <button type="button" class="btn-line ok-pay-btn" data-pay="autopost" data-price="10000" aria-controls="checkout" hidden>Pay</button>
+          <span class="ok-price">₽10,000</span>
+          <button type="button" class="btn-line ok-pay-btn" id="pay-autopost" data-pay="autopost" data-price="10000" aria-labelledby="pay-autopost title-autopost" aria-controls="checkout" aria-expanded="false" disabled>Pay</button>
+          <a data-quote="autopost" href="/en/contacts/?service=autopost#brief-form" aria-label="Scheduled posts via Telegram, ₽10,000. Start a brief"><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
         </div>
       </article>
       <article class="ok-service" id="svc-analytics" data-service="analytics">
         <span class="service-index" aria-hidden="true">04</span>
         <div class="service-info">
-          <h2 class="ok-service-h">Website analytics</h2>
+          <h2 class="ok-service-h" id="title-analytics">Website analytics</h2>
           <p class="ok-service-desc">I’ll add statistics to the site dashboard and connect Yandex Metrica and VK Pixel. You’ll get access to reports and a guide to the key figures.</p>
         </div>
         <div class="ok-service-foot">
-          <a data-quote="analytics" href="/en/contacts/?service=analytics#brief-form" aria-label="Website analytics, ₽5,000. Start a brief"><span class="ok-price">₽5,000</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
-          <button type="button" class="btn-line ok-pay-btn" data-pay="analytics" data-price="5000" aria-controls="checkout" hidden>Pay</button>
+          <span class="ok-price">₽5,000</span>
+          <button type="button" class="btn-line ok-pay-btn" id="pay-analytics" data-pay="analytics" data-price="5000" aria-labelledby="pay-analytics title-analytics" aria-controls="checkout" aria-expanded="false" disabled>Pay</button>
+          <a data-quote="analytics" href="/en/contacts/?service=analytics#brief-form" aria-label="Website analytics, ₽5,000. Start a brief"><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
         </div>
       </article>
       <article class="ok-service" id="svc-smm" data-service="smm">
         <span class="service-index" aria-hidden="true">05</span>
         <div class="service-info">
-          <h2 class="ok-service-h">Social media management and promotion</h2>
+          <h2 class="ok-service-h" id="title-smm">Social media management and promotion</h2>
           <p class="ok-service-desc">For one month I’ll create and publish content to an agreed plan and manage promotion in your ad accounts. I’ll send links to the posts. You pay the ad platforms directly.</p>
         </div>
         <div class="ok-service-foot">
-          <a data-quote="smm" href="/en/contacts/?service=smm#brief-form" aria-label="Social media management and promotion, ₽30,000 per month. Start a brief"><span class="ok-price">₽30,000 per month</span><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
-          <button type="button" class="btn-line ok-pay-btn" data-pay="smm" data-price="30000" aria-controls="checkout" hidden>Pay</button>
+          <span class="ok-price">₽30,000 per month</span>
+          <button type="button" class="btn-line ok-pay-btn" id="pay-smm" data-pay="smm" data-price="30000" aria-labelledby="pay-smm title-smm" aria-controls="checkout" aria-expanded="false" disabled>Pay</button>
+          <a data-quote="smm" href="/en/contacts/?service=smm#brief-form" aria-label="Social media management and promotion, ₽30,000 per month. Start a brief"><span class="service-action">Start a brief <span aria-hidden="true">→</span></span></a>
         </div>
       </article>
     </div>
 
-    <form class="brief-form ok-checkout" id="checkout" hidden novalidate aria-labelledby="checkout-h">
-      <h2 class="ok-h2" id="checkout-h"></h2>
-      <p class="ok-note" id="checkout-who"></p>
-      <div id="co-payer">
-        <input type="hidden" name="co-payer-type" value="person">
-        <p class="ok-note">Online payment is for individuals. Companies and sole traders use a separate contract.</p>
-        <div id="co-business" hidden></div>
+    <section class="ok-checkout" id="checkout" hidden aria-labelledby="checkout-h">
+      <div class="co-top">
+        <span class="eyebrow">Your order</span>
+        <button id="co-close" type="button">Close <span aria-hidden="true">×</span></button>
       </div>
-      <label class="review-form-consent" for="co-offer">
-        <input class="ym-disable-keys" type="checkbox" id="co-offer">
-        <span>I accept the terms of the <a href="../../en/offer/" target="_blank" rel="noopener">public offer</a></span>
-      </label>
-      <label class="review-form-consent" for="co-pd">
-        <input class="ym-disable-keys" type="checkbox" id="co-pd">
-        <span>I consent to the <a href="../../en/consent/#obrabotka" target="_blank" rel="noopener">processing of the data provided</a> to perform the contract, under the <a href="../../en/privacy/" target="_blank" rel="noopener">Privacy Policy</a></span>
-      </label>
-      <button type="submit" class="btn-line" id="co-submit">Proceed to payment</button>
-      <p class="review-form-status ok-status" id="co-status" role="status" aria-live="polite"></p>
-    </form>
+      <h2 class="ok-h2" id="checkout-h" tabindex="-1"></h2>
+      <div class="co-total"><span>Total</span><span class="ok-price" id="co-total"></span></div>
+      <p class="co-fulfilment" id="co-delivery">Up to one month after we agree on the work and I receive the materials. Delivery by email.</p>
+      <p id="co-period">Full payment in advance. One payment, no automatic renewals.</p>
+      <div class="co-terms"><a href="../offer/">Public offer</a><a href="#delivery">Delivery</a><a href="#refunds">Refunds</a><a href="#details">Provider</a></div>
+      <div class="co-actions">
+        <button type="button" class="btn-line" id="co-submit" disabled aria-describedby="co-status">Pay via YooKassa</button>
+        <a id="co-brief" href="../contacts/#brief-form">Start a brief →</a>
+      </div>
+      <p class="co-status" id="co-status" role="status">We’re setting up YooKassa. You can send a brief without paying.</p>
+      <p class="co-orders" id="co-orders" hidden></p>
+    </section>
 
-    <div class="service-term" id="payment"><h2 class="ok-h2">Ordering and payment</h2><div><p>Describe the task and add your contact details. Select “Prepare email” and send the draft from your mail app. We’ll agree on the brief, materials and timing. Sending a brief creates no obligation to pay.</p><p>Once YooKassa is connected, individuals will be able to pay on this site under the <a href="../offer/">public offer</a>. Each package is paid 100% in advance. Monthly promotion requires a separate payment every month, with no automatic renewals. I’ll email a receipt from the My Tax app after payment.</p></div></div>
+    <div class="service-term" id="payment"><h2 class="ok-h2">Ordering and payment</h2><div><p>Include the task and your contact details in the brief. Select “Prepare email”, review the text and submit it on the site or by email. We’ll agree on the result and timing by email or Telegram. A brief creates no obligation to pay.</p><p>Once YooKassa is connected, I’ll email a link to the agreed order on this site. You can also open it in <a href="../account/?next=%2Fen%2Faccount%2Fdashboard%2F%23orders">your account</a>. Review the total, accept the <a href="../offer/">public offer</a> and consent separately to data processing. Select “Pay” to choose a payment method on YooKassa.</p><p>Packages are for individuals aged 18 and over, payable in full in advance. Each month of promotion is paid separately, with no automatic renewals. I’ll email a receipt from the My Tax app after payment.</p></div></div>
+<div class="service-term" id="confirmation"><h2 class="ok-h2">Checking a payment</h2><div><p>YooKassa will return you to the order page. The order status updates after payment confirmation. You enter card details on YooKassa’s page. I do not receive them.</p><p>If you have been charged and the status hasn’t changed, don’t pay again. Refresh the page after a few minutes. If the payment is still unconfirmed, <a href="#details">contact me</a> with your order number.</p></div></div>
 <div class="service-term" id="delivery"><h2 class="ok-h2">Timing and delivery</h2><div><p>We’ll confirm the details within two business days of payment. One-off services take up to one month after we agree on the brief and I receive your materials. For monthly management we’ll agree on a start date and a one-month plan.</p><p>I’ll email the files or a link to the result and instructions. Where needed, I’ll invite your account to manage the project. There is no physical delivery. If you haven’t received the email, please check your spam folder and <a href="#details">contact me</a>.</p></div></div>
-<div class="service-term" id="refunds"><h2 class="ok-h2">Cancellation and refunds</h2><div><p>To cancel before completion, email <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>. The service name, payment date and amount help identify the order. Never send card details or text message codes.</p><p>I’ll refund the original payment method within 10 days of receiving your request, deducting only documented expenses already incurred for your order. <a href="../offer/#refunds">See section 5 of the offer</a>.</p></div></div>
+<div class="service-term" id="refunds"><h2 class="ok-h2">Cancellation and refunds</h2><div><p>To cancel before completion, email <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a>. Include your order number or the service name, payment date and amount. Never send card details or text message codes.</p><p>I’ll refund the original payment method within 10 calendar days of receiving your request, deducting only documented expenses already incurred for your order. <a href="../offer/#refunds">See section 5 of the offer</a>.</p></div></div>
 <div class="service-term" id="custom"><h2 class="ok-h2">Custom projects</h2><div><p>Production, work beyond the package and orders from companies or sole traders are quoted in advance under separate contracts. You pay providers directly for any domains, hosting, subscriptions and advertising.</p><p><a href="../contacts/#brief">Discuss your project</a> · <a href="../production/">See my work</a></p></div></div>
     <div class="provider" id="details">
       <img src="/images/author.jpg" loading="lazy" width="160" height="240" alt="Konstantin Moshnikov">
@@ -179,7 +184,7 @@
         <div class="provider-links"><a href="tel:+79046170188">+7 904 617-01-88</a> <a href="mailto:kostyamoshnikov@gmail.com">kostyamoshnikov@gmail.com</a></div>
       </div>
     </div>
-    <div class="provider-links docs"><a href="../offer/">Public offer</a>
+    <div class="provider-links docs"><a href="../faq/#oformlenie">FAQ</a> <a href="../offer/">Public offer</a>
     <a href="../privacy/">Privacy policy</a>
     <a href="../consent/#obrabotka">Data processing consent</a></div>
   </div>

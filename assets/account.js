@@ -69,7 +69,7 @@
       redirect: 'Перехожу на страницу оплаты ЮKassa…',
       order_amount: 'Сумма', order_status: 'Статус', order_payer: 'Плательщик', order_note: 'Комментарий',
       order_paid_title: 'Оплата получена. Спасибо!', order_paid_text: 'Статус заказа сохранён. Чек из «Мой налог» придёт отдельным письмом, свяжусь в течение двух рабочих дней.',
-      order_waiting: 'Проверяю оплату…', order_pending_long: 'ЮKassa ещё не подтвердила оплату. Если вы оплатили — подождите пару минут и обновите страницу; если нет — оплатите ниже.',
+      order_waiting: 'Проверяю оплату…', order_pending_long: 'Если деньги списались, не платите повторно. Подождите несколько минут и обновите страницу. Если вы прервали оплату, её можно продолжить ниже.',
       order_canceled: 'Счёт отменён. Если это ошибка — напишите мне.',
       order_refunded: 'По заказу оформлен возврат.',
       order_test: 'Тестовый платёж — деньги не списывались.',
@@ -102,7 +102,7 @@
       redirect: 'Opening the YooKassa payment page…',
       order_amount: 'Amount', order_status: 'Status', order_payer: 'Payer', order_note: 'Comment',
       order_paid_title: 'Payment received. Thank you!', order_paid_text: 'Your order status has been updated. The “My Tax” receipt will follow in a separate email; I will be in touch within two business days.',
-      order_waiting: 'Checking the payment…', order_pending_long: 'YooKassa has not confirmed the payment yet. If you have paid, wait a couple of minutes and reload; if not, pay below.',
+      order_waiting: 'Checking the payment…', order_pending_long: 'If charged, do not pay again. Wait a few minutes and refresh. If you left without paying, resume below.',
       order_canceled: 'This invoice has been cancelled. If that is a mistake, write to me.',
       order_refunded: 'A refund has been issued for this order.',
       order_test: 'Test payment — no money was charged.',
@@ -133,7 +133,7 @@
       auth_required: 'Нужно войти в кабинет.', favorite_invalid: 'Этот материал нельзя сохранить.', favorites_full: 'Сохранено слишком много — уберите что-нибудь.',
       service_unknown: 'Такой услуги нет — обновите страницу.', company_required: 'Укажите название ИП или организации.', inn_invalid: 'ИНН не прошёл проверку — 10 цифр у организации, 12 у ИП.',
       order_not_found: 'Заказ не найден. Проверьте ссылку из письма.', order_not_payable: 'Этот заказ уже оплачен или отменён.',
-      payments_not_configured: 'Оплата на сайте ещё не подключена. Напишите — пришлю счёт.',
+      payments_not_configured: 'Онлайн-оплата сейчас недоступна. Если заказ уже согласован, свяжитесь со мной.',
       yookassa_unreachable: 'ЮKassa сейчас не отвечает. Попробуйте через несколько минут.', yookassa_rejected: 'ЮKassa не приняла платёж. Попробуйте ещё раз или напишите мне.',
       storage_busy: 'Сервер занят — попробуйте ещё раз.', server_misconfigured: 'Кабинет временно недоступен. Напишите на почту — разберусь.',
       internal: 'Что-то пошло не так. Попробуйте ещё раз.', route_unknown: 'Сайт обновился — обновите страницу.', bad_json: 'Ошибка запроса — обновите страницу.',
@@ -153,7 +153,7 @@
       auth_required: 'Please sign in.', favorite_invalid: 'This item cannot be saved.', favorites_full: 'Too many saved items — remove some.',
       service_unknown: 'Unknown service — please reload the page.', company_required: 'Enter the name of the sole trader or company.', inn_invalid: 'The INN did not pass the check — 10 digits for a company, 12 for a sole trader.',
       order_not_found: 'Order not found. Check the link in the email.', order_not_payable: 'This order is already paid or cancelled.',
-      payments_not_configured: 'Online payment is not connected yet. Write to me and I will send an invoice.',
+      payments_not_configured: 'Online payment is unavailable. Please contact me about your order.',
       yookassa_unreachable: 'YooKassa is not responding. Try again in a few minutes.', yookassa_rejected: 'YooKassa declined the payment. Try again or write to me.',
       storage_busy: 'The server is busy — try again.', server_misconfigured: 'The account is temporarily unavailable. Please email me.',
       internal: 'Something went wrong. Please try again.', route_unknown: 'The site has been updated — please reload.', bad_json: 'Request error — please reload.',
@@ -714,51 +714,105 @@
   }
 
   // ── /pay/ ──────────────────────────────────────────────────────
+  // A public selection is a preview. Only the server can issue an agreed
+  // invoice. Never turn a catalogue id, a price or a URL flag into a payment.
   function initPay() {
-    if (!API) return;
-    if (!API) { var off = $('ok-offline'); if (off) { off.textContent = S.offline; off.hidden = false; } return; }
-    var form = $('checkout');
-    var payer = initPayer('co');
-    var chosen = null;
-    document.querySelectorAll('[data-pay]').forEach(function (b) {
-      b.hidden = false;
-      b.addEventListener('click', function () { choose(b.getAttribute('data-pay'), true); });
-    });
-    function choose(id, focus) {
-      var card = $('svc-' + id); if (!card) return;
-      chosen = id;
-      document.querySelectorAll('.ok-service').forEach(function (c) { c.classList.toggle('is-chosen', c === card); });
-      $('checkout-h').textContent = fmt(S.checkout_for, { title: card.querySelector('.ok-service-h').textContent, price: card.querySelector('.ok-price').textContent });
-      var who = $('checkout-who'); who.textContent = '';
-      form.hidden = false;
-      card.parentNode.insertBefore(form, card.nextSibling);
-      if (!token()) {
-        who.appendChild(document.createTextNode(S.checkout_login + ' '));
-        who.appendChild(el('a', { href: url('account/') + '?next=' + encodeURIComponent(location.pathname + '?service=' + id), text: S.login_link }));
-        $('co-submit').hidden = true;
-      } else {
-        $('co-submit').hidden = false;
-        api('account.me').then(function (d) { who.textContent = fmt(S.paying_as, { email: d.user.email }); })
-          .catch(function (e) { if (e.code === 'auth_required') choose(id, false); });
+    const panel = $('checkout');
+    if (!panel || !$('co-total')) return;
+    const en = LANG === 'en';
+    const buttons = Array.from(document.querySelectorAll('[data-pay]'));
+    const normalPeriod = $('co-period').textContent;
+    const normalDelivery = $('co-delivery').textContent;
+    const pending = $('co-status').textContent;
+    const orders = $('co-orders');
+    const orderPath = '/' + PRE + 'account/dashboard/#orders';
+    let selected = null;
+    let ready = false;
+
+    function showStatus() {
+      $('pay-notice').hidden = ready;
+      $('co-submit').hidden = ready;
+      orders.hidden = !ready;
+      $('co-status').textContent = ready
+        ? (en ? 'Agreed on the work? Open the order from your email or account to pay via YooKassa.'
+              : 'Уже согласовали задачу и сроки? Для оплаты через ЮKassa откройте заказ из письма или в кабинете.')
+        : pending;
+      if (ready) {
+        const href = token() ? orderPath : url('account/') + '?next=' + encodeURIComponent(orderPath);
+        orders.replaceChildren(el('a', { cls: 'btn-line', href: href,
+          text: en ? 'Open my orders' : 'Перейти к моим заказам' }));
       }
-      if (focus) $('checkout-h').scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
-    var pre = new URLSearchParams(location.search).get('service');
-    if (pre) choose(pre, true);
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      if (!chosen || !consentsOk('co', 'co-status')) return;
-      status('co-status', S.sending);
-      $('co-submit').disabled = true;
-      api('pay.checkout', { body: { serviceId: chosen, payer: payer.get(), consentOffer: true, consentPd: true, lang: LANG } }).then(function (d) {
-        status('co-status', S.redirect, 'ok');
-        location.href = d.confirmation_url;
-      }).catch(function (e) {
-        $('co-submit').disabled = false;
-        if (e.code === 'auth_required') { choose(chosen, false); return; }
-        status('co-status', errText(e.code), 'error');
+    function refreshAvailability() {
+      // Never send the account token or any selection to the public health endpoint.
+      if (!API) return;
+      const ctrl = new AbortController();
+      const timeout = setTimeout(function () { ctrl.abort(); }, 7000);
+      fetch(API + '?r=health', {cache:'no-store', credentials:'omit', redirect:'error',
+        referrerPolicy:'no-referrer', signal:ctrl.signal})
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) { ready = !!d && d.ok === true && d.payments === true; })
+        .catch(function () { ready = false; })
+        .finally(function () { clearTimeout(timeout); showStatus(); });
+    }
+    function choose(b, focus) {
+      const previous = selected;
+      selected = b || null;
+      buttons.forEach(function (btn) {
+        btn.setAttribute('aria-expanded', String(btn === selected));
+        btn.closest('article').classList.toggle('is-chosen', btn === selected);
       });
+      panel.hidden = !selected;
+      document.querySelectorAll('a.lang-switch').forEach(function (a) {
+        const dest = new URL(a.href);
+        if (selected) dest.searchParams.set('service', selected.dataset.pay);
+        else dest.searchParams.delete('service');
+        a.href = dest.href;
+      });
+      if (!selected) {
+        if (previous && focus) previous.focus();
+        return;
+      }
+      const card = selected.closest('article');
+      $('checkout-h').textContent = card.querySelector('.ok-service-h').textContent;
+      $('co-total').textContent = rub(selected.dataset.price);
+      $('co-delivery').textContent = selected.dataset.pay === 'smm'
+        ? (en ? 'One month from the agreed start date. I’ll email links to the posts.' : 'Месяц с согласованной даты начала. Ссылки на публикации пришлю по почте.')
+        : normalDelivery;
+      $('co-period').textContent = selected.dataset.pay === 'smm'
+        ? (en ? 'Full prepayment. No automatic renewals.' : 'Предоплата 100 %. Без автосписаний.')
+        : normalPeriod;
+      $('co-brief').href = card.querySelector('[data-quote]').href;
+      card.after(panel);
+      showStatus();
+      if (focus) {
+        $('checkout-h').focus({preventScroll:true});
+        panel.scrollIntoView({block:'start', behavior:'instant'});
+      }
+    }
+    function change(b) {
+      const dest = new URL(location.href);
+      dest.hash = '';
+      if (b) dest.searchParams.set('service', b.dataset.pay);
+      else dest.searchParams.delete('service');
+      history.replaceState(null, '', dest);
+      choose(b, true);
+    }
+    buttons.forEach(function (b) {
+      b.disabled = false;
+      b.addEventListener('click', function () { change(b === selected ? null : b); });
     });
+    $('co-close').addEventListener('click', function () { change(null); });
+    panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') change(null); });
+    function restore() {
+      const id = new URLSearchParams(location.search).get('service');
+      const b = buttons.find(function (btn) { return btn.dataset.pay === id; });
+      choose(b, !location.hash && !!b);
+    }
+    restore();
+    window.addEventListener('popstate', restore);
+    window.addEventListener('pageshow', function (e) { if (e.persisted) refreshAvailability(); });
+    refreshAvailability();
   }
 
   // ── /pay/order/ ────────────────────────────────────────────────
@@ -772,7 +826,17 @@
     }
     if (!API) return;
     if ($('order-info')) $('order-info').hidden = true;
-    if (!id) { status('order-status', errText('order_not_found'), 'error'); return; }
+    if (!/^OK-\d{4}-\d{4,6}$/.test(id)) {
+      status('order-status', errText('order_not_found'), 'error');
+      $('order-info').hidden = false;
+      return;
+    }
+    document.querySelectorAll('a.lang-switch').forEach(function (a) {
+      const dest = new URL(a.href);
+      dest.searchParams.set('id', id);
+      a.href = dest.href;
+    });
+    var busy = false;
     var payer = initPayer('op');
     function recoverOrder() {
       ssDel(ref);
@@ -823,10 +887,17 @@
         status('order-status', LANG === 'en' ? 'Companies and sole traders use separate contracts.' : 'Для организаций и ИП действует отдельный договор.');
         return;
       }
-      if(!canPay){$('order-pay').hidden=true;status('order-status',S.payments_not_configured||ERR.payments_not_configured);return;}
+      if (!canPay || o.status !== 'awaiting_payment' || !Number.isSafeInteger(o.amount) || o.amount <= 0) {
+        $('order-pay').hidden = true;
+        $('order-info').hidden = false;
+        status('order-status', ERR.payments_not_configured);
+        return;
+      }
+      $('op-submit').textContent = S.pay + ' ' + rub(o.amount) + (LANG === 'en' ? ' via YooKassa' : ' через ЮKassa');
+      $('op-submit').disabled = busy;
       if(o.test)card.appendChild(el('p',{cls:'ok-note',text:LANG==='en'?'Test order. No real charge.':'Тестовый заказ. Деньги не спишутся.'}));
       payer.set(o.payer);
-      $('order-pay').hidden = false;
+      $('order-pay').hidden = !!(payment && payment.status === 'pending' && tries < 20);
       if (payment && payment.status === 'pending' && tries < 20) {
         status('order-status', S.order_waiting);
         tries++; setTimeout(load, 3000);
@@ -835,8 +906,12 @@
       } else status('order-status', '');
     }
     function load() {
-      api('pay.status', { body: query }).then(function (d) { if (d.order.key) k = d.order.key; render(d.order, d.payment, d.canPay===true); })
+      api('pay.status', { body: query }).then(function (d) { if (!d.order || d.order.id !== id) throw new Error('Invalid order');
+        if (d.order.key) k = d.order.key;
+        render(d.order, d.payment, d.canPay===true); })
         .catch(function (e) {
+          $('order-pay').hidden = true;
+          if (e.code === 'route_unknown') e.code = 'payments_not_configured';
           if (e.code === 'order_not_found' && /^OK-\d{4}-\d{4,6}$/.test(id)) { recoverOrder(); return; }
           status('order-status', errText(e.code), 'error');
           $('order-info').hidden=false;
@@ -847,13 +922,23 @@
 
     $('order-pay').addEventListener('submit', function (ev) {
       ev.preventDefault();
-      if (!consentsOk('op', 'op-status')) return;
+      if (busy || $('order-pay').hidden || $('op-submit').disabled || !consentsOk('op', 'op-status')) return;
+      busy = true;
       status('op-status', S.sending);
       $('op-submit').disabled = true;
       api('pay.order-pay', { body: { id: id, k: k, payer: payer.get(), consentOffer: true, consentPd: true, lang: LANG } }).then(function (d) {
+        const dest = new URL(d.confirmation_url);
+        if (!d.order || d.order.id !== id || dest.protocol !== 'https:' || dest.username || dest.password ||
+            dest.port || !/(^|\.)(yookassa|yoomoney)\.ru$/.test(dest.hostname)) {
+          throw Object.assign(new Error('Invalid provider response'), {code:'yookassa_rejected'});
+        }
         status('op-status', S.redirect, 'ok');
-        location.href = d.confirmation_url;
-      }).catch(function (e) { $('op-submit').disabled = false; status('op-status', errText(e.code), 'error'); });
+        location.assign(dest.href);
+      }).catch(function (e) {
+        busy = false;
+        $('op-submit').disabled = false;
+        status('op-status', errText(e.code), 'error');
+      });
     });
   }
 
@@ -878,7 +963,7 @@
     if (page === 'account') initAuth();
     else if (page === 'account-dashboard') initDashboard();
     else if (page === 'account-reset') initReset();
-    else if (page === 'pay' && CFG.paymentReady === true) initPay();
+    else if (page === 'pay') initPay();
     else if (page === 'pay-order') initOrder();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();

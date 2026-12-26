@@ -80,6 +80,7 @@
     const fee = (en ? '₽' : '') + item.price.toLocaleString(en ? 'en-US' : 'ru-RU') +
       (en ? '' : ' ₽') + (service === 'smm' ? (en ? ' per month' : ' в месяц') : '');
     if (byId('package')) {
+      if (byId('order')) byId('order').href = '../pay/?service=' + encodeURIComponent(service);
       byId('package-title').textContent = title + ' · ' + fee;
       byId('package').hidden = false;
       byId('project-field').hidden = true;
@@ -196,7 +197,7 @@
     open.disabled = buildMail().length > 1900;
     status.textContent = open.disabled
       ? (en ? 'Copy the full text into your email app to avoid truncation.' : 'Чтобы письмо не обрезалось, скопируйте весь текст в почту.')
-      : (en ? 'Draft ready. Send it in your email app.' : 'Черновик готов. Отправьте его в почтовом приложении.');
+      : (en ? 'Draft ready. Choose how to send it.' : 'Черновик готов. Выберите способ отправки.');
     panel.scrollIntoView({block:'nearest'});
   });
   open.addEventListener('click', () => {
