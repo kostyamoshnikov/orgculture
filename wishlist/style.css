@@ -204,3 +204,8 @@ dialog input {width:100%;padding:12px;margin-top:16px;border:1px solid var(--lin
 @media (prefers-reduced-motion:reduce) {
   * {transition:none!important}
 }
+
+.wish-lang{display:grid;place-items:center;min-height:44px;min-width:40px;margin-left:auto;font-weight:600}
+.mast{gap:10px;flex-wrap:wrap}
+html[lang="en"] .filters{flex-wrap:wrap}
+@media(max-width:480px){.mast{gap:4px}.mast .share{padding:7px 10px}.mast .brand{font-size:.84rem}}

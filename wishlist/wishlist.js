@@ -1,5 +1,7 @@
 (() => {
   const $ = sel => document.querySelector(sel);
+  const en = document.documentElement.lang === 'en';
+  const languageLink = $('.wish-lang');
   const items = [...document.querySelectorAll('.gift')];
   const buttons = [...document.querySelectorAll('[data-filter]')];
   const budget = $('select');
@@ -15,7 +17,7 @@
     const raw = item.dataset.price || '';
     const n = Number(raw);
     if (!/^\d+$/.test(raw) || !Number.isSafeInteger(n)) return null;
-    item.querySelector('.sale strong').textContent = n.toLocaleString('ru-RU') + '\u00a0₽';
+    item.querySelector('.sale strong').textContent = n.toLocaleString(en ? 'en-GB' : 'ru-RU') + '\u00a0₽';
     return n;
   };
   const costs = new Map(items.map(item=>[item,priceOf(item)]));
@@ -46,9 +48,15 @@
       b.querySelector('span').textContent = counts[b.dataset.filter] || 0;
     }
     $('.empty').hidden = !!count;
-    $('#results').textContent = 'Показано подарков — ' + count;
+    $('#results').textContent = (en ? 'Gifts shown — ' : 'Показано подарков — ') + count;
     share.disabled = !count;
     if (edited) history.replaceState(null,'',selection().href);
+    if (languageLink) {
+      const target = new URL(languageLink.href);
+      target.search = selection().search;
+      target.hash = location.hash;
+      languageLink.href = target.href;
+    }
   }
   buttons.forEach(b => b.addEventListener('click', () => filter(b.dataset.filter)));
   budget.addEventListener('change', () => filter(current));
@@ -74,12 +82,12 @@
       await navigator.clipboard.writeText(url);
       clearTimeout(timer);
       toast.hidden = false;
-      toast.textContent = 'Ссылка скопирована';
+      toast.textContent = en ? 'Link copied' : 'Ссылка скопирована';
       timer = setTimeout(() => { toast.hidden = true; }, 2450);
     } catch {
       const field = $('dialog input');
       field.value = url;
-      if (!$('dialog').showModal) return window.prompt('Скопируйте ссылку', url);
+      if (!$('dialog').showModal) return window.prompt(en ? 'Copy the link' : 'Скопируйте ссылку', url);
       $('dialog').showModal();
       field.focus();
       field.select();
