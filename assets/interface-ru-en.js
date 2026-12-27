@@ -569,7 +569,10 @@ const dict=Object.assign(Object.create(null),{
  "Автоматически": "Automatic",
  "Вручную": "Manual",
  "На всех страницах": "On all pages",
- "Только на главной": "Homepage only"
+ "Только на главной": "Homepage only",
+ "Все записи": "All entries",
+ "События": "Events",
+ "Задачи и обязательства": "Tasks and commitments"
 });
 const current=new URL(location.href),key='org.ui.language.v1';
 let en=false;
