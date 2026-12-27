@@ -2,6 +2,61 @@ const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict');
 const host='orgculture.ru', base='https://'+host;
 const oc=host==='orgculture.ru', ka=host==='katya-abdulova.ru';
+// The five catalogue buttons only preview a service. Payment requires a
+// separate agreed order, even when the account service is available.
+async function checkServicePreviews(page,prefix) {
+ const q=s=>page.locator(s);
+ const payURL=base+prefix+'pay/';
+ const services=['bots','autopost','analytics','smm','site'];
+ const panel=q('#checkout');
+ const siteTitle=await q('#title-site').innerText();
+ assert.equal(await q('[data-quote]').count(),services.length);
+ assert.equal(await q('button[data-pay]:visible').count(),services.length);
+ assert.equal(await panel.isHidden(),true);
+ const decline=q('#cookie-banner.show .cb-decline');
+ if(await decline.isVisible())await decline.click();
+
+ for(const id of services){
+  const card=q('[data-service="'+id+'"]');
+  const button=card.locator('button[data-pay="'+id+'"]');
+  const brief=base+prefix+'contacts/?service='+id+'#brief-form';
+  const price=Number(await button.getAttribute('data-price'));
+  const title=await card.locator('.ok-service-h').innerText();
+  assert.ok(Number.isSafeInteger(price)&&price>0,id+' price');
+  assert.equal(await card.locator('[data-quote="'+id+'"]').evaluate(a=>a.href),brief);
+  await button.click();
+  assert.equal(page.url(),payURL+'?service='+id);
+  assert.equal(await button.getAttribute('aria-expanded'),'true');
+  assert.equal(await q('[data-pay][aria-expanded=true]').count(),1);
+  assert.ok(await panel.isVisible(),id+' preview');
+  assert.equal(await q('#checkout-h').innerText(),title);
+  const total=await q('#co-total').innerText();
+  assert.ok(total.includes('₽') && (await card.locator('.ok-price').innerText()).startsWith(total),id+' displayed fee');
+  assert.equal(Number(total.replace(/[^0-9]/g,'')),price,id+' total');
+  assert.equal(await q('#co-brief').evaluate(a=>a.href),brief);
+  assert.ok(await q('#co-submit').isDisabled(),id+' must not start a payment');
+  assert.ok(await q('#co-status').isVisible() && (await q('#co-status').innerText()).trim(),id+' status');
+  const orders=await q('#co-orders').evaluate(el=>el.hidden ? null : el.querySelector('a')?.href);
+  if(orders!==null){
+   const dest=new URL(orders);
+   assert.equal(dest.origin+dest.pathname,base+prefix+'account/');
+   assert.equal(dest.searchParams.get('next'),prefix+'account/dashboard/#orders');
+  }
+  if(id!=='site'){
+   await q('#co-close').click();
+   assert.ok(await panel.isHidden());
+   assert.equal(await button.getAttribute('aria-expanded'),'false');
+   assert.equal(page.url(),payURL);
+  }
+ }
+ console.log(prefix,'5 service previews OK');
+ await q('#co-brief').click();
+ await page.waitForURL(base+prefix+'contacts/?service=site#brief-form');
+ assert.ok(await q('#brief-package').isVisible());
+ assert.equal(await q('#brief-project').inputValue(),siteTitle);
+ assert.equal(await q('#brief-order').evaluate(a=>a.href),payURL+'?service=site');
+}
+
 (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',headless:true});
  try {
@@ -9,8 +64,15 @@ const oc=host==='orgculture.ru', ka=host==='katya-abdulova.ru';
    const en=lang==='en',prefix=en?'/en/':'/';
    const page=await browser.newPage({viewport:{width:en?390:360,height:800},serviceWorkers:'block'});
    let metrics=false,posts=0;
+   const unexpected=[];
    await page.route('**/*',async r=>{
     const req=r.request(),url=new URL(req.url());
+    if(oc && (!['GET','HEAD','OPTIONS'].includes(req.method()) ||
+              url.searchParams.get('r')?.startsWith('pay.') ||
+              (req.isNavigationRequest() && url.origin!==base))){
+      unexpected.push(req.method()+' '+url.hostname+url.pathname);
+      return r.abort();
+    }
     if(url.hostname==='mc.yandex.ru'){metrics=true;return r.abort()}
     if(req.method()==='POST'&&url.pathname==='/api/public-brief'){
       posts++;
@@ -41,11 +103,7 @@ const oc=host==='orgculture.ru', ka=host==='katya-abdulova.ru';
      await q('#text-search').fill(en?'Currentzis':'Курентзис');
      await page.waitForFunction(()=>{const a=[...document.querySelectorAll('#texts-grid a.card')];const n=a.filter(x=>x.offsetWidth>0).length;return n>0&&n<a.length});
      await load('pay/');
-     assert.equal(await q('[data-quote]').count(),5);
-     assert.equal(await q('[data-pay]:visible').count(),0);
-     await q('[data-quote=site]').evaluate(a=>a.click());
-     await page.waitForURL('**/contacts/?service=site#brief-form');
-     assert.ok(await q('#brief-project').inputValue());
+     await checkServicePreviews(page,prefix);
      await q('#brief-task').fill('QA');await q('#brief-contact').fill('qa@example.invalid');
      await q('#brief-consent').evaluate(a=>a.click());
      await q('#brief-submit').evaluate(a=>a.click());
@@ -77,6 +135,7 @@ const oc=host==='orgculture.ru', ka=host==='katya-abdulova.ru';
      assert.equal(await q('[data-analytics-choice]').count(),1);
    }
    await page.close();
+   assert.deepEqual(unexpected,[],lang+' unexpected payment, navigation or submission');
    console.log(lang,'OK');
   }
  }finally{await browser.close()}
