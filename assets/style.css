@@ -829,3 +829,47 @@ nav.mobile-nav a.acct-mobile.is-in{color:var(--accent);}
   .ok-service:hover{border-color:rgba(217,119,87,.45);}
   .ok-saved-item:hover{border-color:rgba(217,119,87,.45);}
 }
+
+/* Project cards and collaboration links */
+.project-gap{height:clamp(20px,4vw,56px)}
+.project-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+.project-list .proj-card{min-width:0}
+.project-list .proj-card h3,.stage-project h1{overflow-wrap:normal;text-wrap:balance}
+.home-prod-projects a{white-space:normal;display:inline-block;max-width:100%}
+.stage-project .text-hero,.stage-project .text-body{padding-inline:24px}
+.stage-project .text-hero{max-width:var(--maxw)}
+.stage-project .text-body{padding-block:6px 0}
+.stage-project .proj-fact-row{gap:20px 10%}
+.stage-project .proj-fact{min-width:0}
+.stage-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.stage-project .text-nav a{min-height:44px}
+@media(max-width:760px){
+  .project-list{grid-template-columns:minmax(0,1fr);gap:16px}
+  .proj-card{padding:clamp(16px,5vw,24px)}
+  .proj-card .tag,.text-hero .tag{max-width:100%;line-height:1.55;letter-spacing:.1em;border-radius:16px}
+  .proj-card p{font-size:1rem;line-height:1.55}
+  .proj-card h3{line-height:1.32}
+  .wrap:has(> .collab-box){padding:36px 20px 0!important}
+  .collab-box{padding:clamp(16px,5vw,26px);text-align:left;scroll-margin-top:12px}
+  .collab-box h2{font:400 clamp(1.125rem,6.35vw,1.6rem)/1.25 Manrope,sans-serif;letter-spacing:-.025em;overflow-wrap:normal}
+  .collab-box p{margin:0 0 22px;max-width:42ch;font-size:1rem;line-height:1.58;text-wrap:pretty;color:#b6b2aa}
+  .collab-buttons{display:grid;grid-template-columns:1fr;gap:10px}
+  .collab-buttons .btn-line{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 10px;min-height:48px}
+  /* These pages already have Telegram links in the contact panel and footer. */
+  body:has(.collab-box) .tg-widget{display:none}
+  .text-hero.wrap-wide:has([data-fav^="project:"]){padding:40px 24px 0}
+  body:has(.collab-box) .text-body.wrap{padding-inline:24px}
+  .stage-project .proj-fact-row{gap:18px 28px;margin:24px 0;padding:22px 0}
+  .stage-project .proj-fact .n{font-size:1.25rem}
+  .stage-project .text-nav{flex-direction:column;padding-top:20px;gap:0}
+  .stage-project .text-nav a{display:flex;align-items:center}
+}
+@media(max-width:360px){
+  .wrap-wide:has(> .project-list){padding-inline:16px}
+  .collab-box{padding-inline:14px}
+  .stage-project h1{font-size:1.55rem}
+}
+.stage-subtitle{display:inline-block;max-width:100%;text-wrap:balance}
+@media(max-width:600px){
+  .stage-project .stage-subtitle{display:block;font-size:.85em;margin-top:.18em}
+}

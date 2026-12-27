@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://orgculture.ru/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/"/>
   </url>
   <url>
     <loc>https://orgculture.ru/en/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/"/>
@@ -44,14 +44,14 @@
   </url>
   <url>
     <loc>https://orgculture.ru/projects/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/"/>
   </url>
   <url>
     <loc>https://orgculture.ru/en/projects/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/"/>
@@ -702,14 +702,14 @@
   </url>
   <url>
     <loc>https://orgculture.ru/projects/aelita-production/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/aelita-production/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/aelita-production/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/aelita-production/"/>
   </url>
   <url>
     <loc>https://orgculture.ru/en/projects/aelita-production/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/aelita-production/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/aelita-production/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/aelita-production/"/>
@@ -772,16 +772,58 @@
   </url>
   <url>
     <loc>https://orgculture.ru/projects/robot-kostya-project/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/robot-kostya-project/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/robot-kostya-project/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/robot-kostya-project/"/>
   </url>
   <url>
     <loc>https://orgculture.ru/en/projects/robot-kostya-project/</loc>
-    <lastmod>2026-10-27</lastmod>
+    <lastmod>2026-12-27</lastmod>
     <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/robot-kostya-project/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/robot-kostya-project/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/robot-kostya-project/"/>
+  </url>
+  <url>
+    <loc>https://orgculture.ru/media/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/media/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/media/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/media/"/>
+  </url>
+  <url>
+    <loc>https://orgculture.ru/en/media/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/media/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/media/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/media/"/>
+  </url>
+  <url>
+    <loc>https://orgculture.ru/projects/kashtanka/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/kashtanka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/kashtanka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/kashtanka/"/>
+  </url>
+  <url>
+    <loc>https://orgculture.ru/en/projects/kashtanka/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/kashtanka/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/kashtanka/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/kashtanka/"/>
+  </url>
+  <url>
+    <loc>https://orgculture.ru/projects/tri-sestry-gribnaya-versiya/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/tri-sestry-gribnaya-versiya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/tri-sestry-gribnaya-versiya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/tri-sestry-gribnaya-versiya/"/>
+  </url>
+  <url>
+    <loc>https://orgculture.ru/en/projects/tri-sestry-gribnaya-versiya/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://orgculture.ru/projects/tri-sestry-gribnaya-versiya/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://orgculture.ru/en/projects/tri-sestry-gribnaya-versiya/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://orgculture.ru/projects/tri-sestry-gribnaya-versiya/"/>
   </url>
 </urlset>
