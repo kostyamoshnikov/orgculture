@@ -5,7 +5,7 @@
 // ⚠️ Этот файл пересобирается в gen_en.py (после gen.py) — не правьте версию
 // в gen.py изолированно: список PRECACHE_URLS здесь включает оба языка.
 
-const SITE_VERSION = '119-2-ru-en';
+const SITE_VERSION = '119-2-ru-en-download';
 const CACHE_NAME = `orgculture-v${SITE_VERSION}`;
 const STATIC_CACHE = `orgculture-static-v${SITE_VERSION}`;
 
@@ -31,7 +31,7 @@ const PRECACHE_URLS = [
   '/offline.html',
   '/en/offline.html',
   '/app/',
-  '/app/app.js?v=119',
+  '/app/app.js?v=119-install',
   '/app/app.css?v=119',
   '/app/manifest.webmanifest',
   '/assets/icons/favicon-180.png',
