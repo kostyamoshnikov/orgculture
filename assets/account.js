@@ -69,7 +69,7 @@
       redirect: 'Перехожу на страницу оплаты ЮKassa…',
       order_amount: 'Сумма', order_status: 'Статус', order_payer: 'Плательщик', order_note: 'Комментарий',
       order_paid_title: 'Оплата получена. Спасибо!', order_paid_text: 'Статус заказа сохранён. Чек из «Мой налог» придёт отдельным письмом, свяжусь в течение двух рабочих дней.',
-      order_waiting: 'Проверяю оплату…', order_pending_long: 'Если деньги списались, не платите повторно. Подождите несколько минут и обновите страницу. Если вы прервали оплату, её можно продолжить ниже.',
+      order_waiting: 'Проверяю оплату…', order_pending_long: 'Если деньги списались, не платите повторно. Подождите несколько минут и обновите страницу.',
       order_canceled: 'Счёт отменён. Если это ошибка — напишите мне.',
       order_refunded: 'По заказу оформлен возврат.',
       order_test: 'Тестовый платёж — деньги не списывались.',
@@ -102,7 +102,7 @@
       redirect: 'Opening the YooKassa payment page…',
       order_amount: 'Amount', order_status: 'Status', order_payer: 'Payer', order_note: 'Comment',
       order_paid_title: 'Payment received. Thank you!', order_paid_text: 'Your order status has been updated. The “My Tax” receipt will follow in a separate email; I will be in touch within two business days.',
-      order_waiting: 'Checking the payment…', order_pending_long: 'If charged, do not pay again. Wait a few minutes and refresh. If you left without paying, resume below.',
+      order_waiting: 'Checking the payment…', order_pending_long: 'If charged, do not pay again. Wait a few minutes and refresh.',
       order_canceled: 'This invoice has been cancelled. If that is a mistake, write to me.',
       order_refunded: 'A refund has been issued for this order.',
       order_test: 'Test payment — no money was charged.',
@@ -357,6 +357,13 @@
     var params = new URLSearchParams(location.search);
     var next = params.get('next') || '';
     if (!/^\/[^/\\]/.test(next) || /[\x00-\x1f\\]/.test(next)) next = '';
+    // Forward only canonical order destinations when changing the login language.
+    var orderNext = next.match(/^\/(?:en\/)?(pay\/order\/\?id=OK-\d{4}-\d{4,6}|account\/dashboard\/#orders)$/);
+    if (orderNext) document.querySelectorAll('a.lang-switch').forEach(function (a) {
+      var dest = new URL(a.href);
+      dest.searchParams.set('next', (LANG === 'en' ? '/' : '/en/') + orderNext[1]);
+      a.href = dest.href;
+    });
     if (token()) { finishLogin(); return; }
     box.hidden = false;
     var panes = ['login', 'register', 'codelogin', 'forgot', 'code'];
@@ -567,7 +574,8 @@
 
   function initDashboard() {
     if (!API) { status('dash-status', S.offline); return; }
-    if (!token()) { location.replace(url('account/') + '?next=' + encodeURIComponent(location.pathname)); return; }
+    var returnPath = location.pathname + (location.hash === '#orders' ? '#orders' : '');
+    if (!token()) { location.replace(url('account/') + '?next=' + encodeURIComponent(returnPath)); return; }
     status('dash-status', S.loading);
     var state = { user: null, orders: [], filter: '' };
 
@@ -622,7 +630,7 @@
       state.user = d.user; state.orders = d.orders || []; setFavCache(d.user.favorites);
       status('dash-status', ''); render(); initMediaGuest();
     }).catch(function (e) {
-      if (e.code === 'auth_required') { location.replace(url('account/') + '?next=' + encodeURIComponent(location.pathname)); return; }
+      if (e.code === 'auth_required') { location.replace(url('account/') + '?next=' + encodeURIComponent(returnPath)); return; }
       status('dash-status', errText(e.code), 'error');
     });
 
@@ -819,14 +827,16 @@
   function initOrder() {
     var params = new URLSearchParams(location.search);
     var id=params.get('id')||'', ref='oc.order.'+id;
-    var k=new URLSearchParams(location.hash.slice(1)).get('k') || params.get('k') || ssGet(ref) || '';
-    if (k && /^OK-\d{4}-\d{4,6}$/.test(id)) {
-      ssSet(ref,k);
-      history.replaceState(null,'',location.pathname+'?id='+encodeURIComponent(id));
+    var valid = /^OK-\d{4}-\d{4,6}$/.test(id) && params.getAll('id').length === 1;
+    var fragment = new URLSearchParams(location.hash.slice(1));
+    var k = valid ? (fragment.get('k') || params.get('k') || ssGet(ref) || '') : '';
+    if (fragment.has('k') || params.has('k')) {
+      history.replaceState(null, '', location.pathname + (valid ? '?id=' + encodeURIComponent(id) : ''));
     }
+    if (k) ssSet(ref, k);
     if (!API) return;
     if ($('order-info')) $('order-info').hidden = true;
-    if (!/^OK-\d{4}-\d{4,6}$/.test(id)) {
+    if (!valid) {
       status('order-status', errText('order_not_found'), 'error');
       $('order-info').hidden = false;
       return;
@@ -837,9 +847,12 @@
       a.href = dest.href;
     });
     var busy = false;
+    var initialTitle = $('order-h').textContent;
     var payer = initPayer('op');
     function recoverOrder() {
       ssDel(ref);
+      $('order-h').textContent = initialTitle;
+      $('order-card').replaceChildren();
       $('order-pay').hidden = true;
       $('order-card').hidden = true;
       var english = LANG === 'en';
@@ -887,6 +900,15 @@
         status('order-status', LANG === 'en' ? 'Companies and sole traders use separate contracts.' : 'Для организаций и ИП действует отдельный договор.');
         return;
       }
+      // Pending confirmation is not permission to initiate another payment.
+      if (o.status === 'awaiting_payment' && payment && payment.status === 'pending') {
+        $('order-pay').hidden = true;
+        if (tries++ < 20) {
+          status('order-status', S.order_waiting);
+          setTimeout(load, 3000);
+        } else status('order-status', S.order_pending_long);
+        return;
+      }
       if (!canPay || o.status !== 'awaiting_payment' || !Number.isSafeInteger(o.amount) || o.amount <= 0) {
         $('order-pay').hidden = true;
         $('order-info').hidden = false;
@@ -897,22 +919,22 @@
       $('op-submit').disabled = busy;
       if(o.test)card.appendChild(el('p',{cls:'ok-note',text:LANG==='en'?'Test order. No real charge.':'Тестовый заказ. Деньги не спишутся.'}));
       payer.set(o.payer);
-      $('order-pay').hidden = !!(payment && payment.status === 'pending' && tries < 20);
-      if (payment && payment.status === 'pending' && tries < 20) {
-        status('order-status', S.order_waiting);
-        tries++; setTimeout(load, 3000);
-      } else if (payment && payment.status === 'pending') {
-        status('order-status', S.order_pending_long);
-      } else status('order-status', '');
+      $('order-pay').hidden = false;
+      status('order-status', '');
     }
     function load() {
       api('pay.status', { body: query }).then(function (d) { if (!d.order || d.order.id !== id) throw new Error('Invalid order');
-        if (d.order.key) k = d.order.key;
+        // Keep polling and tab restoration in sync. Account-only visits
+        // do not create a new persistent link to an invoice.
+        if (typeof d.order.key === 'string' && d.order.key) {
+          if (ssGet(ref)) ssSet(ref, d.order.key);
+          k = query.k = d.order.key;
+        }
         render(d.order, d.payment, d.canPay===true); })
         .catch(function (e) {
           $('order-pay').hidden = true;
           if (e.code === 'route_unknown') e.code = 'payments_not_configured';
-          if (e.code === 'order_not_found' && /^OK-\d{4}-\d{4,6}$/.test(id)) { recoverOrder(); return; }
+          if (e.code === 'order_not_found' || e.code === 'auth_required') { recoverOrder(); return; }
           status('order-status', errText(e.code), 'error');
           $('order-info').hidden=false;
         });

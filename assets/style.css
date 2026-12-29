@@ -873,3 +873,9 @@ nav.mobile-nav a.acct-mobile.is-in{color:var(--accent);}
 @media(max-width:600px){
   .stage-project .stage-subtitle{display:block;font-size:.85em;margin-top:.18em}
 }
+
+/* Keep the floating messenger clear of invoice controls and service briefs. */
+@media(max-width:760px){
+  [data-ok-page="pay-order"] ~ .tg-widget,
+  body:has(#brief-package:not([hidden])) .tg-widget{display:none}
+}

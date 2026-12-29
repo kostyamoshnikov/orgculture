@@ -4,17 +4,55 @@ const host='orgculture.ru', base='https://'+host;
 const oc=host==='orgculture.ru', ka=host==='katya-abdulova.ru';
 // The five catalogue buttons only preview a service. Payment requires a
 // separate agreed order, even when the account service is available.
-async function checkServicePreviews(page,prefix) {
+const fees={bots:10000,autopost:10000,analytics:5000,smm:30000,site:30000};
+const clean=s=>s.replace(/\s+/g,' ').trim();
+async function fits(page,selector){
+ const clipped=await page.evaluate(async selector=>{
+  await document.fonts.ready;
+  const bad=[...document.querySelectorAll(selector)].filter(el=>{
+   const r=el.getBoundingClientRect();
+   return r.width && (r.left < -1 || r.right>innerWidth+1 || (el.clientWidth && el.scrollWidth>el.clientWidth+1));
+  }).map(el=>el.id||el.className||el.tagName);
+  if(document.documentElement.scrollWidth>innerWidth+1)bad.push('page');
+  return bad;
+ },selector);
+ assert.deepEqual(clipped,[],page.url()+' clipped elements: '+clipped);
+}
+async function checkServicePreviews(page,prefix,touch=false) {
  const q=s=>page.locator(s);
  const payURL=base+prefix+'pay/';
- const services=['bots','autopost','analytics','smm','site'];
+ const services=Object.keys(fees);
+ const en=prefix==='/en/';
+ const press=async el=>{
+  // A smooth hash/focus scroll may still be moving the target on touch screens.
+  if(touch){
+   await el.evaluate(node=>node.scrollIntoView({block:'center',behavior:'instant'}));
+   await el.tap();
+  }else await el.click();
+ };
+ const other=base+(en?'/':'/en/');
+ async function checkBrief(brief,id,title,fee){
+  await page.waitForURL(brief);
+  await q('#brief-package').waitFor();
+  assert.equal(await q('html').getAttribute('lang'),en?'en':'ru');
+  assert.equal(await q('#brief-project').inputValue(),title);
+  assert.equal(clean(await q('#brief-budget').inputValue()),fee);
+  assert.equal(clean(await q('#brief-package-title').innerText()),title+' · '+fee);
+  assert.equal(await q('#brief-order').evaluate(a=>a.href),payURL+'?service='+id);
+  assert.equal(await q('.lang-switch').first().evaluate(a=>a.href),other+'contacts/?service='+id+'#brief-form');
+  await fits(page,'#brief-package,#brief-package-title,#brief-order,#brief-submit,.brief-grid');
+ }
  const panel=q('#checkout');
- const siteTitle=await q('#title-site').innerText();
+
  assert.equal(await q('[data-quote]').count(),services.length);
  assert.equal(await q('button[data-pay]:visible').count(),services.length);
  assert.equal(await panel.isHidden(),true);
  const decline=q('#cookie-banner.show .cb-decline');
- if(await decline.isVisible())await decline.click();
+ if(await decline.isVisible()){
+  await fits(page,'#cookie-banner,#cookie-banner button');
+  await press(decline);
+ }
+ await fits(page,'.ok-service,.ok-price,[data-pay],[data-quote]');
 
  for(const id of services){
   const card=q('[data-service="'+id+'"]');
@@ -22,16 +60,21 @@ async function checkServicePreviews(page,prefix) {
   const brief=base+prefix+'contacts/?service='+id+'#brief-form';
   const price=Number(await button.getAttribute('data-price'));
   const title=await card.locator('.ok-service-h').innerText();
-  assert.ok(Number.isSafeInteger(price)&&price>0,id+' price');
+  assert.equal(price,fees[id],id+' price');
+  const totalText=en?'₽'+price.toLocaleString('en-US'):price.toLocaleString('en-US').replaceAll(',',' ')+' ₽';
+  const fee=totalText+(id==='smm'?(en?' per month':' в месяц'):'');
+  assert.equal(clean(await card.locator('.ok-price').innerText()),fee);
   assert.equal(await card.locator('[data-quote="'+id+'"]').evaluate(a=>a.href),brief);
-  await button.click();
+  await press(button);
   assert.equal(page.url(),payURL+'?service='+id);
   assert.equal(await button.getAttribute('aria-expanded'),'true');
   assert.equal(await q('[data-pay][aria-expanded=true]').count(),1);
   assert.ok(await panel.isVisible(),id+' preview');
   assert.equal(await q('#checkout-h').innerText(),title);
   const total=await q('#co-total').innerText();
-  assert.ok(total.includes('₽') && (await card.locator('.ok-price').innerText()).startsWith(total),id+' displayed fee');
+  assert.equal(clean(total),totalText,id+' displayed fee');
+  if(id==='smm')assert.match(await q('#co-delivery').innerText(),en?/One month/:/Месяц/);
+  await fits(page,'#checkout,#checkout-h,#co-close,#co-total,#co-brief,#co-submit,#co-orders a');
   assert.equal(Number(total.replace(/[^0-9]/g,'')),price,id+' total');
   assert.equal(await q('#co-brief').evaluate(a=>a.href),brief);
   assert.ok(await q('#co-submit').isDisabled(),id+' must not start a payment');
@@ -42,22 +85,38 @@ async function checkServicePreviews(page,prefix) {
    assert.equal(dest.origin+dest.pathname,base+prefix+'account/');
    assert.equal(dest.searchParams.get('next'),prefix+'account/dashboard/#orders');
   }
-  if(id!=='site'){
-   await q('#co-close').click();
-   assert.ok(await panel.isHidden());
-   assert.equal(await button.getAttribute('aria-expanded'),'false');
-   assert.equal(page.url(),payURL);
+  await press(q('#co-brief'));
+  await checkBrief(brief,id,title,fee);
+  await press(q('#brief-order'));
+  await page.waitForURL(payURL+'?service='+id);
+  await panel.waitFor();
+  assert.equal(await button.getAttribute('aria-expanded'),'true');
+  assert.equal(await q('#checkout-h').innerText(),title);
+  assert.equal(clean(await q('#co-total').innerText()),totalText);
+  assert.ok(await q('#co-submit').isDisabled());
+  await press(q('#co-close'));
+  assert.ok(await panel.isHidden());
+  assert.equal(await button.getAttribute('aria-expanded'),'false');
+  assert.equal(page.url(),payURL);
+  await press(card.locator('[data-quote]'));
+  await checkBrief(brief,id,title,fee);
+  if(touch){
+   assert.ok(await q('#brief-submit').isDisabled());
+   await q('#brief-task').fill('QA');
+   await q('#brief-contact').fill('qa@example.invalid');
+   await q('#brief-consent').check();
+   await press(q('#brief-submit'));
+   const draft=clean(await q('#brief-ready').inputValue());
+   assert.ok(draft.includes(title)&&draft.includes(fee)&&draft.includes('qa@example.invalid'));
+   await fits(page,'#brief-ready,#brief-form button');
   }
+  if(id!=='site')await page.goto(payURL);
  }
- console.log(prefix,'5 service previews OK');
- await q('#co-brief').click();
- await page.waitForURL(base+prefix+'contacts/?service=site#brief-form');
- assert.ok(await q('#brief-package').isVisible());
- assert.equal(await q('#brief-project').inputValue(),siteTitle);
- assert.equal(await q('#brief-order').evaluate(a=>a.href),payURL+'?service=site');
+ console.log(prefix,'5 service previews, 10 brief paths and 5 returns OK');
 }
 
-(async()=>{
+module.exports={checkServicePreviews,fits};
+if(require.main===module) (async()=>{
  const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||'/usr/bin/google-chrome',headless:true});
  try {
   for(const lang of ['ru','en']){
