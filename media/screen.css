@@ -173,3 +173,15 @@ dialog small{display:block;margin-top:20px;color:var(--sub)}
  .sample-head{font-size:.72rem}
  dialog .btn{font-size:.88rem;padding:13px}
 }
+
+#invite-contact{display:block;width:100%;padding:12px;margin:8px 0 16px;background:#101010;border:1px solid #666;border-radius:10px;color:inherit;font:inherit}
+.invite-consent,.invite-options{display:flex;gap:10px;font-size:.91rem;line-height:1.5}
+.invite-consent{align-items:flex-start;color:var(--sub)}
+.invite-consent input{flex:none;margin:2px 0;width:18px;height:18px;accent-color:var(--accent)}
+.invite-options{justify-content:space-between;flex-wrap:wrap;border-top:1px solid var(--rule);margin-top:20px;padding-top:16px}
+dialog a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+#invite-result:empty{display:none}
+#invite-result{color:var(--fg)}
+#invite-form button:disabled{opacity:.6;cursor:wait}
+
+dialog [hidden]{display:none!important}

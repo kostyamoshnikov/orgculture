@@ -42,6 +42,7 @@ async function localPage(browser,width,height){
   if(route==='account.login'&&method==='POST'&&state.login)return answer({token:'local-session'});
   if(route==='account.me'&&method==='GET')return answer({user:{email:'qa@example.invalid',favorites:[]},orders:[sample]});
   if(route==='account.media-guest'&&method==='GET')return answer({active:false});
+  if(route==='account.media-status'&&method==='GET')return answer({status:null});
   return block();
  });
  const page=state.page=await ctx.newPage();

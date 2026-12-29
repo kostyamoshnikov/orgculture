@@ -1,0 +1,34 @@
+.relay-row{display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.relay-row [hidden],.relay-dialog [hidden]{display:none!important}
+button.relay-action,a.relay-action,.programme button.relay-action{
+  display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;gap:7px;
+  min-height:44px;max-width:100%;padding:8px 0;background:none;border:0;cursor:pointer;
+  color:var(--k-peach,var(--accent,#f8d183));font:inherit;font-size:.92rem;font-weight:600;
+  line-height:1.3;letter-spacing:normal;text-align:left;text-decoration:none;overflow-wrap:anywhere
+}
+.relay-action:hover{text-decoration:underline;text-underline-offset:4px}
+.relay-action:focus-visible,.relay-dialog input:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+dialog.relay-dialog{
+  box-sizing:border-box;margin:auto;position:fixed;inset:0;width:min(430px,94vw);max-height:90vh;
+  max-height:90dvh;overflow:auto;padding:12px clamp(16px,4vw,28px) 20px;border:1px solid var(--k-rule,var(--line,#494541));
+  border-radius:20px;background:var(--k-raised,var(--surface,#171717));color:var(--k-text,var(--text,#fff));
+  text-align:left;overscroll-behavior:contain
+}
+dialog.relay-dialog::backdrop{background:#080708c9}
+dialog.relay-dialog>button:first-child{display:flex;margin-left:auto}
+dialog.relay-dialog h2{font:inherit;font-weight:700;font-size:1.35rem;line-height:1.25;margin:4px 0;letter-spacing:-.025em;overflow-wrap:anywhere}
+dialog.relay-dialog p,dialog.relay-dialog [role=status],.shelf-note{
+  margin:10px 0;color:var(--k-soft,var(--muted,var(--sub,#ddd)));font:inherit;font-size:.92rem;line-height:1.45
+}
+dialog.relay-dialog [role=status]:empty{margin:0}
+dialog.relay-dialog input{box-sizing:border-box;border-radius:8px;padding:9px 11px;width:100%;min-height:44px;
+  background:#0003;color:inherit;border:1px solid #ffffff44;font:inherit;font-size:1rem;margin:0 0 6px}
+dialog.relay-dialog canvas{display:block;max-width:100%;width:min(212px,53vw);height:auto;margin:16px auto;image-rendering:pixelated}
+.programme main>button.relay-action{margin:12px 0}
+.relay-row button.shelf-filter{border:1px solid var(--k-rule,var(--line,#555));padding:10px 16px;border-radius:30px}
+.relay-row button.shelf-filter[aria-pressed=true]{background:var(--k-peach,var(--accent));color:#191511;border-color:transparent}
+.shelf-tools{margin-top:18px}
+.shelf-note:empty{display:none}
+button.relay-action.shelf-save{margin-top:10px}
+.shelf-save svg{width:17px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
+.shelf-save[aria-pressed=true] svg{fill:currentColor}

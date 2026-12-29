@@ -5,7 +5,7 @@
 // ⚠️ Этот файл пересобирается в gen_en.py (после gen.py) — не правьте версию
 // в gen.py изолированно: список PRECACHE_URLS здесь включает оба языка.
 
-const SITE_VERSION = '119-2-ru-en-download';
+const SITE_VERSION = '126-ru-en-edition2-services-apk';
 const CACHE_NAME = `orgculture-v${SITE_VERSION}`;
 const STATIC_CACHE = `orgculture-static-v${SITE_VERSION}`;
 

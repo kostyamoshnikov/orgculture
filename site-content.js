@@ -25,7 +25,14 @@
       const {title,summary,tag}=card;
       if (!link || link === source.pathname || !src || !title || !tag || seen.has(link)) continue;
       seen.add(link);
-      const item = originals[list.length]?.cloneNode(true);
+      const sourceCard = originals.find(card => card.href === new URL(link, source).href);
+      const item = (sourceCard || originals[list.length])?.cloneNode(true);
+      if (item && !sourceCard) {
+        for (const node of item.querySelectorAll('[data-edition-id]')) {
+          node.removeAttribute('data-edition-id');
+          node.removeAttribute('data-edition-legacy');
+        }
+      }
       if (!item) return;
       const img = item.querySelector('.thumb img');
       item.setAttribute('href',link);
@@ -45,7 +52,10 @@
     }
     if (list.length !== originals.length || slot.contains(document.activeElement)) return;
     const signature = el => [el.href,el.querySelector('img').src,el.textContent.replace(/\s+/g,' ').trim()].join('|');
-    if (list.some((item,i) => signature(item) !== signature(originals[i]))) slot.replaceChildren(...list);
+    if (list.some((item,i) => signature(item) !== signature(originals[i]))) {
+      slot.replaceChildren(...list);
+      document.dispatchEvent(new Event('orgculture:latest'));
+    }
   }
   refresh().catch(() => {});
 })();

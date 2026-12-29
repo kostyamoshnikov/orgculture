@@ -75,7 +75,7 @@
 
   // ── вход ────────────────────────────────────────────────────────
   function showLogin() {
-    state.session++;
+    state.session++; clearQueue();
     $('adm-app').hidden = true; $('adm-login').hidden = false;
     state.orders=[];state.leads=[];state.clients=[];state.filter='attention';state.search='';
     for(const id of ['ov-body','or-list','ld-list','cl-list','st-body','pd-list','adm-status'])$(id).textContent='';
@@ -86,7 +86,7 @@
     if($('adm-app').hidden)return;
     const hash=location.hash.slice(1);
     const [key,filter]=hash.split('/');
-    const section=hash.startsWith('order=')?'orders':['overview','orders','leads','new','clients','stats','pdlog'].includes(key)?key:'overview';
+    const section=key==='invitations'&&!state.requests?'overview':hash.startsWith('order=')?'orders':['overview','orders','leads','invitations','new','clients','stats','pdlog'].includes(key)?key:'overview';
     document.querySelectorAll('#adm-app > .ok-block').forEach(n=>n.hidden=n.id!==section);
     document.querySelectorAll('#adm-tabs a').forEach(a=>{
       if(a.getAttribute('href')==='#'+section){
@@ -102,6 +102,7 @@
       state.filter=hash.startsWith('order=')?'all':FILTERS.some(f=>f[0]===filter)?filter:'all';
       state.search='';$('or-search').value='';renderOrders();
     }
+    if(section==='invitations') runQueue();
     if(section==='leads'){
       $('ld-filter').value=filter==='new'?'new':'';
       renderLeads(state.leads);
@@ -115,6 +116,18 @@
         window.deskTouches.use(info.staff.id);
         state.readOnly=(await api('cms.capabilities')).mode==='read_only';
       }else {window.deskTouches.use('');state.readOnly=false;}
+      const sessionEpoch = state.session;
+      state.requests = false;
+      const queueLink = document.querySelector('#adm-tabs a[href="#invitations"]');
+      if (queueLink) queueLink.hidden = true;
+      if (!sessionStorage.getItem(TOKEN_KEY)) {
+        try {
+          const health = await fetch(API+'?r=health',{credentials:'omit',cache:'no-store',redirect:'error',signal:AbortSignal.timeout(5000)});
+          state.requests = health.ok && (await health.json()).mediaRequests === true;
+        } catch { state.requests = false; }
+        if (sessionEpoch !== state.session) return;
+        if (queueLink) queueLink.hidden = !state.requests;
+      }
       $('adm-login').hidden = true; $('adm-app').hidden = false;
       $('new-form').querySelectorAll('input,button,select,textarea').forEach(n=>n.disabled=true);
       navigate();loadAll();
@@ -445,7 +458,153 @@
     });
   }
 
+  // Owner-only. All labels and contacts go through textContent.
+  let queue = [], queueEpoch = 0, queueBusy = false, queueEnglish = false;
+  const words = (ru, en) => queueEnglish ? en : ru;
+  const queueStates = {
+    new:['Новая','New'], review:['На рассмотрении','In review'], approved:['Одобрена','Approved'],
+    declined:['Отклонена','Declined'], sent:['Отправлена','Sent']
+  };
+  const queueActions = {
+    review:['Рассмотреть','Review'], approved:['Одобрить','Approve'], declined:['Отклонить','Decline'],
+    sent:['Отметить отправленной','Mark as sent'], merge:['Объединить','Merge']
+  };
+  const contactText = r => [r.email, r.handle, r.tg && 'Telegram ID '+r.tg].filter(Boolean).join(' · ');
+  const pending = r => ['new','review'].includes(r.status);
+  function clearQueue() {
+    queueEpoch++; queue = []; queueBusy = false;
+    $('mq-mail-form').reset(); $('mq-mail').open = false;
+    $('mq-list').replaceChildren(); $('mq-search').value = ''; $('mq-status').textContent = '';
+  }
+  function queueControls() {
+    const select = $('mq-filter'), chosen = select.value || 'open';
+    $('invitations').lang = queueEnglish ? 'en' : 'ru';
+    $('mq-lang').textContent = queueEnglish ? 'RU' : 'EN';
+    $('mq-title').textContent = words('Приглашения MEDIA','MEDIA invitations');
+    $('mq-hint').textContent = words('Сверьте контакт перед отправкой. Одобрение меняет только статус. Создайте ссылку через /invite, отправьте её вручную и отдельно подтвердите вход в MEDIA.',
+      'Verify the contact first. Approval only updates the status. Use /invite, send the link manually and confirm access in MEDIA separately.');
+    $('mq-mail-title').textContent = words('Заявка из почты','Request received by email');
+    $('mq-add').textContent = words('Добавить','Add');
+    $('mq-refresh').textContent = words('Обновить','Refresh');
+    $('mq-search').placeholder = words('Почта, @имя или ID','Email, @username or ID');
+    $('mq-search').setAttribute('aria-label',$('mq-search').placeholder);
+    select.setAttribute('aria-label',words('Статус','Status'));
+    select.replaceChildren();
+    for (const [value, pair] of Object.entries({open:['В работе','Open'],all:['Все','All'],...queueStates}))
+      select.append(el('option',{value,text:words(...pair)}));
+    select.value = chosen;
+  }
+  function renderQueue() {
+    const node = $('mq-list'), filter = $('mq-filter').value, q = val('mq-search').toLowerCase();
+    node.replaceChildren();
+    const visible = queue.filter(r => (filter === 'all' || filter === r.status ||
+      (filter === 'open' && (pending(r) || r.status === 'approved'))) && contactText(r).toLowerCase().includes(q));
+    if (!visible.length && !queueBusy) node.append(el('p',{text:words('Заявок нет','No requests')}));
+    const sources = {mail:words('Письмо','Email'),web:words('Сайт','Site'),account:words('Кабинет','Account'),info:'@orgculture_bot',media:'@media_orgculture_bot'};
+    const unlinked = queue.filter(t=>pending(t) && !t.email);
+    for (const r of visible) {
+      const card = el('article',{cls:'mq-card'});
+      const actions = el('div',{cls:'mq-actions'});
+      card.append(el('strong',{text:contactText(r)}),
+        el('p',{text:[words(...queueStates[r.status]),r.lang.toUpperCase(),dt(r.created)].join(' · ')}),
+        el('p',{cls:'ok-note',text:r.sources.map(s=>sources[s]).join(' + ')}));
+      const action = (key, other) => {
+        const button = el('button',{type:'button',cls:'btn-line btn-line-ghost',text:words(...queueActions[key])});
+        button.disabled = queueBusy || state.readOnly;
+        button.onclick = () => runQueue(r,key,other?.());
+        actions.append(button);
+      };
+      for (const key of {new:['review','approved','declined'],review:['approved','declined'],
+        approved:['sent','declined'],declined:['review'],sent:[]}[r.status]) action(key);
+      if (pending(r) && r.email && !r.tg && !r.handle) {
+        const others = unlinked;
+        if (others.length) {
+          const label = words('Связать с Telegram…','Match to Telegram…');
+          const select = el('select',{'aria-label':label},[el('option',{value:'',text:label})]);
+          const fill = () => {
+            if (select.length === 1)
+              for (const t of others) select.append(el('option',{value:t.id,text:contactText(t)}));
+          };
+          select.onfocus = select.onpointerdown = fill;
+          actions.append(select);
+          action('merge',()=>others.find(t=>t.id===select.value));
+          const merge = actions.lastChild;
+          merge.disabled = true;
+          select.onchange = () => { merge.disabled = !select.value || state.readOnly || queueBusy; };
+        }
+      }
+      if (r.history.length) {
+        const details = el('details',{},[el('summary',{text:words('История','History')})]);
+        for (const h of r.history) details.append(el('p',{text:dt(h.at)+' · '+words(...queueActions[h.action])}));
+        card.append(details);
+      }
+      card.append(actions); node.append(card);
+    }
+  }
+  async function runQueue(row, action, other) {
+    if (queueBusy || $('adm-app').hidden || (row && state.readOnly)) return;
+    const epoch = ++queueEpoch;
+    let body;
+    if (action === 'mail') {
+      if (state.readOnly) return;
+      const contact = val('mq-email');
+      if (!window.confirm(words('Получена заявка с адреса ','Request received from ')+contact+'?')) return;
+      body = {contact,lang:$('mq-mail-lang').value,confirmed:true};
+    } else if (row) {
+      if (action === 'merge' && !other) return;
+      const question = words(...queueActions[action])+' · '+contactText(row)+(other ? ' + '+contactText(other) : '')+'?';
+      const note = action === 'merge' ? words('Подтвердите, что это один человек.','Confirm this is the same person.') :
+        words('Изменится только статус. Ссылка не отправляется, доступ не открывается.',
+          'Status only. No link is sent and no access is granted.');
+      if (!window.confirm(question+'\n'+note)) return;
+      body = {id:row.id,revision:row.revision,action,confirmed:true};
+      if (other) Object.assign(body,{otherId:other.id,otherRevision:other.revision});
+    }
+    queueBusy = true;
+    $('mq-refresh').disabled = true;
+    $('mq-mail').hidden = !!state.readOnly;
+    $('mq-add').disabled = true;
+    status('mq-status',words('Подождите…','Please wait…'));
+    renderQueue();
+    try {
+      if (body) {
+        const result = await api(action === 'mail' ? 'admin.media-mail' : 'admin.media-decision',body);
+        if (epoch !== queueEpoch) return;
+        if (!result.ok) throw Error();
+        if (action === 'mail') {
+          $('mq-filter').value = 'all'; $('mq-search').value = body.contact;
+          $('mq-mail-form').reset(); $('mq-mail').open = false;
+        }
+      }
+      const response = await api('admin.media-queue');
+      if (epoch !== queueEpoch) return;
+      if (!Array.isArray(response.items)) throw Error();
+      queue = response.items;
+      status('mq-status',body ? words('Сохранено','Saved') : '');
+    } catch (e) {
+      if (epoch !== queueEpoch) return;
+      queue = [];
+      status('mq-status',e.code === 'queue_conflict' ? words('Заявка изменилась. Обновите список.','Request changed. Refresh the list.') :
+        words('Не удалось проверить очередь. Обновите список.','Could not verify the queue. Refresh the list.'),'error');
+    } finally {
+      if (epoch === queueEpoch) {
+        queueBusy = false; $('mq-refresh').disabled = false; $('mq-add').disabled = false;
+        if (queue.length || !$('mq-status').classList.contains('is-error')) renderQueue();
+        else $('mq-list').replaceChildren();
+      }
+    }
+  }
+  function initQueue() {
+    queueControls();
+    $('mq-lang').onclick = () => { queueEnglish = !queueEnglish; queueControls(); renderQueue(); };
+    $('mq-mail-form').onsubmit = e => { e.preventDefault(); runQueue(null,'mail'); };
+    $('mq-refresh').onclick = () => runQueue();
+    $('mq-filter').onchange = renderQueue;
+    $('mq-search').oninput = renderQueue;
+  }
+
   function start() {
+    initQueue();
     if (!API) { status('adm-status', 'ACCOUNT_API в gen.py не задан — админка подключится после выкладки функции.'); $('adm-app').hidden = false; return; }
     $('adm-login').addEventListener('submit', function(ev){ev.preventDefault();location.href='team/#admin';});
     $('adm-logout').addEventListener('click', function () { setTok(''); showLogin(); });

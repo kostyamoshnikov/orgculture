@@ -46,35 +46,20 @@
   const safePhotoData = (value) => /^data:image\/(?:png|jpeg);base64,[A-Za-z0-9+/=]+$/.test(value || '');
   const validImage = (name) => uploadedImage(name) || /^[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:jpe?g|png|webp)$/i.test(name);
   const imagePath = (name) => validImage(name) ? '../../images/' + name.split('/').map(encodeURIComponent).join('/') : null;
-const releaseOrigin='https://media-orgculture.devotedsnipe8.chatgpt.site';
-function editionFields(doc){
- const root=doc.querySelector('main, #main:not(:empty)')||doc.body;
- const result=[],nums=new Map();
- for(const node of root.querySelectorAll('h1,h2,h3,h4,p,figcaption,li,blockquote,summary,dt,dd,[data-editable],.word,.slogan,.lead,.title,.lede,.desc,.intro,.subtitle,.claim,.kicker,.card-title,.eyebrow,.description')){
-  if(node.childElementCount||node.closest('form,nav,footer,script,style,template,dialog,button,.price,.plan,.checkout,[aria-hidden=true],[hidden]'))continue;
-  const v=node.textContent.trim();
-  if(!v||v.length>6500||/₽|руб\.?|\bRUB\b/i.test(v))continue;
-  let a=2166136261;
-  for(const c of node.tagName+'|'+v)a=Math.imul(a^c.charCodeAt(0),16777619);
-  const tag=(a>>>0).toString(36),i=nums.get(tag)||0;
-  nums.set(tag,i+1);
-  result.push({node,k:'t'+i+'-'+tag,v});
- }
- return result;
-}
-function applyEdition(fields,copy){
- const map=new Map(copy);
- for(const {node,k,v} of fields)if(map.has(k)&&node.textContent.trim()===v)node.textContent=map.get(k)
-}
-
-const releasePages=["home", "media/", "online", "mini", "manifesto/", "texts/", "projects/", "production/", "recommendations/", "about/", "contacts/", "press/", "faq/", "mentions/", "texts/dolzhno-byt-eto-rai/", "texts/dvoe-na-kachelyah/", "texts/robot-kostya/", "texts/vysokoe-razreshenie/", "texts/hod-korolevy/", "texts/dom-radio/", "texts/kurentzis-znal-videl-chuvstvoval/", "texts/annette/", "texts/maya-plisetskaya/", "texts/gerda/", "texts/medeya/", "texts/intervyu-v/", "texts/net-nuzhdy-pisat/", "texts/dnevnik-kinozala-liminalnye-prostranstva/", "texts/michael/", "texts/shurale/", "texts/nash-gorodok/", "texts/krasnaya-pustynya/", "texts/novyy-ozon/", "texts/novyy-dzharmush/", "texts/gamlet-kolyada-teatr/", "texts/poklonnitsa/", "texts/nebesnyy-taper/", "texts/vernost/", "texts/irlandets/", "texts/opasnaya-zhalost-blizkie-lyudi/", "texts/gadkie-lebedi/", "texts/myunhgauzen-brachnaya-istoriya/", "texts/lyubov-noe/", "texts/eyforiya/", "texts/za-belym-krolikom/", "texts/lyubimovka-pechenkin/", "texts/teodor-ioannovich-masterskaya/", "texts/starshiy-syn/", "texts/krolik-dzhodzho/", "texts/dyadya-vanya-tuminas/", "texts/mauzer-terzopulos/", "texts/shum-antishum-voronovskiy/", "projects/aelita-production/", "projects/koroche/", "projects/tochka-kyuri/", "projects/robot-kostya-project/", "projects/kashtanka/", "projects/tri-sestry-gribnaya-versiya/"];
-const landing={"ru": "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>MEDIA · Организованная Культурность</title>\n<meta name=\"description\" content=\"Личная медиатека в Telegram. Собирайте книги и любимые треки, сохраняйте ссылки на потом.\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<meta name=\"theme-color\" content=\"#0A0A0A\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'\">\n<meta property=\"og:title\" content=\"MEDIA · Организованная Культурность\">\n<meta property=\"og:description\" content=\"Личная медиатека в Telegram. Собирайте книги и любимые треки, сохраняйте ссылки на потом.\">\n<meta property=\"og:type\" content=\"website\">\n<link rel=\"icon\" href=\"./favicon.svg\">\n<link rel=\"stylesheet\" href=\"./screen.css\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"./en/\">\n</head>\n<body>\n<header>\n <a class=\"brand\" href=\"https://orgculture.ru/\" aria-label=\"Организованная Культурность\"><svg aria-hidden=\"true\" viewBox=\"140 240 800 600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"364\" cy=\"540\" rx=\"200\" ry=\"110\"/>\n  <path d=\"M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816\"/>\n</svg></a>\n <nav><a href=\"https://orgculture.ru/\">orgculture.ru <span aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></span></a>\n <a lang=\"en\" hreflang=\"en\" href=\"./en/\" aria-label=\"English\">EN</a></nav>\n</header>\n<main>\n <section>\n  <div class=\"tag\">@media_orgculture_bot</div>\n  <h1>MEDIA</h1>\n  <p>Личная медиатека в Telegram. Собирайте книги и любимые треки, сохраняйте ссылки на потом.</p>\n  <a class=\"go\" href=\"https://t.me/media_orgculture_bot\">Открыть бота<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a>\n  <a class=\"web\" href=\"https://orgculture.ru/\">Сайт проекта</a>\n </section>\n <figure>\n  <div class=\"art\"><svg class=\"orbit\" viewBox=\"-234 -234 468 468\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" aria-hidden=\"true\"><g><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(0)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(5)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(10)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(15)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(20)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(25)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(30)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(35)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(40)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(45)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(50)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(55)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(60)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(65)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(70)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(75)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(80)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(85)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(90)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(95)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(100)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(105)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(110)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(115)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(120)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(125)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(130)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(135)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(140)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(145)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(150)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(155)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(160)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(165)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(170)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(175)\"/></g></svg><img class=\"qr\" src=\"./bot.png\" width=\"328\" height=\"328\" alt=\"QR-код для перехода в Telegram\"><div class=\"stamp\"><svg aria-hidden=\"true\" viewBox=\"140 240 800 600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"364\" cy=\"540\" rx=\"200\" ry=\"110\"/>\n  <path d=\"M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816\"/>\n</svg></div></div>\n  <figcaption>Наведите камеру телефона, чтобы открыть бота</figcaption>\n </figure>\n</main>\n<footer><a class=\"parent\" href=\"https://orgculture.ru/\">Организованная Культурность</a><a href=\"https://orgculture.ru/privacy/\">Конфиденциальность</a><a href=\"https://orgculture.ru/contacts/\">Контакты</a></footer>\n</body>\n</html>\n", "en": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>MEDIA · Organized Culturality</title>\n<meta name=\"description\" content=\"Your personal library in Telegram. Collect books and favourite tracks, and save links for later.\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<meta name=\"theme-color\" content=\"#0A0A0A\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'\">\n<meta property=\"og:title\" content=\"MEDIA · Organized Culturality\">\n<meta property=\"og:description\" content=\"Your personal library in Telegram. Collect books and favourite tracks, and save links for later.\">\n<meta property=\"og:type\" content=\"website\">\n<link rel=\"icon\" href=\"../favicon.svg\">\n<link rel=\"stylesheet\" href=\"../screen.css\">\n<link rel=\"alternate\" hreflang=\"ru\" href=\"../\">\n</head>\n<body>\n<header>\n <a class=\"brand\" href=\"https://orgculture.ru/en/\" aria-label=\"Organized Culturality\"><svg aria-hidden=\"true\" viewBox=\"140 240 800 600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"364\" cy=\"540\" rx=\"200\" ry=\"110\"/>\n  <path d=\"M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816\"/>\n</svg></a>\n <nav><a href=\"https://orgculture.ru/en/\">orgculture.ru <span aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></span></a>\n <a lang=\"ru\" hreflang=\"ru\" href=\"../\" aria-label=\"Русский\">RU</a></nav>\n</header>\n<main>\n <section>\n  <div class=\"tag\">@media_orgculture_bot</div>\n  <h1>MEDIA</h1>\n  <p>Your personal library in Telegram. Collect books and favourite tracks, and save links for later.</p>\n  <a class=\"go\" href=\"https://t.me/media_orgculture_bot\">Open bot<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a>\n  <a class=\"web\" href=\"https://orgculture.ru/en/\">Project website</a>\n </section>\n <figure>\n  <div class=\"art\"><svg class=\"orbit\" viewBox=\"-234 -234 468 468\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" aria-hidden=\"true\"><g><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(0)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(5)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(10)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(15)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(20)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(25)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(30)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(35)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(40)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(45)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(50)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(55)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(60)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(65)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(70)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(75)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(80)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(85)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(90)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(95)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(100)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(105)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(110)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(115)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(120)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(125)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(130)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(135)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(140)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(145)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(150)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(155)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(160)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(165)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(170)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(175)\"/></g></svg><img class=\"qr\" src=\"../bot.png\" width=\"328\" height=\"328\" alt=\"Scan to open Telegram\"><div class=\"stamp\"><svg aria-hidden=\"true\" viewBox=\"140 240 800 600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"364\" cy=\"540\" rx=\"200\" ry=\"110\"/>\n  <path d=\"M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816\"/>\n</svg></div></div>\n  <figcaption>Scan with your phone to open the bot</figcaption>\n </figure>\n</main>\n<footer><a class=\"parent\" href=\"https://orgculture.ru/en/\">Organized Culturality</a><a href=\"https://orgculture.ru/en/privacy/\">Privacy</a><a href=\"https://orgculture.ru/en/contacts/\">Contact</a></footer>\n</body>\n</html>\n"};
+const edition = window.OrgEdition;
+const {releaseOrigin, releasePages = []} = edition || {};
+const landing={"ru": "<!doctype html>\n<html lang=\"ru\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>MEDIA · Организованная Культурность</title>\n<meta name=\"description\" content=\"Личная медиатека в Telegram. Собирайте книги и любимые треки, сохраняйте ссылки на потом.\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<meta name=\"theme-color\" content=\"#0A0A0A\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'\">\n<meta property=\"og:title\" content=\"MEDIA · Организованная Культурность\">\n<meta property=\"og:description\" content=\"Личная медиатека в Telegram. Собирайте книги и любимые треки, сохраняйте ссылки на потом.\">\n<meta property=\"og:type\" content=\"website\">\n<link rel=\"icon\" href=\"./favicon.svg\">\n<link rel=\"stylesheet\" href=\"./screen.css\">\n<link rel=\"alternate\" hreflang=\"en\" href=\"./en/\">\n</head>\n<body>\n<header>\n <a class=\"brand\" href=\"https://orgculture.ru/\" aria-label=\"Организованная Культурность\"><svg aria-hidden=\"true\" viewBox=\"140 240 800 600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"364\" cy=\"540\" rx=\"200\" ry=\"110\"/>\n  <path d=\"M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816\"/>\n</svg></a>\n <nav><a href=\"https://orgculture.ru/\">orgculture.ru <span aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></span></a>\n <a lang=\"en\" hreflang=\"en\" href=\"./en/\" aria-label=\"English\">EN</a></nav>\n</header>\n<main>\n <section>\n  <div class=\"tag\">@media_orgculture_bot</div>\n  <h1 data-edition-id=\"t0-f2epmi\">MEDIA</h1>\n  <p data-edition-id=\"t0-1jevx7j\">Личная медиатека в Telegram. Собирайте книги и любимые треки, сохраняйте ссылки на потом.</p>\n  <a class=\"go\" href=\"https://t.me/media_orgculture_bot\">Открыть бота<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a>\n  <a class=\"web\" href=\"https://orgculture.ru/\">Сайт проекта</a>\n </section>\n <figure>\n  <div class=\"art\"><svg class=\"orbit\" viewBox=\"-234 -234 468 468\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" aria-hidden=\"true\"><g><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(0)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(5)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(10)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(15)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(20)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(25)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(30)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(35)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(40)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(45)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(50)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(55)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(60)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(65)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(70)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(75)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(80)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(85)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(90)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(95)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(100)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(105)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(110)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(115)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(120)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(125)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(130)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(135)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(140)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(145)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(150)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(155)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(160)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(165)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(170)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(175)\"/></g></svg><img class=\"qr\" src=\"./bot.png\" width=\"328\" height=\"328\" alt=\"QR-код для перехода в Telegram\"><div class=\"stamp\"><svg aria-hidden=\"true\" viewBox=\"140 240 800 600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"364\" cy=\"540\" rx=\"200\" ry=\"110\"/>\n  <path d=\"M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816\"/>\n</svg></div></div>\n  <figcaption data-edition-id=\"t0-1jqsgqh\">Наведите камеру телефона, чтобы открыть бота</figcaption>\n </figure>\n</main>\n<footer><a class=\"parent\" href=\"https://orgculture.ru/\">Организованная Культурность</a><a href=\"https://orgculture.ru/privacy/\">Конфиденциальность</a><a href=\"https://orgculture.ru/contacts/\">Контакты</a></footer>\n</body>\n</html>\n", "en": "<!doctype html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>MEDIA · Organized Culturality</title>\n<meta name=\"description\" content=\"Your personal library in Telegram. Collect books and favourite tracks, and save links for later.\">\n<meta name=\"referrer\" content=\"no-referrer\">\n<meta name=\"theme-color\" content=\"#0A0A0A\">\n<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'\">\n<meta property=\"og:title\" content=\"MEDIA · Organized Culturality\">\n<meta property=\"og:description\" content=\"Your personal library in Telegram. Collect books and favourite tracks, and save links for later.\">\n<meta property=\"og:type\" content=\"website\">\n<link rel=\"icon\" href=\"../favicon.svg\">\n<link rel=\"stylesheet\" href=\"../screen.css\">\n<link rel=\"alternate\" hreflang=\"ru\" href=\"../\">\n</head>\n<body>\n<header>\n <a class=\"brand\" href=\"https://orgculture.ru/en/\" aria-label=\"Organized Culturality\"><svg aria-hidden=\"true\" viewBox=\"140 240 800 600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"364\" cy=\"540\" rx=\"200\" ry=\"110\"/>\n  <path d=\"M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816\"/>\n</svg></a>\n <nav><a href=\"https://orgculture.ru/en/\">orgculture.ru <span aria-hidden=\"true\"><svg width=\"15\" height=\"15\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></span></a>\n <a lang=\"ru\" hreflang=\"ru\" href=\"../\" aria-label=\"Русский\">RU</a></nav>\n</header>\n<main>\n <section>\n  <div class=\"tag\">@media_orgculture_bot</div>\n  <h1 data-edition-id=\"t0-f2epmi\">MEDIA</h1>\n  <p data-edition-id=\"t0-ov4fw5\">Your personal library in Telegram. Collect books and favourite tracks, and save links for later.</p>\n  <a class=\"go\" href=\"https://t.me/media_orgculture_bot\">Open bot<svg aria-hidden=\"true\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M5 19 19 5M6 5h13v13\"/></svg></a>\n  <a class=\"web\" href=\"https://orgculture.ru/en/\">Project website</a>\n </section>\n <figure>\n  <div class=\"art\"><svg class=\"orbit\" viewBox=\"-234 -234 468 468\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1\" aria-hidden=\"true\"><g><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(0)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(5)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(10)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(15)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(20)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(25)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(30)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(35)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(40)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(45)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(50)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(55)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(60)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(65)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(70)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(75)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(80)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(85)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(90)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(95)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(100)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(105)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(110)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(115)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(120)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(125)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(130)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(135)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(140)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(145)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(150)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(155)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(160)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(165)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(170)\"/><ellipse rx=\"230\" ry=\"134\" transform=\"rotate(175)\"/></g></svg><img class=\"qr\" src=\"../bot.png\" width=\"328\" height=\"328\" alt=\"Scan to open Telegram\"><div class=\"stamp\"><svg aria-hidden=\"true\" viewBox=\"140 240 800 600\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"27\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <ellipse cx=\"364\" cy=\"540\" rx=\"200\" ry=\"110\"/>\n  <path d=\"M 764 264 L 764 816 M 764 540 L 916 264 M 764 540 L 916 816\"/>\n</svg></div></div>\n  <figcaption data-edition-id=\"t0-hdq05w\">Scan with your phone to open the bot</figcaption>\n </figure>\n</main>\n<footer><a class=\"parent\" href=\"https://orgculture.ru/en/\">Organized Culturality</a><a href=\"https://orgculture.ru/en/privacy/\">Privacy</a><a href=\"https://orgculture.ru/en/contacts/\">Contact</a></footer>\n</body>\n</html>\n"};
 
 // Access stays in the current CMS tab. The release service checks the role with the CMS.
 function installReleases(staff){
  document.getElementById('edition-tools')?.remove();
  document.getElementById('edition-panel')?.remove();
+ state.releasePage=null;
  if(staff.role!=='owner')return;
+ if(!edition){
+  app.prepend(el('p',{id:'edition-tools',role:'alert'},'Редактор MEDIA не загрузился. Обновите страницу. / Reload to open the MEDIA editor.'));
+  return;
+ }
  const t=(ru,en)=>document.documentElement.lang==='en'?en:ru;
  const tools=el('div',{id:'edition-tools',class:'cms-panel cms-actions',translate:'no'});
  app.prepend(tools);
@@ -87,6 +72,9 @@ function installReleases(staff){
  for(const id of releasePages)selector.add(new Option(pageName(id),id));
  const pane=el('div',{class:'pane'}),msg=el('div',{role:'status'}),head=el('div',{class:'row'}),actions=el('div',{class:'row'});
  let id,lang,doc,fields=[],snapshot,draft,job=0,busy=false,mode,restoreFrom=null,edited=false;
+ let live, errors=[], pending=[], decisions=[], stale=false;
+ const fingerprint = list => JSON.stringify(list.map(({k,alias,v})=>[k,alias,v]));
+ const blocked = () => stale || errors.length || live.invalid || pending.length;
  const info=(value,bad=false)=>{msg.className=bad?'error':'';msg.textContent=value};
  const previous=button(t('До','Before'),()=>review(true));
  const after=button(t('После','After'),()=>review(false));
@@ -107,17 +95,21 @@ function installReleases(staff){
  dialog.onclose=()=>{job++;edited=false;pane.replaceChildren();snapshot=null;fields=[]};
  window.addEventListener('beforeunload',event=>{if(dialog.open&&(dirty()||busy)){event.preventDefault();event.returnValue=''}});
  selector.onchange=()=>open(selector.value,lang);
- const endpoint=()=>releaseOrigin+'/api/release?id='+encodeURIComponent(id)+'&lang='+lang;
- const call=async body=>{
+ const endpoint=(key,locale)=>releaseOrigin+'/api/release?id='+encodeURIComponent(key)+'&lang='+locale;
+ const call=async (body,key=id,locale=lang)=>{
   const token=state.token;
   if(!token||state.staff?.role!=='owner')throw Error(t('Войдите как владелец','Sign in as owner'));
   const headers={Authorization:'Bearer '+token};
   if(body)headers['Content-Type']='application/json';
-  const r=await fetch(endpoint(),{method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,headers,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
-  if(!r.ok||state.token!==token)throw Error(r.status===409?t('Версия уже изменилась. Скопируйте правки и откройте заново.','Edition changed. Copy your edits and reopen.'):r.status===401||r.status===403?t('Нужен действующий вход владельца.','Sign in again as owner.'):t('Нет подтверждения сервера. Проверьте историю.','No confirmation. Check history.'));
+  const r=await fetch(endpoint(key,locale),{method:body?'POST':'GET',body:body?JSON.stringify(body):undefined,headers,credentials:'omit',redirect:'error',cache:'no-store',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000)});
+  if(r.status===409){stale=true;publishNow.disabled=true}
+  if(!r.ok||state.token!==token||state.staff?.role!=='owner')throw Error(r.status===409?t('Версия уже изменилась. Скопируйте правки и откройте заново.','Edition changed. Copy your edits and reopen.'):r.status===401||r.status===403?t('Нужен действующий вход владельца.','Sign in again as owner.'):t('Нет подтверждения сервера. Проверьте историю.','No confirmation. Check history.'));
   return r.json();
  };
- async function page(){
+ async function page(idOverride=id,langOverride=lang){
+  return readPage(idOverride,langOverride);
+ }
+ async function readPage(id,lang){
   let html;
   if(id==='online')html=landing[lang];
   else if(id==='mini')html='<html><head><style>body{background:#11110f;color:#eee;padding:28px;font:20px system-ui}h1{margin-top:12vh;font-size:38px}small{color:#aaa}h2{margin-top:18vh}strong{color:#bbb}</style></head><body><small>MEDIA</small><main><h1></h1><h2></h2><strong></strong></main></body></html>';
@@ -128,7 +120,7 @@ function installReleases(staff){
    html=await res.text();
   }
   html=html.replace(/\son\w+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/ig,'');
-  doc=new DOMParser().parseFromString(html,'text/html');
+  const doc=new DOMParser().parseFromString(html,'text/html');
   doc.querySelectorAll('script,base,iframe,object,embed,form,meta[http-equiv],link:not([rel=stylesheet]),noscript').forEach(n=>n.remove());
   doc.querySelectorAll('*').forEach(n=>{for(const a of [...n.attributes])if(/^on/i.test(a.name))n.removeAttribute(a.name)});
   doc.querySelectorAll('a').forEach(a=>a.removeAttribute('href'));
@@ -138,9 +130,11 @@ function installReleases(staff){
   });
   if(id==='mini'){
    const names=lang==='ru'?['Медиатека','Разделы','Очередь']:['Library','Sections','Queue'];
-   return Array.from(doc.querySelectorAll('main>*'),(node,i)=>{node.textContent=names[i];return {node,v:names[i],k:'t'+i+'-mini'}})
+   const fields=Array.from(doc.querySelectorAll('main>*'),(node,i)=>{node.textContent=names[i];return {node,v:names[i],k:'t'+i+'-mini'}});
+   return {doc,fields,errors:[]};
   }
-  return editionFields(doc);
+  if(doc.documentElement.lang.slice(0,2)!==lang)throw Error(t('Язык страницы изменился','Page language mismatch'));
+  return {doc,...edition.scan(doc,id==='online')};
  }
  async function open(pageId,locale,operations){
   if(busy)return;
@@ -153,46 +147,142 @@ function installReleases(staff){
   try{
    const pair=await Promise.all([page(),call()]);
    if(seq!==job)return;
-   [fields,snapshot]=pair;
-   draft=new Map(snapshot.copy);restoreFrom=null;
-   let imported=0,missed=0;
+   ({doc,fields,errors}=pair[0]);
+   loadSnapshot(pair[1]);
+   const imported=new Set();
    for(const change of operations||[]){
     const matching=fields.filter(f=>f.v===change.from);
-    if(matching.length!==1){missed++;continue}
-    draft.set(matching[0].k,change.to);edited=true;imported++;
+    const key=matching[0]?.k;
+    if(matching.length!==1 || imported.has(key) || pending.some(c=>c.key===key) ||
+        (draft.has(key)&&draft.get(key)!==change.to)){
+     pending.push({imported:true,rows:[['CMS',change.to]]});
+     continue;
+    }
+    imported.add(key);draft.set(key,change.to);edited=true;
    }
    render();
-   if(operations)info(t('Перенесено полей','Imported fields')+' '+imported+' · '+t('Проверьте вручную','Review manually')+' '+missed,missed>0);
   }catch(e){info(e.message,true);actions.replaceChildren(button(t('Повторить','Retry'),()=>open(id,lang,operations)))}
   finally{lock(false)}
  }
+ function loadSnapshot(data){
+  if(!Number.isSafeInteger(data?.rev)||data.rev<0||!Array.isArray(data.history))throw Error(t('Проверьте историю версий','Check version history'));
+  snapshot=data;
+  live=edition.resolve(fields,data.copy);
+  draft=new Map(live.values);
+  pending=live.conflicts.slice().sort((a,b)=>Number(!!b.key)-Number(!!a.key));
+  decisions=[];restoreFrom=null;stale=false;
+ }
+ function conflictPanel(conflict){
+  const {rows,key,imported}=conflict;
+  const panel=el('section',{class:'diff'},el('strong',{class:'error'},
+    imported?t('Сверьте импорт','Review import'):key?t('Разные правки одного блока','Conflicting edits'):t('Блок не найден','Missing block')));
+  const finish=(label)=>{
+   decisions.push({label,rows});
+   pending=pending.filter(item=>item!==conflict);
+   edited=true;restoreFrom=null;render();
+  };
+  const targets=fields.filter(f=>key?f.k===key:!draft.has(f.k)&&!pending.some(c=>c.key===f.k));
+  const select=el('select',{'aria-label':t('Куда перенести','Destination')},
+    el('option',{value:''},t('Выберите блок','Choose block')),
+    targets.map(f=>el('option',{value:f.k},f.k+' · '+f.v.slice(0,90))));
+  if(key)select.value=key;
+  panel.append(select);
+  for(const [old,value] of rows){
+   panel.append(el('p',{},el('code',{},old),' · ',value),button(t('Использовать этот текст','Use this text'),()=>{
+    if(!pending.includes(conflict))return;
+    if(!select.value){select.focus();info(t('Выберите блок для переноса','Choose a destination block'),true);return}
+    if(!key&&draft.has(select.value)){
+     info(t('В этом блоке уже есть правка. Выберите другой.','This block has an edit. Choose another.'),true);
+     return;
+    }
+    draft.set(select.value,value);
+    finish(old+' → '+select.value);
+   }));
+  }
+  panel.append(button(t('Исключить из новой версии','Omit from new version'),()=>{
+   if(pending.includes(conflict)&&confirm(t('Исключить эти записи? История сохранится.','Omit these entries? History is retained.')))
+     finish(t('Исключено','Omitted'));
+  }));
+  return panel;
+ }
+ function proofOptions(){
+  const owner=state.token,rev=snapshot,seq=job;
+  const valid=()=>!!owner&&owner===state.token&&state.staff?.role==='owner'&&dialog.open&&!busy&&mode==='edit'&&!blocked()&&snapshot===rev&&job===seq;
+  const media=['media/','mini','online'].includes(id);
+  const toRows=(items,map,editable=false)=>items.map(({k,v,node},n)=>{
+   const read=()=>map.get(k)??v;
+   return {id:k,kind:node.tagName,position:n,current:read(),read,limit:6500,write:editable?val=>{
+    if(!valid())throw Error();
+    const input=pane.querySelector('[data-block="'+k+'"]');
+    if(!input||input.disabled)throw Error();
+    input.value=val;input.dispatchEvent(new Event('input',{bubbles:true}));
+   }:null};
+  });
+  async function get(key,locale){
+   const [base,data]=await Promise.all([page(key,locale),call(null,key,locale)]);
+   const live=edition.resolve(base.fields,data.copy);
+   if(base.errors.length||live.invalid||live.conflicts.length)throw Error('Конфликт версии · '+key);
+   return toRows(base.fields,live.values);
+  }
+  async function pack(key,editable=false){
+   const rows=editable?toRows(fields,draft,true):await get(key,'en');
+   if(editable&&lang==='ru')return {rows};
+   const sources=await get(key,'ru');
+   const homogeneous=rows.length===sources.length&&rows.every((r,i)=>r.kind===sources[i].kind);
+   for(const [i,row] of rows.entries()){
+    const src=key==='mini'?sources.find(q=>q.id===row.id):homogeneous?sources[i]:null;
+    if(src){row.sourceID=src.id;row.source=src.current;row.certain=key==='mini'}
+   }
+   return {rows,sources};
+  }
+  return {project:media?'media':'culture',lang,page:id,en:document.documentElement.lang==='en',valid,load:()=>pack(id,true),
+   scan:{pages:releasePages.filter(k=>['media/','online','mini'].includes(k)===media).map(key=>({key,name:pageName(key)})),read:e=>pack(e.key),visit:e=>{if(valid())open(e.key,'en')}}};
+ }
  function render(){
   mode='edit';pane.replaceChildren();actions.replaceChildren(preview,history);pane.scrollTop=0;
-  const map=new Map(snapshot.copy);
+  if(window.ProofDesk&&!blocked())ProofDesk.mount(actions,proofOptions());
+  const map=live.values;
   info(pageName(id)+' · '+lang.toUpperCase()+' · №'+snapshot.rev+' · '+t('Полей','Fields')+' '+fields.length);
+  preview.disabled=!!blocked()||!fields.length;
+  if(stale)info(t('Страница изменилась. Скопируйте правки и откройте заново.','Source changed. Copy edits and reopen.'),true);
+  else if(errors.length)info(t('Проверьте повторяющиеся или неверные ID','Check duplicate or invalid IDs')+' · '+errors.join(', '),true);
+  else if(live.invalid)info(t('Повреждённые данные редакции','Invalid edition data'),true);
+  else if(pending.length)info(t('Требуют решения','Resolve conflicts')+' · '+pending.length,true);
+  if(!errors.length&&!live.invalid)for(const item of pending)pane.append(conflictPanel(item));
   for(const {k,v} of fields){
    const value=draft.get(k)??v;
    const input=el('textarea',{rows:Math.min(10,1+Math.floor(value.length/60)),maxlength:6500});
    input.value=value;
+   input.disabled=pending.some(c=>c.key===k);
+   input.setAttribute('data-block',k);
    input.oninput=()=>{
     if(input.value===v)draft.delete(k);else draft.set(k,input.value);
     restoreFrom=null;edited=true;
    };
    pane.append(el('label',{},el('small',{},(map.get(k)??v).slice(0,115)),input));
+   if(window.ProofDesk&&!blocked())ProofDesk.mount(pane,proofOptions(),k);
   }
-  preview.disabled=!fields.length;
+
  }
  function review(before){
-  const old=new Map(snapshot.copy);
+  if(blocked())return render();
+  const checked=edition.resolve(fields,[...draft]);
+  if(checked.invalid||checked.conflicts.length){
+   info(t('Проверьте заполнение полей и размер редакции','Check the fields and edition size'),true);return;
+  }
+  const old=live.values;
   const changes=fields.filter(f=>(old.get(f.k)??f.v)!==(draft.get(f.k)??f.v));
-  if(!changes.length){info(t('Нет изменений','No changes'),true);return}
-  if(changes.some(f=>!(draft.get(f.k)??f.v).trim())){info(t('Заполните пустые поля','Complete empty fields'),true);return}
+  if(!changes.length&&!decisions.length){info(t('Нет изменений','No changes'),true);return}
   mode=before?'before':'after';
   for(const {k,v,node} of fields)node.textContent=(before?old:draft).get(k)??v;
   const frame=el('iframe',{sandbox:'',title:pageName(id),referrerpolicy:'no-referrer'});
   frame.srcdoc='<!doctype html>'+doc.documentElement.outerHTML;
   const diffs=el('details',{},el('summary',{},t('Изменений','Changes')+' · '+changes.length));
   for(const {k,v} of changes)diffs.append(el('div',{class:'diff'},el('del',{},old.get(k)??v),el('p',{},draft.get(k)??v)));
+  for(const {label,rows} of decisions){
+   diffs.open=true;
+   diffs.append(el('div',{class:'diff'},el('strong',{},label),rows.map(([k,v])=>el('p',{},k+' · '+v))));
+  }
   pane.replaceChildren(diffs,frame);pane.scrollTop=0;
   previous.setAttribute('aria-pressed',String(before));after.setAttribute('aria-pressed',String(!before));
   publishNow.disabled=before;
@@ -208,22 +298,33 @@ function installReleases(staff){
    const when=row.at?new Date(row.at).toLocaleString(t('ru-RU','en-GB')):t('Исходная версия','Original version');
    const entry=el('div',{class:'diff'},el('strong',{},'№'+row.rev+' · '+when),row.origin!=null?' ↩ №'+row.origin:'');
    if(row===snapshot)entry.append(el('p',{},t('Сейчас на сайте','Live now')));
-   else entry.append(el('p',{},button(t('Предпросмотр отката','Preview rollback'),()=>{
-    if(!discard())return;
-    const next=new Map(row.copy);
-    if(!fields.some(({k,v})=>(next.get(k)??v)!==(new Map(snapshot.copy).get(k)??v))){info(t('Совпадает с текущей версией','Same as current version'));return}
-    restoreFrom=row.rev;draft=next;edited=true;review(false);
-   })));
+   else {
+    const next=edition.resolve(fields,row.copy);
+    if(next.invalid||next.conflicts.length||errors.length||live.invalid||live.conflicts.length||stale){
+     entry.append(el('p',{class:'error'},t('Откат недоступен до сверки блоков','Review blocks before rollback')));
+     for(const c of next.conflicts)for(const [key,value] of c.rows)entry.append(el('p',{},key+' · '+value));
+    }else entry.append(el('p',{},button(t('Предпросмотр отката','Preview rollback'),()=>{
+     if(!fields.some(({k,v})=>(next.values.get(k)??v)!==(live.values.get(k)??v))){info(t('Совпадает с текущей версией','Same as current version'));return}
+     if(!discard())return;
+     pending=[];decisions=[];restoreFrom=row.rev;draft=new Map(next.values);edited=true;review(false);
+    })));
+   }
    pane.append(entry);
   }
  }
  async function publish(){
-  if(busy||mode!=='after'||!snapshot)return;
+  if(busy||mode!=='after'||!snapshot||blocked()||publishNow.disabled||!dialog.open)return;
   lock(true);info(t('Публикуем…','Publishing…'));
   try{
+   const fresh=await page();
+   if(fresh.errors.length||fingerprint(fresh.fields)!==fingerprint(fields)){
+    stale=true;publishNow.disabled=true;
+    throw Error(t('Исходная страница изменилась. Скопируйте правки и откройте заново.','Source changed. Copy edits and reopen.'));
+   }
+   if(!dialog.open||!dialog.isConnected)return;
    const next=await call(restoreFrom===null?{rev:snapshot.rev,copy:[...draft]}:{rev:snapshot.rev,target:restoreFrom});
    if(!dialog.open)return;
-   snapshot=next;draft=new Map(next.copy);restoreFrom=null;edited=false;render();
+   loadSnapshot(next);edited=false;render();
    info(t('Опубликовано','Published')+' · №'+snapshot.rev+' · '+lang.toUpperCase());
   }catch(e){info(e.message,true)}
   finally{lock(false)}

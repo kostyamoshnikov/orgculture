@@ -33,8 +33,8 @@
 <link rel="manifest" href="../manifest.json">
 <script>window.OK_ACCOUNT={"api": "https://functions.yandexcloud.net/d4eu91vsks0b2rov3moo", "lang": "ru", "root": "../"};</script>
 <script src="../assets/touch.js?v=112" defer></script>
-<script src="../assets/admin.js?v=116" defer></script>
-<link rel="stylesheet" href="../assets/desk.css?v=112">
+<script src="../assets/admin.js?v=125" defer></script>
+<link rel="stylesheet" href="../assets/desk.css?v=125">
 <script src="../assets/login-service.js?v=1" defer></script>
 <link rel="stylesheet" href="../assets/interface-ru-en.css">
 <script defer src="../assets/interface-ru-en.js"></script>
@@ -63,12 +63,33 @@
 
     <div id="adm-app" hidden>
       <nav class="ok-sections" aria-label="Разделы админки" id="adm-tabs">
-        <a href="#overview" data-desk="home"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v8H3z M14 3h7v5h-7z M3 15h7v6H3z M14 12h7v9h-7z"/></svg>Обзор</a><a href="#orders" data-desk="orders"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M7 15h4"/></svg>Заказы</a><a href="#new" data-desk="new"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16 M4 12h16"/></svg>Новый счёт</a><a href="#leads" data-desk="leads"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Заявки</a><a href="#clients" data-desk="crm"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4 4 0 1 0 .01 0 M2 21v-2a7 6 0 0 1 14 0v2 M16 3a4 4 0 0 1 0 8 M18 14q4 1 4 7"/></svg>Кабинеты</a><a href="#stats" data-desk="deal"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10h4v11z M10 21V4h4v17z M17 21V8h4v13z"/></svg>Посещаемость</a><a href="#pdlog" data-desk="content"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z M14 3v6h5 M9 13h6 M9 17h4"/></svg>Журнал ПДн</a><a href="team/#admin" data-desk="admin"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6q0 6-8 10-8-4-8-10V6z M9 12l2 2 4-5"/></svg>Управление</a><a href="team/#crm" data-desk="crm"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4 4 0 1 0 .01 0 M2 21v-2a7 6 0 0 1 14 0v2 M16 3a4 4 0 0 1 0 8 M18 14q4 1 4 7"/></svg>Перейти в CRM</a>
+        <a href="#overview" data-desk="home"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h7v8H3z M14 3h7v5h-7z M3 15h7v6H3z M14 12h7v9h-7z"/></svg>Обзор</a><a href="#orders" data-desk="orders"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 10h18 M7 15h4"/></svg>Заказы</a><a href="#new" data-desk="new"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16 M4 12h16"/></svg>Новый счёт</a><a href="#leads" data-desk="leads"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3z M3 6l9 7 9-7"/></svg>Заявки</a><a href="#invitations" hidden>MEDIA</a><a href="#clients" data-desk="crm"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4 4 0 1 0 .01 0 M2 21v-2a7 6 0 0 1 14 0v2 M16 3a4 4 0 0 1 0 8 M18 14q4 1 4 7"/></svg>Кабинеты</a><a href="#stats" data-desk="deal"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10h4v11z M10 21V4h4v17z M17 21V8h4v13z"/></svg>Посещаемость</a><a href="#pdlog" data-desk="content"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5z M14 3v6h5 M9 13h6 M9 17h4"/></svg>Журнал ПДн</a><a href="team/#admin" data-desk="admin"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6q0 6-8 10-8-4-8-10V6z M9 12l2 2 4-5"/></svg>Управление</a><a href="team/#crm" data-desk="crm"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4 4 0 1 0 .01 0 M2 21v-2a7 6 0 0 1 14 0v2 M16 3a4 4 0 0 1 0 8 M18 14q4 1 4 7"/></svg>Перейти в CRM</a>
         <button type="button" class="ok-linkbtn" id="adm-logout">Выйти</button>
       </nav>
       <p class="review-form-status ok-status" id="adm-status" role="status" aria-live="polite"></p>
 
       <section class="ok-block" id="overview" aria-labelledby="ov-h"><h2 class="ok-h2" id="ov-h">Обзор</h2><div id="ov-body"></div></section>
+
+      <section class="ok-block ym-hide-content" id="invitations" aria-labelledby="mq-title" hidden>
+        <h2 class="ok-h2" id="mq-title">Приглашения MEDIA</h2>
+        <p class="ok-note" id="mq-hint"></p>
+        <div class="mq-actions">
+          <select id="mq-filter" aria-label="Статус"></select>
+          <input type="search" autocomplete="off" id="mq-search" class="ym-disable-keys" aria-label="Поиск">
+          <button class="ok-linkbtn" id="mq-refresh" type="button">Обновить</button>
+          <button class="ok-linkbtn" id="mq-lang" type="button">EN</button>
+        </div>
+        <details id="mq-mail">
+          <summary id="mq-mail-title">Заявка из почты</summary>
+          <form class="mq-actions" id="mq-mail-form" method="post" autocomplete="off">
+            <input id="mq-email" type="email" class="ym-disable-keys" required maxlength="254" aria-label="Email" placeholder="Email">
+            <select id="mq-mail-lang" aria-label="RU / EN"><option value="ru">RU</option><option value="en">EN</option></select>
+            <button class="btn-line btn-line-ghost" type="submit" id="mq-add">Добавить</button>
+          </form>
+        </details>
+        <p id="mq-status" role="status" class="ok-status"></p>
+        <div id="mq-list"></div>
+      </section>
 
       <section class="ok-block" id="orders" aria-labelledby="or-h">
         <h2 class="ok-h2" id="or-h">Заказы</h2>

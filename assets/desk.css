@@ -242,3 +242,10 @@ html:has(.desk,.desk-owner){scroll-behavior:auto;scroll-padding:6rem 0}
 @media(max-width:23rem){
  .desk .desk-advanced .work-filters{grid-template-columns:minmax(0,1fr)}
 }
+
+.mq-card{border-top:1px solid var(--line);padding:1.3rem 0;overflow-wrap:anywhere}
+.mq-card p{margin:.4rem 0}
+.mq-card summary{cursor:pointer}
+.mq-actions{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
+.mq-actions :is(select,input){max-width:100%;min-width:0;padding:.7rem;border-radius:.7rem;background:#171717;color:#fff;border:1px solid #56504c;font:inherit}
+.mq-actions button{min-height:44px;margin:0}

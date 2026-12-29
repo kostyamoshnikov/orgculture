@@ -7,7 +7,7 @@
 <meta name="description" content="Find music, catalogue books and save links in one Telegram chat. MEDIA can also trim a video or turn its soundtrack into an MP3.">
 <meta name="theme-color" content="#0a0a0a">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://media-orgculture.devotedsnipe8.chatgpt.site; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://media-orgculture.devotedsnipe8.chatgpt.site https://functions.yandexcloud.net; style-src 'self'; script-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
 <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://orgculture.ru/en/media/">
 <link rel="alternate" hreflang="ru" href="https://orgculture.ru/media/">
@@ -21,9 +21,10 @@
 <meta property="og:image" content="https://orgculture.ru/media/case.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/fonts.css?v=72">
-<link rel="stylesheet" href="/media/screen.css?v=123">
-<script defer src="/media/controls.js?v=123"></script>
-<script src="/media-edition.js" defer></script><!-- mobile-offer:files --><link rel="stylesheet" href="/mobile-offer.css"><script defer src="/mobile-offer.js"></script><!-- mobile-offer:loaded -->
+<link rel="stylesheet" href="/media/screen.css?v=125">
+<script defer src="/media/controls.js?v=125"></script>
+<script src="/media-edition.js?v=2" defer></script><!-- mobile-offer:files --><link rel="stylesheet" href="/mobile-offer.css"><script defer src="/mobile-offer.js"></script><!-- mobile-offer:loaded -->
+<link rel="stylesheet" href="/media/share.css"><script defer src="/media/qrcode.js"></script><script defer src="/media/share.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -46,9 +47,9 @@
  <section class="hero">
   <div class="intro">
    <p class="kicker"><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v4m5-8v12m5-16v20m5-15v10m5-8v6"/></svg> Telegram bot</p>
-   <h1>MEDIA</h1>
-   <p class="claim">Your library on Telegram</p>
-   <p class="lead">Keep music, books and links in one chat. Trim a video or save its audio as an MP3.</p>
+   <h1 data-edition-id="t2-fd966779856a" data-edition-legacy="t0-f2epmi">MEDIA</h1>
+   <p data-edition-id="t2-387bc1196fbc" data-edition-legacy="t0-1d0t1mx" class="claim">Your library on Telegram</p>
+   <p data-edition-id="t2-74a42c2002eb" data-edition-legacy="t0-bjvxvd" class="lead">Keep music, books and links in one chat. Trim a video or save its audio as an MP3.</p>
    <div class="actions"><a class="btn primary" data-invite href="mailto:kostyamoshnikov@gmail.com?subject=Invitation%20to%20MEDIA&amp;body=Hello%21%20I%E2%80%99d%20like%20to%20request%20an%20invitation%20to%20MEDIA.">Request an invite <svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="more" href="#examples">See how it works <svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></svg></a></div>
   </div>
   <div class="art"><img src="/media/case.webp" width="1254" height="1254" alt="" fetchpriority="high"></div>
@@ -59,7 +60,7 @@
   <img class="mo-icon" src="/media-app-192.png" width="42" height="42" alt="">
   <div class="mo-text"><strong class="mo-name">MEDIA</strong><span class="mo-sub"></span></div>
   <div class="mo-actions">
-   <a class="mo-get" href="/MEDIA-TWA-1.0.apk" download="MEDIA-TWA-1.0.apk" type="application/vnd.android.package-archive"><svg viewBox="0 0 24 24" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="mo-label">Download APK</span></a>
+   <a class="mo-get" href="/MEDIA-2.0.apk" download="MEDIA-2.0.apk" type="application/vnd.android.package-archive"><svg viewBox="0 0 24 24" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span class="mo-label">Download APK</span></a>
    <a class="mo-ios" href="/iphone-media-en.html" data-ru="/iphone-media.html" data-en="/iphone-media-en.html">For iPhone</a>
   </div>
   <button class="mo-close" type="button" aria-label="Dismiss"><svg viewBox="0 0 24 24" stroke-width="1.65" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
@@ -67,14 +68,14 @@
 </div>
 <!-- mobile-offer:end -->
 <section id="examples" class="section">
-   <h2>What MEDIA can do</h2>
+   <h2 data-edition-id="t2-9a2e1912ae32" data-edition-legacy="t0-e4c82i">What MEDIA can do</h2>
    <div class="scenes" role="group" aria-label="Example requests">
     <input class="radio" type="radio" name="scene" id="scene-0" aria-controls="example-0" checked>
     <label for="scene-0" id="label-0"><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="14" r="3"/><path d="M9 17V5l12-3v12M9 9l12-3"/></svg>Music</label>
     <div class="scene" id="example-0" role="region" aria-labelledby="label-0">
       <div class="benefit">
-        <h3>Find that recording</h3>
-        <p>Add audio to My Tracks. Search by artist across your own recordings and the shared collection.</p>
+        <h3 data-edition-id="t2-74e94b6a64a0" data-edition-legacy="t0-kw6jfn">Find that recording</h3>
+        <p data-edition-id="t2-9610c1fc07db" data-edition-legacy="t0-1ljrzea">Add audio to My Tracks. Search by artist across your own recordings and the shared collection.</p>
         <button type="button" class="copy" hidden><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-3-3-3H5Q2 2 2 5v7q0 3 3 3"/></svg><span>Copy command</span></button>
       </div>
       <div class="sample">
@@ -90,8 +91,8 @@
     <label for="scene-1" id="label-1"><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Video</label>
     <div class="scene" id="example-1" role="region" aria-labelledby="label-1">
       <div class="benefit">
-        <h3>Keep just the right moment</h3>
-        <p>Send your own video with a caption. Check the time range and confirm to get the audio as a separate file.</p>
+        <h3 data-edition-id="t2-8dd48251dd43" data-edition-legacy="t0-16tibxs">Keep just the right moment</h3>
+        <p data-edition-id="t2-74b7a1de714b" data-edition-legacy="t0-9hx93w">Send your own video with a caption. Check the time range and confirm to get the audio as a separate file.</p>
         <button type="button" class="copy" hidden><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-3-3-3H5Q2 2 2 5v7q0 3 3 3"/></svg><span>Copy command</span></button>
       </div>
       <div class="sample">
@@ -107,8 +108,8 @@
     <label for="scene-2" id="label-2"><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6C9 4 6 4 2 4v15c4 0 7 0 10 2 3-2 6-2 10-2V4c-4 0-7 0-10 2v15"/></svg>Books</label>
     <div class="scene" id="example-2" role="region" aria-labelledby="label-2">
       <div class="benefit">
-        <h3>Build a catalogue from photos</h3>
-        <p>Open Books and send a photo of the barcode on the cover. Check the edition before adding it to your catalogue.</p>
+        <h3 data-edition-id="t2-0282e5840dfb" data-edition-legacy="t0-fqcvl3">Build a catalogue from photos</h3>
+        <p data-edition-id="t2-b8caaff287bf" data-edition-legacy="t0-tqh4jp">Open Books and send a photo of the barcode on the cover. Check the edition before adding it to your catalogue.</p>
         <button type="button" class="copy" hidden><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-3-3-3H5Q2 2 2 5v7q0 3 3 3"/></svg><span>Copy command</span></button>
       </div>
       <div class="sample">
@@ -124,8 +125,8 @@
     <label for="scene-3" id="label-3"><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4q0-2 2-2h8q2 0 2 2v17l-6-4-6 4z"/></svg>Bookmarks</label>
     <div class="scene" id="example-3" role="region" aria-labelledby="label-3">
       <div class="benefit">
-        <h3>Pick up where you left off</h3>
-        <p>Reply to a link with “Сохрани как Афиша” to name it. When you’re ready to plan a night out, open your saved links with /later.</p>
+        <h3 data-edition-id="t2-096720ab102b" data-edition-legacy="t0-1sfiv6m">Pick up where you left off</h3>
+        <p data-edition-id="t2-72f5d0567fbf" data-edition-legacy="t0-k1ifr3">Reply to a link with “Сохрани как Афиша” to name it. When you’re ready to plan a night out, open your saved links with /later.</p>
         <button type="button" class="copy" hidden><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5q0-3-3-3H5Q2 2 2 5v7q0 3 3 3"/></svg><span>Copy command</span></button>
       </div>
       <div class="sample">
@@ -141,9 +142,9 @@
  </section>
  <section id="access" class="section access">
    <div class="offer">
-    <p class="kicker">Access</p>
-    <h2>By invitation</h2>
-    <p>Contact the team for a personal link. You can start using MEDIA once your request is approved.</p>
+    <p data-edition-id="t2-34d1009aa402" data-edition-legacy="t0-15ugb7b" class="kicker">Access</p>
+    <h2 data-edition-id="t2-77bcb0f0d5ee" data-edition-legacy="t0-13evr4v">By invitation</h2>
+    <p data-edition-id="t2-9b7a5aa4f7dc" data-edition-legacy="t0-8nmuvk">Contact the team for a personal link. You can start using MEDIA once your request is approved.</p>
     <div class="actions"><a class="btn primary" data-invite href="mailto:kostyamoshnikov@gmail.com?subject=Invitation%20to%20MEDIA&amp;body=Hello%21%20I%E2%80%99d%20like%20to%20request%20an%20invitation%20to%20MEDIA.">Request an invite <svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a><a class="more" href="https://t.me/media_orgculture_bot">Open bot <svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
    </div>
    <div class="plan">
@@ -153,14 +154,14 @@
    </div>
  </section>
  <section id="faq" class="section faq">
-  <h2>FAQ</h2>
-  <div><details><summary>How can I get access?<span aria-hidden="true"></span></summary><p>Request an invitation from the team. When you receive your personal link, open it in Telegram and tap Start. The bot will send the menu once your request is approved. If you already have access, just open MEDIA.</p></details>
-<details><summary>Do I need another app?<span aria-hidden="true"></span></summary><p>All you need is Telegram. Use /menu in your chat with MEDIA to see the controls or /app to open the mini app. The bot understands text requests in Russian.</p></details>
-<details><summary>Can other users see my tracks?<span aria-hidden="true"></span></summary><p>Each user has a separate library. Personal recordings are not automatically added to the shared collection. If you send a track to another chat, the people in that chat will receive it.</p></details>
-<details><summary>How do I link my account?<span aria-hidden="true"></span></summary><p>If you have a personal invitation, send /site to MEDIA. Within 10 minutes, enter the one-time code in the MEDIA section of your account. Regular guests do not need a code.</p></details></div>
+  <h2 data-edition-id="t2-9c11a53299ea" data-edition-legacy="t0-1egdyi7">FAQ</h2>
+  <div><details><summary>How can I get access?<span aria-hidden="true"></span></summary><p data-edition-id="t2-16d99e33e295" data-edition-legacy="t0-u6v8km">Request an invitation from the team. When you receive your personal link, open it in Telegram and tap Start. The bot will send the menu once your request is approved. If you already have access, just open MEDIA.</p></details>
+<details><summary>Do I need another app?<span aria-hidden="true"></span></summary><p data-edition-id="t2-4fa21162cf3b" data-edition-legacy="t0-1mdb93f">All you need is Telegram. Use /menu in your chat with MEDIA to see the controls or /app to open the mini app. The bot understands text requests in Russian.</p></details>
+<details><summary>Can other users see my tracks?<span aria-hidden="true"></span></summary><p data-edition-id="t2-c404e027f148" data-edition-legacy="t0-1drqhqf">Each user has a separate library. Personal recordings are not automatically added to the shared collection. If you send a track to another chat, the people in that chat will receive it.</p></details>
+<details><summary>How do I link my account?<span aria-hidden="true"></span></summary><p data-edition-id="t2-34ffd4cd9d91" data-edition-legacy="t0-fuhr4y">If you have a personal invitation, send /site to MEDIA. Within 10 minutes, enter the one-time code in the MEDIA section of your account. Regular guests do not need a code.</p></details></div>
  </section>
  <section class="outro">
-  <div><h2>Already a member?</h2>
+  <div><h2 data-edition-id="t2-9efa5d7b13ae" data-edition-legacy="t0-15f5gev">Already a member?</h2>
    <a href="https://t.me/media_orgculture_bot"><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.75 3.55 2.8 10.47q-2.55.99.12 1.76l4.59 1.4 10.53-6.68q.75-.45.21.21l-8.52 7.77-.35 4.35 2.93-2.74 4.77 3.53q1.62 1.16 2.02-.86l3.09-14.48q.27-1.84-1.44-1.18Z" stroke="none" fill="currentColor"/></svg> @media_orgculture_bot <svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
   </div>
   <a href="https://t.me/media_orgculture_bot" class="qr"><img src="/media/bot.png" width="328" height="328" loading="lazy" alt="Scan to open MEDIA on Telegram"></a>
@@ -174,10 +175,19 @@
 <dialog aria-labelledby="invite-heading">
  <button class="dismiss" type="button" aria-label="Close"><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
  <h2 id="invite-heading">Join MEDIA</h2>
- <p>Choose how to reach the team. In Telegram, write “I’d like an invitation to MEDIA”. The email option fills this in for you.</p>
- <a class="btn primary" href="https://t.me/orgculture_bot?start=contact"><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.75 3.55 2.8 10.47q-2.55.99.12 1.76l4.59 1.4 10.53-6.68q.75-.45.21.21l-8.52 7.77-.35 4.35 2.93-2.74 4.77 3.53q1.62 1.16 2.02-.86l3.09-14.48q.27-1.84-1.44-1.18Z" stroke="none" fill="currentColor"/></svg>Message on Telegram<svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
- <a class="btn outline" href="mailto:kostyamoshnikov@gmail.com?subject=Invitation%20to%20MEDIA&amp;body=Hello%21%20I%E2%80%99d%20like%20to%20request%20an%20invitation%20to%20MEDIA."><svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m2 6 10 7 10-7"/></svg>Send an email<svg class="" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
- <small>Your request is sent when you send the message.</small>
+ <p>The owner reviews each request. Access via a personal link requires separate approval.</p>
+ <form hidden id="invite-form" method="post" autocomplete="off" class="ym-hide-content">
+  <label for="invite-contact">Email or Telegram @username</label>
+  <input id="invite-contact" class="ym-disable-keys" required maxlength="254" type="text" autocapitalize="none" spellcheck="false" dir="ltr">
+  <label class="invite-consent"><input id="invite-consent" type="checkbox" required><span>I agree to the use of my contact details to respond to this request. <a href="/en/privacy/" target="_blank" rel="noopener">Privacy policy</a></span></label>
+  <button class="btn primary" type="submit">Send request</button>
+ </form>
+ <p id="invite-result" role="status" tabindex="-1"></p>
+ <div class="invite-options" hidden>
+  <a hidden data-bot="info" href="https://t.me/orgculture_bot?start=media_request_en">Via Telegram</a>
+  <a hidden data-bot="media" href="https://t.me/media_orgculture_bot?start=media_request_en">Via the MEDIA bot</a>
+ </div>
+ <small>If the form is unavailable, email <a href="mailto:kostyamoshnikov@gmail.com?subject=MEDIA">kostyamoshnikov@gmail.com</a>.</small>
 </dialog>
 </body>
 </html>

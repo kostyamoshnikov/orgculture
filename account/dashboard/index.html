@@ -102,6 +102,15 @@
         <p>Доступ по персональному приглашению открыт. Карта не нужна, списаний и автопродления нет.</p>
         <p><a class="btn-line" href="https://t.me/media_orgculture_bot?start=mini" rel="noreferrer noopener" target="_blank">Открыть MEDIA</a></p>
       </div>
+      <div id="media-request" hidden>
+        <form id="media-apply" class="ym-hide-content" hidden>
+          <p class="ok-note">Владелец рассмотрит заявку. Приглашение придёт отдельно на почту кабинета.</p>
+          <p class="ok-note"><label><input type="checkbox" required> Согласен на обработку почты для ответа на заявку.</label> <a href="/privacy/" target="_blank" rel="noopener">Политика конфиденциальности</a></p>
+          <button type="submit" class="btn-line">Запросить приглашение</button>
+        </form>
+        <p class="ok-note" role="status" id="media-progress"></p>
+        <button type="button" class="ok-linkbtn" id="media-refresh">Обновить статус</button>
+      </div>
       <details id="media-invite" hidden>
         <summary style="cursor:pointer;padding:12px 0">Есть персональное приглашение?</summary>
         <p>Получи код в боте и вставь его здесь в течение 10 минут. Бесплатный доступ закрепится за этим кабинетом.</p>

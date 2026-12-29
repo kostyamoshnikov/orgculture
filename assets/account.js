@@ -208,6 +208,11 @@
     } catch (e) {}
   }
   function signOutLocal() {
+    if ($('media-request')) {
+      $('media-request').hidden = true;
+      $('media-progress').textContent = '';
+      $('media-apply').reset();
+    }
     if ($('media-code')) { $('media-code').value = ''; $('media').hidden = true; }
     forgetInvoices();
     lsDel('ok_token'); lsDel('ok_favs'); lsDel('ok_pending'); ssDel('ok_fav_queue');
@@ -230,7 +235,7 @@
     var headers = {};
     if (opts.body) headers['Content-Type'] = 'application/json';
     if (opts.auth !== false && token()) headers['X-Orgculture-Session'] = token();
-    return fetch(API + q, { method: opts.body ? 'POST' : 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined })
+    return fetch(API + q, { cache:'no-store', method: opts.body ? 'POST' : 'GET', headers: headers, body: opts.body ? JSON.stringify(opts.body) : undefined })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (data) {
           // 5xx без нашего кода ошибки — отвечает не функция, а площадка
@@ -525,7 +530,51 @@
     form.dataset.ready = '1';
     var field = $('media-code'), submit = $('media-confirm'), title = $('media-h');
     var usual = title.textContent, en = LANG === 'en', revision = 0, joining = false;
+    const panel = $('media-request'), apply = $('media-apply'), refresh = $('media-refresh');
+    const labels = en ? {
+      new:'Request received.', review:'Your request is under review.',
+      approved:'Request approved. Wait for the personal link. Access is confirmed separately.',
+      declined:'Request declined.', sent:'Invitation sent. Open the personal link in Telegram.'
+    } : {
+      new:'Заявка получена.', review:'Владелец рассматривает заявку.',
+      approved:'Заявка одобрена. Дождись личной ссылки. Доступ подтверждается отдельно.',
+      declined:'Заявка отклонена.', sent:'Приглашение отправлено. Открой личную ссылку в Telegram.'
+    };
+    async function requestStatus(send) {
+      if (!panel || panel.hidden || refresh.disabled || !token()) return;
+      const current = token(), button = apply.querySelector('button');
+      refresh.disabled = button.disabled = true;
+      status('media-progress', en ? 'Please wait…' : 'Подожди…');
+      try {
+        const d = send ? await api('account.media-request', {body:{lang:LANG,consent:true}}) :
+          await api('account.media-status');
+        if (token() !== current || panel.hidden) return;
+        if (!(d.status === null && !send) && !Object.hasOwn(labels, d.status)) throw Error();
+        apply.hidden = d.status !== null;
+        refresh.hidden = d.status === null;
+        if (send) apply.reset();
+        status('media-progress', labels[d.status] || '');
+      } catch (e) {
+        if (token() !== current || panel.hidden) return;
+        if (!send && (e.status === 404 || e.code === 'route_unknown')) { panel.hidden = true; return; }
+        refresh.hidden = false;
+        status('media-progress', e.status === 429 ?
+          (en ? 'Too many attempts. Try later.' : 'Слишком много попыток. Попробуй позже.') :
+          (en ? 'Could not confirm the request status. Refresh to check.' : 'Не удалось проверить заявку. Обнови статус.'), 'error');
+      } finally { refresh.disabled = button.disabled = false; }
+    }
+    if (panel) {
+      refresh.addEventListener('click', () => requestStatus(false));
+      apply.addEventListener('submit', e => {
+        e.preventDefault();
+        if (apply.querySelector('input').checked) requestStatus(true);
+      });
+    }
     function view(active) {
+      if (panel) {
+        panel.hidden = active;
+        if (!active) requestStatus(false);
+      }
       title.textContent = active ? (en ? 'MEDIA · Free access' : 'MEDIA · Бесплатный доступ') : usual;
       $('media-standard').hidden = active;
       $('media-pass').hidden = !active;
@@ -989,38 +1038,4 @@
     else if (page === 'pay-order') initOrder();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-})();
-
-;(()=>{
-const releaseOrigin='https://media-orgculture.devotedsnipe8.chatgpt.site';
-function editionFields(doc){
- const root=doc.querySelector('main, #main:not(:empty)')||doc.body;
- const result=[],nums=new Map();
- for(const node of root.querySelectorAll('h1,h2,h3,h4,p,figcaption,li,blockquote,summary,dt,dd,[data-editable],.word,.slogan,.lead,.title,.lede,.desc,.intro,.subtitle,.claim,.kicker,.card-title,.eyebrow,.description')){
-  if(node.childElementCount||node.closest('form,nav,footer,script,style,template,dialog,button,.price,.plan,.checkout,[aria-hidden=true],[hidden]'))continue;
-  const v=node.textContent.trim();
-  if(!v||v.length>6500||/₽|руб\.?|\bRUB\b/i.test(v))continue;
-  let a=2166136261;
-  for(const c of node.tagName+'|'+v)a=Math.imul(a^c.charCodeAt(0),16777619);
-  const tag=(a>>>0).toString(36),i=nums.get(tag)||0;
-  nums.set(tag,i+1);
-  result.push({node,k:'t'+i+'-'+tag,v});
- }
- return result;
-}
-function applyEdition(fields,copy){
- const map=new Map(copy);
- for(const {node,k,v} of fields)if(map.has(k)&&node.textContent.trim()===v)node.textContent=map.get(k)
-}
-
-const releasePages=["home", "media/", "online", "mini", "manifesto/", "texts/", "projects/", "production/", "recommendations/", "about/", "contacts/", "press/", "faq/", "mentions/", "texts/dolzhno-byt-eto-rai/", "texts/dvoe-na-kachelyah/", "texts/robot-kostya/", "texts/vysokoe-razreshenie/", "texts/hod-korolevy/", "texts/dom-radio/", "texts/kurentzis-znal-videl-chuvstvoval/", "texts/annette/", "texts/maya-plisetskaya/", "texts/gerda/", "texts/medeya/", "texts/intervyu-v/", "texts/net-nuzhdy-pisat/", "texts/dnevnik-kinozala-liminalnye-prostranstva/", "texts/michael/", "texts/shurale/", "texts/nash-gorodok/", "texts/krasnaya-pustynya/", "texts/novyy-ozon/", "texts/novyy-dzharmush/", "texts/gamlet-kolyada-teatr/", "texts/poklonnitsa/", "texts/nebesnyy-taper/", "texts/vernost/", "texts/irlandets/", "texts/opasnaya-zhalost-blizkie-lyudi/", "texts/gadkie-lebedi/", "texts/myunhgauzen-brachnaya-istoriya/", "texts/lyubov-noe/", "texts/eyforiya/", "texts/za-belym-krolikom/", "texts/lyubimovka-pechenkin/", "texts/teodor-ioannovich-masterskaya/", "texts/starshiy-syn/", "texts/krolik-dzhodzho/", "texts/dyadya-vanya-tuminas/", "texts/mauzer-terzopulos/", "texts/shum-antishum-voronovskiy/", "projects/aelita-production/", "projects/koroche/", "projects/tochka-kyuri/", "projects/robot-kostya-project/", "projects/kashtanka/", "projects/tri-sestry-gribnaya-versiya/"];
-const lang=(document.documentElement.lang||'ru').slice(0,2);
-const slug=location.pathname.replace(/^\/(?:en\/)?/,'').replace(/index\.html$/,'');
-const id=location.hostname.endsWith('orgculture.online')?'online':slug||'home';
-if(!releasePages.includes(id)||!['ru','en'].includes(lang))return;
-const fields=editionFields(document);
-if(!fields.length)return;
-fetch(releaseOrigin+'/api/edition?lang='+lang+'&id='+encodeURIComponent(id),{credentials:'omit',cache:'no-store',referrerPolicy:'no-referrer'})
- .then(r=>r.ok?r.json():null).then(data=>{if(data?.copy?.length)applyEdition(fields,data.copy)}).catch(()=>{});
-
 })();

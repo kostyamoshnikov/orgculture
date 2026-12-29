@@ -102,6 +102,15 @@
         <p>Your personal invitation is active. No card, charges or automatic renewal.</p>
         <p><a class="btn-line" href="https://t.me/media_orgculture_bot?start=mini" rel="noreferrer noopener" target="_blank">Open MEDIA</a></p>
       </div>
+      <div id="media-request" hidden>
+        <form id="media-apply" class="ym-hide-content" hidden>
+          <p class="ok-note">The owner reviews requests individually. Invitations are sent separately to your account email.</p>
+          <p class="ok-note"><label><input type="checkbox" required> I agree to the use of my email for this request.</label> <a href="/en/privacy/" target="_blank" rel="noopener">Privacy policy</a></p>
+          <button type="submit" class="btn-line">Request an invite</button>
+        </form>
+        <p class="ok-note" role="status" id="media-progress"></p>
+        <button type="button" class="ok-linkbtn" id="media-refresh">Refresh status</button>
+      </div>
       <details id="media-invite" hidden>
         <summary style="cursor:pointer;padding:12px 0">Have a personal invitation?</summary>
         <p>Get a code from the bot and enter it here within 10 minutes. Free access will be linked to this account.</p>
