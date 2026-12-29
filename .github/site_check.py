@@ -100,7 +100,9 @@ def check():
     filters = {a.get('data-filter') for _,a in wish.list if 'data-filter' in a}
     require(all(g.get('data-kind') in filters and g.get('data-price','').isdigit() for g in gifts),
             'Проверьте цену и категорию подарков')
-    shops = [a.get('href','') for t,a in wish.list if t=='a' and a.get('target')=='_blank']
+    shops = [a.get('href','') for t,a in wish.list
+             if t=='a' and a.get('target')=='_blank'
+             and urlsplit(urljoin(HOST, a.get('href',''))).hostname != urlsplit(HOST).hostname]
     require(len(shops)==len(gifts) and all(u.startswith('https://') for u in shops),'Проверьте ссылки на подарки')
     require(not re.search(r'(?i)mailto:|tel:|[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?:\+7|8)(?:[ ()-]*\d){10}\b|mailtrackingid=',
                           read('wishlist/index.html')), 'Проверьте список на личные контакты и метки')
