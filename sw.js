@@ -5,11 +5,13 @@
 // ⚠️ Этот файл пересобирается в gen_en.py (после gen.py) — не правьте версию
 // в gen.py изолированно: список PRECACHE_URLS здесь включает оба языка.
 
-const SITE_VERSION = '126-ru-en-edition2-services-apk';
+const SITE_VERSION = '126-ru-en-edition2-services-apk-credit1';
 const CACHE_NAME = `orgculture-v${SITE_VERSION}`;
 const STATIC_CACHE = `orgculture-static-v${SITE_VERSION}`;
 
 const PRECACHE_URLS = [
+  '/assets/developer-credit.css',
+  '/assets/developer-credit.js',
   '/',
   '/manifesto/',
   '/texts/',
