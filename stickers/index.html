@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Реплика"><meta name="description" content="Стикеры из фото, театральных реплик и иллюстраций. Редактор Организованной Культурности.">
+<title>Реплика · Организованная Культурность</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="app.css">
+</head><body>
+<header><div class="wrap bar">
+<div class="brand"><img src="brand.svg" alt="" width="44" height="44"><div data-t="brand"></div></div>
+<div class="row"><button id="lang" class="plain">EN</button><button id="help" class="plain" data-i="help" data-a="help"></button>
+<button id="collection" class="line"><i data-i="layers"></i><span data-t="packs"></span><b id="count">0</b></button></div>
+</div></header>
+<main class="wrap">
+<div class="headline"><h1><span data-t="name"></span><em>.</em></h1><span data-t="studio"></span></div>
+<div class="desk">
+<section class="left">
+<div id="stage">
+<div class="history row"><button id="undo" data-i="undo" data-a="undo"></button><button id="redo" data-i="redo" data-a="redo"></button></div>
+<button id="view" data-i="view" data-a="view"></button>
+<canvas id="art" width="512" height="512" tabindex="0" data-a="art"></canvas>
+<button id="backdrop" data-i="contrast" data-a="backdrop"></button><small>512 × 512</small>
+</div>
+<div class="examples"><div class="examplesTitle"><span data-t="examples"></span><button id="empty" class="subtle" data-t="empty"></button></div><div id="examples"></div></div>
+</section>
+<section class="right">
+<nav id="tabs"></nav>
+<div class="tool" id="photo">
+<input type="file" id="file" hidden accept="image/*">
+<button id="upload" class="filled"><i data-i="image"></i><span data-t="upload"></span></button>
+<div class="sliders" id="layout"></div>
+<div class="row grow"><button id="mirror" class="line"><i data-i="mirror"></i><span data-t="mirror"></span></button><button class="line" id="center"><i data-i="center"></i><span data-t="center"></span></button></div>
+<p class="hint" data-t="phint"></p>
+</div>
+<div class="tool" id="cut" hidden>
+<button id="auto" class="filled"><i data-i="wand"></i><span data-t="auto"></span></button>
+<div id="cutmode" class="chips"></div><div class="sliders" id="brushes"></div>
+<div class="row grow"><button class="line" id="circle" data-t="circle"></button><button id="uncut" class="line" data-t="uncut"></button></div>
+<p class="hint" id="cutHint"></p></div>
+<div class="tool" id="text" hidden>
+<div class="field"><textarea id="caption" rows="2" maxlength="70" data-a="caption"></textarea><button class="plain" id="clear" data-i="x" data-a="clear"></button></div>
+<div id="phrases" class="chips"></div>
+<div class="chosen"><div class="chips" id="faces"></div><div class="swatches" id="inks"></div></div>
+<div class="sliders" id="type"></div><p class="hint" data-t="thint"></p>
+</div>
+<div class="tool" id="style" hidden>
+<div class="label" data-t="effect"></div><div class="chips" id="filters"></div>
+<div class="chosen"><span data-t="outline"></span><div class="swatches" id="borders"></div></div>
+<div class="sliders" id="effects"></div>
+<div class="chosen"><span data-t="emoji"></span><button id="emoji" class="line"></button></div>
+</div>
+<div id="actions"><button id="add" class="line"><i data-i="plus"></i><span data-t="add"></span></button><button class="cta" id="finish"><i data-i="export"></i><span data-t="finish"></span></button></div>
+</section>
+</div>
+<footer><span data-t="local"></span><span>ORGCULTURE &nbsp; / &nbsp; 1.0</span></footer>
+</main>
+<dialog id="modal"><div class="dialogbar"><h2 id="modalTitle"></h2><button class="plain" id="close" data-i="x" data-a="close"></button></div><div id="inner"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<img hidden id="sheet" alt="" src="actors.webp">
+<script src="words.js"></script><script src="render.js"></script><script src="app.js"></script><script src="packs.js"></script>
+</body></html>
