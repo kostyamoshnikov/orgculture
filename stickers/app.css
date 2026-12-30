@@ -125,3 +125,19 @@ footer{padding:10px 0 12px;font-size:.74rem}footer span+span{display:none}
 #collection{white-space:nowrap}
 @media(max-width:415px){#collection>span{display:none}.bar .row{gap:0}}
 @media(max-width:350px){.brand img{width:26px;height:26px}.bar .row .plain{width:32px}.brand{font-size:.57rem}#collection{padding:0 7px}}
+
+/* Local backup and restore */
+#inner{grid-template-columns:minmax(0,1fr)}
+.transfer-menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:8px}
+#inner .transfer-menu .line{padding:6px 9px;border-color:#70645c}
+.transfer-list,.transfer-row{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.transfer-list{max-height:42vh;max-height:42dvh;overflow:auto;overscroll-behavior:contain;padding:4px}
+.transfer-row+.transfer-row{border-top:1px solid var(--line);padding-top:12px}
+.transfer-option{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 12px;border-radius:12px;background:#242321;overflow-wrap:anywhere}
+.transfer-option input{width:20px;height:20px;accent-color:var(--ink);flex:none}
+.transfer-strip{display:flex;overflow-x:auto;gap:6px}
+.transfer-strip span{display:grid;justify-items:center;gap:4px}
+.transfer-strip img{width:64px;height:64px;border-radius:12px;background:#282726}
+.transfer-row .note,#inner [role=status]{margin:0}
+#inner [role=status]:empty{display:none}
+#inner #restoreNow{padding:8px 12px}

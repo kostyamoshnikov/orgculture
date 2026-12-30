@@ -11,14 +11,14 @@ function db(){if(database)return database;
 }
 async function run(stores,fn){let d=await db();return new Promise((ok,no)=>{let tx=d.transaction(stores,'readwrite'),a=fn(...stores.map(k=>tx.objectStore(k)));tx.oncomplete=()=>ok(a?.result);tx.onabort=tx.onerror=()=>no(tx.error)})}
 async function refresh(){
- groups=await run(['sets'],s=>s.getAll());if(!groups.length){let first={id:'first',title:t('first')};await run(['sets'],s=>s.put(first));groups=[first]}
+ groups=await run(['sets'],s=>s.getAll());if(!groups.length){let first={id:'first',title:t('first')};await run(['sets'],s=>s.add(first));groups=[first]}
  if(!active)try{active=localStorage.getItem('rep-set')}catch{}
  if(!groups.some(g=>g.id===active))active=groups[0].id;
  try{localStorage.setItem('rep-set',active)}catch{}
  pack=await run(['items'],s=>s.index('group').getAll(active));$('count').textContent=pack.length
 }
 let inception=refresh().catch(()=>{});
-function androidLink(){let a=el('a','',lang?'Android · Download APK':'Android · Скачать APK');a.href='https://orgculture.ru/stickers/Replika-1.0.apk';a.download='Replika-1.0.apk';return a}
+function androidLink(){let a=el('a','',lang?'Android · Download APK 1.1':'Android · Скачать APK 1.1');a.href='https://orgculture.ru/stickers/Replika-1.1.apk';a.download='Replika-1.1.apk';return a}
 function manual(){let p=note(t('manual')+' '),a=el('a','','@Stickers');a.href='https://t.me/Stickers';a.target='_blank';a.rel='noopener noreferrer';p.append(a,' '+t('manual2'));return p}
 function media(src,cl){let i=el('img',cl);i.src=src;i.alt=t('name');return i}
 function bytes(url){return Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0))}
@@ -52,7 +52,7 @@ async function library(){
  let actions=el('div','chips');actions.append(btn(t('newpack'),()=>titleDialog(),'chip'),btn(t('rename'),()=>titleDialog(current()),'chip'));
  if(groups.length>1||pack.length)actions.append(btn(t('remove'),()=>confirmDo(t('deletePack'),async()=>{await run(['sets','items'],(s,i)=>{s.delete(active);for(let a of pack)i.delete(a.id)});await library()}),'chip'));
  let items=el('div','tiles');for(let item of pack){let b=btn('',()=>exportSheet(item,true),'');b.append(media(item.data));aria(b,item.emoji);items.append(b)}
- show(t('packs')+' · '+pack.length,select,actions,...(pack.length?[items,...telegramButtons(pack,true),btn(t('zip'),()=>downloadZip(pack))]:[note(t('nopack'))]),btn(t('back'),hide));
+ show(t('packs')+' · '+pack.length,select,transfer.menu(),actions,...(pack.length?[items,...telegramButtons(pack,true),btn(t('zip'),transfer.single)]:[note(t('nopack'))]),btn(t('back'),hide));
 }
 function toNative(action,items){
  let msg=JSON.stringify({action,items:items.map(x=>({emoji:x.emoji||'❤️',data:x.data}))});
@@ -106,11 +106,6 @@ function archive(entries){
    offset+=head.length+fn.length+a.length
  }
  return new Blob([...chunks,...dirs,block([4,0x06054b50],[4,0],[2,entries.length],[2,entries.length],[4,dirs.reduce((n,a)=>n+a.length,0)],[4,offset],[2,0])],{type:'application/zip'})
-}
-function downloadZip(items){
- let entries=items.map((a,i)=>['replika-'+(i+1)+'.'+ext(a.data),bytes(a.data)]);entries.push(['emoji.txt',new TextEncoder().encode(items.map((a,i)=>entries[i][0]+' '+a.emoji).join('\n'))]);let zip=archive(entries);
- if(nativeShell()){let r=new FileReader();r.onload=()=>toNative('save',[{data:r.result}]);r.readAsDataURL(zip);return}
- let link=el('a');link.href=URL.createObjectURL(zip);link.download='replika.zip';$('inner').append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
 }
 $('add').onclick=()=>{let a=snapshotItem();if(a)insert(a)};$('finish').onclick=()=>exportSheet(snapshotItem());$('view').onclick=$('finish').onclick;$('collection').onclick=library;
 if(!nativeShell()&&location.protocol==='https:'&&'serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>{});
