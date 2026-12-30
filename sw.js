@@ -6,10 +6,11 @@
 // в gen.py изолированно: список PRECACHE_URLS здесь включает оба языка.
 
 const SITE_VERSION = '127-portfolio-1';
-const CACHE_NAME = `orgculture-v${SITE_VERSION}`;
-const STATIC_CACHE = `orgculture-static-v${SITE_VERSION}`;
+const CACHE_NAME = `orgculture-v${SITE_VERSION}-legal1230`;
+const STATIC_CACHE = `orgculture-static-v${SITE_VERSION}-legal1230`;
 
 const PRECACHE_URLS = [
+  '/legal.html', '/legal-en.html',
   '/assets/developer-credit.css',
   '/assets/developer-credit.js',
   '/',
