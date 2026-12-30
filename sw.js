@@ -5,7 +5,7 @@
 // ⚠️ Этот файл пересобирается в gen_en.py (после gen.py) — не правьте версию
 // в gen.py изолированно: список PRECACHE_URLS здесь включает оба языка.
 
-const SITE_VERSION = '126-ru-en-edition2-services-apk-credit1';
+const SITE_VERSION = '127-portfolio-1';
 const CACHE_NAME = `orgculture-v${SITE_VERSION}`;
 const STATIC_CACHE = `orgculture-static-v${SITE_VERSION}`;
 
@@ -42,7 +42,14 @@ const PRECACHE_URLS = [
   '/assets/icons/favicon.svg',
   '/assets/icons/favicon-192.png',
   '/assets/icons/favicon-512.png',
-  '/assets/style.css?v=72',
+  '/assets/style.css?v=123',
+  '/assets/fonts/manrope-cyrillic-500-normal.woff2',
+  '/assets/fonts/manrope-latin-500-normal.woff2',
+  '/assets/portfolio.css?v=1',
+  '/assets/portfolio.js?v=1',
+  '/images/portfolio/abdulova.webp',
+  '/images/portfolio/koroche.webp',
+  '/images/portfolio/bychkova.webp',
   '/assets/fonts.css?v=72',
   '/assets/fonts/unbounded-cyrillic-300-normal.woff2',
   '/assets/fonts/unbounded-cyrillic-500-normal.woff2',
