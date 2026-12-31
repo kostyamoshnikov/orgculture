@@ -1,25 +1,35 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-31",
   "apps": [
     {
       "key": "Orgculture",
-      "file": "Orgculture-1.1.1.apk",
+      "file": "Orgculture-1.1.2.apk",
       "package": "ru.orgculture.web",
-      "versionName": "1.1.1",
-      "versionCode": 3,
-      "bytes": 12228997,
-      "sha256": "30636c01cf3bc03ad717efcccb60dfd540218f5d6d4a47149d8b0d4cb1e0268a",
-      "previousFile": "Orgculture-1.1.0.apk"
+      "versionName": "1.1.2",
+      "versionCode": 4,
+      "bytes": 12249549,
+      "sha256": "69dc406f97a92a22de5e7e1584bf70c80aa1c2c430585dd8bf5965c7a532dbb3",
+      "previousFile": "Orgculture-1.1.1.apk"
     },
     {
       "key": "MEDIA",
-      "file": "MEDIA-2.0.1.apk",
+      "file": "MEDIA-2.0.2.apk",
       "package": "online.orgculture.media.web",
-      "versionName": "2.0.1",
-      "versionCode": 3,
-      "bytes": 3433578,
-      "sha256": "875e1dcba08d1577fb027a89811a2a6377cc3a6bd64d28cf6302e8a35f7d0177",
-      "previousFile": "MEDIA-2.0.apk"
+      "versionName": "2.0.2",
+      "versionCode": 4,
+      "bytes": 3437674,
+      "sha256": "86262d8eb74d3f51d365fafd8ef18136a083089738d0e440b9e8c8557fcc1805",
+      "previousFile": "MEDIA-2.0.1.apk"
+    },
+    {
+      "key": "Replika",
+      "file": "stickers/Replika-1.1.1.apk",
+      "package": "ru.orgculture.replika",
+      "versionCode": 10101,
+      "versionName": "1.1.1",
+      "sha256": "d880924043fe7451b1d001c17f53acc8b28b3c263b775584246d380675be33a5",
+      "bytes": 731658,
+      "previousFile": "stickers/Replika-1.1.apk"
     }
   ]
 }

@@ -18,7 +18,7 @@ async function refresh(){
  pack=await run(['items'],s=>s.index('group').getAll(active));$('count').textContent=pack.length
 }
 let inception=refresh().catch(()=>{});
-function androidLink(){let a=el('a','',lang?'Android · Download APK 1.1':'Android · Скачать APK 1.1');a.href='https://orgculture.ru/stickers/Replika-1.1.apk';a.download='Replika-1.1.apk';return a}
+function androidLink(){let a=el('a','',lang?'Android · Download APK 1.1.1':'Android · Скачать APK 1.1.1');a.href='https://orgculture.ru/stickers/Replika-1.1.1.apk';a.download='Replika-1.1.1.apk';return a}
 function manual(){let p=note(t('manual')+' '),a=el('a','','@Stickers');a.href='https://t.me/Stickers';a.target='_blank';a.rel='noopener noreferrer';p.append(a,' '+t('manual2'));return p}
 function media(src,cl){let i=el('img',cl);i.src=src;i.alt=t('name');return i}
 function bytes(url){return Uint8Array.from(atob(url.split(',')[1]),c=>c.charCodeAt(0))}
