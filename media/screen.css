@@ -185,3 +185,8 @@ dialog a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywh
 #invite-form button:disabled{opacity:.6;cursor:wait}
 
 dialog [hidden]{display:none!important}
+
+/* Keep footer links in view above the fixed Telegram shortcut. */
+footer:has(>[data-orgculture-credit]){flex-wrap:wrap;row-gap:.5rem}
+footer>[data-legal-links]{display:flex;flex:0 1 100%;min-width:0;flex-wrap:wrap;gap:.45rem 1rem;align-items:center;justify-content:center}
+footer>[data-legal-links]>a:first-child{width:auto;margin-inline:0}
