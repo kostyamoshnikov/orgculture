@@ -149,6 +149,7 @@
     return out.map(p=>({...p,clips:p.lines.flatMap(s=>fragments(s,en))})).filter(p=>p.clips.length);
   }
   const css=`
+    dialog.pc-copy :is(.main,.controls,.check,.opts,.hint,.now,.track,.status,.swap){display:none!important}dialog.pc-copy details summary,dialog.pc-copy .pos{display:none!important}dialog.pc-copy .copy{font-size:max(18px,1.125rem)}dialog.pc-copy .copy p{white-space:pre-line}
   :host{display:block;color:inherit;min-width:0;width:100%;font:inherit;letter-spacing:normal;text-transform:none;text-align:left}
   *{box-sizing:border-box} [hidden]{display:none!important}
   .strip{display:flex;align-items:center;justify-content:center;gap:14px;max-width:var(--size, min(91%,1280px));margin:auto}
@@ -445,8 +446,19 @@
     const screen = () => q('page-narrator,theatre-reader:not([scope])');
     const localEye = () => q('.a11y-btn,header .eyes');
     const gate = !demo && ['abdulova','bychkova'].includes(id);
-    const css = document.createElement('style');
-    css.textContent = `
+    // Match the built-in narrator: use stylesheet objects for the public UI.
+    const addCss=(target,text)=>{
+      try {
+        const sheet=new CSSStyleSheet();
+        sheet.replaceSync(text);
+        target.adoptedStyleSheets=[...target.adoptedStyleSheets,sheet];
+      } catch {
+        const style=document.createElement('style');
+        style.textContent=text;
+        (target===document?document.head:target).append(style);
+      }
+    };
+    addCss(document,`
       project-access,project-bot,project-panel{font:inherit;letter-spacing:normal;text-transform:none;text-indent:0}
       project-access{display:inline-flex!important;vertical-align:middle;flex:0 0 44px;align-items:center;justify-content:center;min-height:44px;line-height:1!important;z-index:2}
       project-panel{display:block;width:0;height:0}
@@ -498,8 +510,7 @@
         color:#fff!important;background-color:#000!important;text-shadow:none!important;border-color:currentColor!important}
       html[data-pc-contrast] :is(main,header,article,footer,nav,section,aside) a{color:#ffeb74!important;text-decoration:underline!important}
       @media(forced-colors:active){project-bot{forced-color-adjust:auto}}
-    `;
-    document.head.append(css);
+    `);
     const create = tag => {
       const host = document.createElement(tag);
       host.setAttribute('data-no-speech','');host.setAttribute('translate','no');
@@ -511,7 +522,8 @@
     const person=icon('<circle cx="12" cy="12" r="10.45" stroke-width="1.55"/><circle cx="12" cy="6.9" r="1.55" fill="currentColor" stroke="none"/><path d="M6.3 9.3Q12 11 17.7 9.3M12 10.3v3L9.1 18m2.9-4.7 2.9 4.7"/>',26);
     const plane=icon('<path stroke="none" fill="currentColor" d="M21.87 3.2c-.35-.33-.92-.26-1.42-.07L2.86 9.9c-1.32.53-1.3 1.24-.24 1.57l4.48 1.41L17.76 6.2c.46-.31.8-.13.47.17l-8.6 7.79-.32 4.64c.48 0 .69-.22.95-.48l2.2-2.13 4.57 3.37c.84.46 1.45.22 1.66-.79l3.34-14.08c.15-.63.15-1.18-.16-1.49Z"/>',26);
     const common='*{box-sizing:border-box} button,a,select{font:inherit;color:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}button,a{display:inline-flex;align-items:center;justify-content:center;border:0;text-decoration:none;background:none;padding:0;line-height:1.3} :focus-visible{outline:3px solid #4693ff;outline-offset:3px;box-shadow:0 0 0 3px #fff} [hidden]{display:none!important}svg{flex:none}';
-    access.shadowRoot.innerHTML='<style>'+common+'button{width:44px;height:44px;border-radius:50%}button:hover,button[aria-expanded=true]{background:color-mix(in srgb,currentColor 12%,transparent)}</style><button type="button" aria-haspopup="dialog" aria-expanded="false">'+person+'</button>';
+    addCss(access.shadowRoot,common+'button{width:44px;height:44px;border-radius:50%}button:hover,button[aria-expanded=true]{background:color-mix(in srgb,currentColor 12%,transparent)}');
+    access.shadowRoot.innerHTML='<button type="button" aria-haspopup="dialog" aria-expanded="false">'+person+'</button>';
     const trigger=q('button',access.shadowRoot);
     document.body.append(panel,bot);
     let fallback=null;
@@ -544,13 +556,9 @@
       if(!strip || !root.querySelector('.opener'))return;
       if(!visible(access)){strip.style.removeProperty('display');return}
       strip.style.setProperty('display','none','important');
-      if(!q('#pc-copy-style',root)){
-        const extra=document.createElement('style');extra.id='pc-copy-style';
-        extra.textContent='dialog.pc-copy :is(.main,.controls,.check,.opts,.hint,.now,.track,.status,.swap){display:none!important}dialog.pc-copy details summary,dialog.pc-copy .pos{display:none!important}dialog.pc-copy .copy{font-size:max(18px,1.125rem)}dialog.pc-copy .copy p{white-space:pre-line}';
-        root.append(extra);
-      }
+
     }
-    const botCss = '<style>'+common+'a,button{width:48px;height:48px;border-radius:50%;background:#18191c;color:white;border:1px solid #fff9;box-shadow:0 2px 12px #0003}a:hover,button:hover{background:#33363a} svg{margin-right:2px}@media(forced-colors:active){a,button{border:2px solid ButtonText}}</style>';
+    addCss(bot.shadowRoot,common+'a,button{width:48px;height:48px;border-radius:50%;background:#18191c;color:white;border:1px solid #fff9;box-shadow:0 2px 12px #0003}a:hover,button:hover{background:#33363a} svg{margin-right:2px}@media(forced-colors:active){a,button{border:2px solid ButtonText}}');
     let lastBot='';
     function updateBot(){
       const anchor=q('[data-bot-launch]')||q('#tg-widget a.tg-btn');
@@ -567,7 +575,7 @@
       const key=[label,url,show].join(' ');
       if(lastBot!==key){
         lastBot=key;
-        bot.shadowRoot.innerHTML=botCss+(id==='theatre'?'<button type="button" aria-haspopup="dialog">'+plane+'</button>':'<a target="_blank" rel="noopener noreferrer">'+plane+'</a>');
+        bot.shadowRoot.innerHTML=(id==='theatre'?'<button type="button" aria-haspopup="dialog">'+plane+'</button>':'<a target="_blank" rel="noopener noreferrer">'+plane+'</a>');
         const link=q('a,button',bot.shadowRoot);
         if(id==='theatre')link.onclick=()=>openPanel('bots');else if(show)link.href=url;
         link.title=label;link.setAttribute('aria-label',label);
@@ -613,7 +621,7 @@
     }
     function queue(){if(!timer)timer=requestAnimationFrame(fit)}
     const root=panel.shadowRoot;
-    root.innerHTML=`<style>${common}
+    addCss(root,`${common}
       dialog{position:fixed;inset:0;margin:auto;padding:20px;max-width:none;max-height:calc(100vh - 26px);max-height:calc(100dvh - 26px);width:min(390px,calc(100vw - 24px));overflow:auto;overscroll-behavior:contain;color-scheme:light;color:#17181b;background:#fffeFC;border:1px solid #bbb;border-radius:20px;box-shadow:0 12px 64px #0004;font:400 16px/1.45 system-ui,sans-serif;letter-spacing:normal;text-transform:none;text-align:left;overflow-wrap:anywhere}
       dialog::backdrop{background:rgb(8 9 10 / .59)}
       h2,p{margin:0}h2{font-size:21px;font-weight:650;line-height:1.2}
@@ -632,7 +640,8 @@
       @media(max-width:520px){dialog{margin:auto auto max(12px,env(safe-area-inset-bottom,0px));padding:16px 18px}}
       :host([contrast]) dialog{color:white;background:black;color-scheme:dark}:host([contrast]) p{color:white}
       @media(forced-colors:active){button{border:1px solid ButtonText}}
-    </style><dialog aria-labelledby="access-title"><div class="head"><h2 id="access-title"></h2><button class="close" autofocus type="button">${icon('<path d="M6 6l12 12M6 18 18 6"/>',21)}</button></div><div class="items"></div></dialog>`;
+    `);
+    root.innerHTML=`<dialog aria-labelledby="access-title"><div class="head"><h2 id="access-title"></h2><button class="close" autofocus type="button">${icon('<path d="M6 6l12 12M6 18 18 6"/>',21)}</button></div><div class="items"></div></dialog>`;
     const box=q('dialog',root),items=q('.items',root);
     const close = () => {if(box.open)box.close()};
     const tab = (x) => x?.focus({preventScroll:true});
