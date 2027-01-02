@@ -6,8 +6,8 @@
 // в gen.py изолированно: список PRECACHE_URLS здесь включает оба языка.
 
 const SITE_VERSION = '127-portfolio-1';
-const CACHE_NAME = `orgculture-v${SITE_VERSION}-legal1230-reader3`;
-const STATIC_CACHE = `orgculture-static-v${SITE_VERSION}-legal1230-reader3`;
+const CACHE_NAME = `orgculture-v${SITE_VERSION}-legal1230-reader3-layout1`;
+const STATIC_CACHE = `orgculture-static-v${SITE_VERSION}-legal1230-reader3-layout1`;
 
 const PRECACHE_URLS = [
   '/page-reader.js',

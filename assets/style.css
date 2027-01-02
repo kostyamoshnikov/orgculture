@@ -879,3 +879,9 @@ nav.mobile-nav a.acct-mobile.is-in{color:var(--accent);}
   [data-ok-page="pay-order"] ~ .tg-widget,
   body:has(#brief-package:not([hidden])) .tg-widget{display:none}
 }
+
+footer .footer-bot-slot{display:flex;align-items:center;justify-content:center;min-height:48px;min-width:48px}
+html body footer .footer-bot-slot.is-docked project-bot{position:static!important;z-index:auto;line-height:1}
+
+html body footer:has(.footer-bot-slot){padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important}
+html body #cookie-banner{max-height:58vh;max-height:58dvh;overflow-y:auto;overscroll-behavior:contain;box-sizing:border-box}

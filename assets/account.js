@@ -1039,3 +1039,59 @@
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
+
+// Keep the last links reachable before a cookie choice, including at larger text sizes.
+;(() => {
+  function setup(){
+    const banner = document.querySelector('#cookie-banner');
+    const end = document.querySelector('body > footer');
+    if (!banner || !end) return;
+    const sync = () => {
+      const rect = banner.getBoundingClientRect();
+      const style = getComputedStyle(banner);
+      const visible = style.position === 'fixed' && style.visibility !== 'hidden' &&
+        rect.height > 0 && rect.bottom > 0 && rect.top < innerHeight;
+      if (visible) end.style.setProperty('padding-bottom', Math.ceil(innerHeight - rect.top + 22) + 'px','important');
+      else end.style.removeProperty('padding-bottom');
+    };
+    sync();
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(banner);
+    new MutationObserver(sync).observe(banner,{attributes:true,attributeFilter:['class','hidden','open','style']});
+    window.addEventListener('resize',sync,{passive:true});
+    window.addEventListener('pageshow',sync);
+    banner.addEventListener('transitionend',sync);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',setup,{once:true});
+  else setup();
+})();
+
+// Keep the Telegram action in the footer while reading its links.
+;(() => {
+  if (!window.IntersectionObserver) return;
+  function init() {
+    const foot = document.querySelector('body > footer');
+    if (!foot) return;
+    const slot = foot.querySelector('.foot-social') || foot;
+    const wait = new MutationObserver(place);
+    function place(){
+      const bot = document.querySelector('project-bot[data-available]');
+      if (!bot) return;
+      wait.disconnect();
+      const holder = document.createElement('div');
+      holder.className = 'footer-bot-slot';
+      slot.append(holder);
+      holder.append(bot);
+      const update = () => {
+        const r = foot.getBoundingClientRect();
+        holder.classList.toggle('is-docked',r.top < innerHeight && r.bottom > 0);
+      };
+      update();
+      new IntersectionObserver(update).observe(foot);
+    }
+    wait.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-available']});
+    place();
+    window.addEventListener('load',()=>wait.disconnect(),{once:true});
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',init,{once:true});
+  else init();
+})();

@@ -195,6 +195,7 @@
   dialog{pointer-events:auto}
   .opener{background:#181818;color:white;border:1px solid #fff9;border-radius:32px;min-width:46px;min-height:46px;box-shadow:0 2px 9px #0003;padding:10px 16px;font-size:15px;line-height:1.35}
   .opener:focus-visible{outline:3px solid #1476e3;outline-offset:3px}
+  :host([inline-reader]){position:static;display:block;flex:0 0 46px;width:46px;align-self:center;z-index:auto;pointer-events:auto}
   :host([compact]) .opener{padding:10px}
   :host([compact]) .opener span{display:none}
   :host([editing]) .strip{display:none}
@@ -382,6 +383,13 @@
   function mount(){
     if(!document.body||document.querySelector('page-narrator,theatre-reader'))return;
     const host=document.createElement('page-narrator');
+    const toolbar = kind==='replica' && document.querySelector('main .headline');
+    if(toolbar){
+      host.setAttribute('inline-reader','');
+      host.setAttribute('compact','');
+      toolbar.append(host);
+      return;
+    }
     document.body.append(host);
     const compact=()=>host.toggleAttribute('compact',scrollY>60 || innerWidth<560 || !!restricted);
     compact();
